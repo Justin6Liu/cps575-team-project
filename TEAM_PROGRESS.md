@@ -1,12 +1,14 @@
 # CPS 575 team handoff
 
+**Milestone: ready for the first autograder submission once the distilled checkpoint is published.**
+
 The SFT baseline and Option A distillation are trained. Both completed the full public evaluations with matching settings and sample IDs. The distilled checkpoint is the current candidate for submission. Checkpoint publication and Gradescope submission are pending.
 
 ## Verified results
 
 | Benchmark | Samples | SFT | Distilled | Change | Full-credit threshold |
 |---|---:|---:|---:|---:|---:|
-| IFEval aggregate | 541 | 72.80% | 79.67% | +6.87 pp | 58.00% |
+| IFEval aggregate | 541 | 72.05% | 78.52% | +6.47 pp | 58.00% |
 | MATH-500 accuracy | 500 | 61.00% | 78.00% | +17.00 pp | 45.00% |
 | MBPP pass@1 | 257 | 74.71% | 74.71% | 0.00 pp | 70.00% |
 
@@ -19,7 +21,7 @@ The public scores clear all three thresholds, which qualifies for 40 of the 100 
 - **SFT.** Started from the required `Qwen/Qwen3.5-9B-Base` on Tinker. Used LoRA rank 32 and one epoch over 100 examples. The mix was 40 instruction examples from Tülu 3, 30 math examples from GSM8K, and 30 Python examples from OpenCodeInstruct. All came from their training splits. Batch size was 8, learning rate was `1e-4`, seed was 42, and the training sequence limit was 2,048. The run completed 13 updates.
 - **Offline math distillation.** Reserved 30 GSM8K training prompts outside the SFT mix. The Tinker teacher was `Qwen/Qwen3.6-35B-A3B`. With its `qwen3_5` renderer, temperature 0, and a 2,048-token output cap, 27 worked solutions passed the final-number check and three truncated. The initial 1,024-token trial had four accepted and 26 truncated. Continued from the SFT weights with a fresh optimizer, learning rate `5e-5`, and one epoch over 27 math teacher targets plus six original instruction and six original Python examples. The run completed five updates.
 - **Data screening.** The data loader excluded direct normalized prompt matches with IFEval, MATH-500, and MBPP. Benchmark prompts were used for screening and evaluation. The text comparison can miss paraphrases.
-- **Evaluation.** Both checkpoints used `role_colon`, temperature 0, top-p 1, and the handout's generation limits. The first full SFT attempt hit a local SQLite error. The committed evaluator changes disable optional live logging and reduce concurrency to 32. The successful full comparison used identical scoring and generation settings for both checkpoints.
+- **Evaluation.** Both checkpoints used `role_colon`, temperature 0, top-p 1, and the handout's generation limits. The first full SFT attempt hit a local SQLite error. The committed evaluator changes disable optional live logging and reduce concurrency to 32. The initial IFEval results skipped 64 samples per checkpoint because NLTK’s `punkt_tab` tokenizer data was missing. We installed the tokenizer and reran both full evaluations. The results in Git are from the reruns, with identical settings and sample IDs and zero sample errors.
 
 ## Where to find the work
 
@@ -29,8 +31,8 @@ The public scores clear all three thresholds, which qualifies for 40 of the 100 
 
 ## Submission tasks
 
-1. The training-run owner publishes both sampling checkpoints listed in the result JSON files. The trainer saved them with no expiration. Publishing lets other Tinker users load the checkpoints by path and does not rerun training.
-2. Copy `results/extension_results.json` to `submission.json` and upload it to the course Gradescope autograder. Check the submission result. If there is a Leaderboard link, check which metric it displays before interpreting its rank.
+1. The training-run owner publishes the distilled sampling checkpoint listed in `results/extension_results.json` on Tinker before the first upload. Both checkpoints were saved with no expiration. Publishing makes a checkpoint accessible by path and does not rerun training. Also publish the SFT sampling checkpoint before the complete project submission.
+2. Upload the corrected distilled result as `submission.json` to the course Gradescope autograder. The training workspace already has a verified copy at `runs/pilot/submission.json`. From a fresh clone, copy `results/extension_results.json` to `submission.json`. If there is a Leaderboard link, check which metric it displays before interpreting its rank.
 3. Write the report as a team, following the [course instructions](PROJECT.md#submission). Include both benchmark results, the two checkpoint paths, the teacher and its data-generation settings, and the required AI disclosure and Tinker feedback.
 4. Assemble the code ZIP with training and evaluation code, reproduction instructions and dependencies, both full result JSONs, and both checkpoint paths. Keep credentials out of the ZIP.
 

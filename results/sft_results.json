@@ -14,16 +14,16 @@
   },
   "ifeval": {
     "metrics": {
-      "google/IFEval/prompt_strict_acc": 0.6771488469601677,
-      "google/IFEval/prompt_strict_stderr": 0.02143086823926716,
-      "google/IFEval/prompt_loose_acc": 0.7023060796645703,
-      "google/IFEval/prompt_loose_stderr": 0.020957753129595663,
-      "google/IFEval/inst_strict_acc": 0.7535211267605634,
-      "google/IFEval/inst_strict_stderr": 0.016121958592923057,
-      "google/IFEval/inst_loose_acc": 0.7788732394366197,
-      "google/IFEval/inst_loose_stderr": 0.015290126161664993,
-      "google/IFEval/final_acc": 0.7279623232054803,
-      "google/IFEval/final_stderr": 0.020651130406481116
+      "google/IFEval/prompt_strict_acc": 0.6635859519408502,
+      "google/IFEval/prompt_strict_stderr": 0.02033240600470123,
+      "google/IFEval/prompt_loose_acc": 0.6894639556377079,
+      "google/IFEval/prompt_loose_stderr": 0.019912001290591178,
+      "google/IFEval/inst_strict_acc": 0.7517985611510791,
+      "google/IFEval/inst_strict_stderr": 0.014842795372453706,
+      "google/IFEval/inst_loose_acc": 0.7769784172661871,
+      "google/IFEval/inst_loose_stderr": 0.014095476920537274,
+      "google/IFEval/final_acc": 0.720456721498956,
+      "google/IFEval/final_stderr": 0.019321697971364935
     },
     "samples": [
       {
@@ -166,7 +166,7 @@
         "id": 179,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
+        "num_instructions": 1,
         "inst_strict": 0,
         "inst_loose": 0
       },
@@ -278,9 +278,9 @@
         "id": 286,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 288,
@@ -292,11 +292,11 @@
       },
       {
         "id": 292,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 295,
@@ -342,9 +342,9 @@
         "id": 331,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 332,
@@ -470,9 +470,9 @@
         "id": 1040,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1051,
@@ -565,10 +565,10 @@
       {
         "id": 1122,
         "prompt_strict": true,
-        "prompt_loose": true,
+        "prompt_loose": false,
         "num_instructions": 2,
         "inst_strict": 2,
-        "inst_loose": 2
+        "inst_loose": 1
       },
       {
         "id": 1127,
@@ -588,11 +588,11 @@
       },
       {
         "id": 1129,
-        "prompt_strict": true,
-        "prompt_loose": false,
+        "prompt_strict": false,
+        "prompt_loose": true,
         "num_instructions": 2,
-        "inst_strict": 2,
-        "inst_loose": 1
+        "inst_strict": 1,
+        "inst_loose": 2
       },
       {
         "id": 1130,
@@ -678,9 +678,9 @@
         "id": 1174,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 1,
+        "inst_loose": 2
       },
       {
         "id": 1180,
@@ -812,27 +812,27 @@
       },
       {
         "id": 1262,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1265,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1268,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1281,
@@ -886,9 +886,9 @@
         "id": 1314,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1322,
@@ -980,11 +980,11 @@
       },
       {
         "id": 1381,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1389,
@@ -998,9 +998,9 @@
         "id": 1392,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1393,
@@ -1022,9 +1022,9 @@
         "id": 1418,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1436,
@@ -1052,11 +1052,11 @@
       },
       {
         "id": 1476,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1477,
@@ -1134,9 +1134,9 @@
         "id": 1535,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1537,
@@ -1222,7 +1222,7 @@
         "id": 1592,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
+        "num_instructions": 1,
         "inst_strict": 0,
         "inst_loose": 0
       },
@@ -1326,9 +1326,9 @@
         "id": 1653,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1656,
@@ -1364,11 +1364,11 @@
       },
       {
         "id": 1670,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 3,
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 1675,
@@ -1526,9 +1526,9 @@
         "id": 1823,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1825,
@@ -1540,19 +1540,19 @@
       },
       {
         "id": 1834,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1837,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1843,
@@ -1590,9 +1590,9 @@
         "id": 1879,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1880,
@@ -1654,7 +1654,7 @@
         "id": 1908,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
+        "num_instructions": 3,
         "inst_strict": 0,
         "inst_loose": 0
       },
@@ -1740,11 +1740,11 @@
       },
       {
         "id": 1967,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 1980,
@@ -1756,11 +1756,11 @@
       },
       {
         "id": 1996,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 1999,
@@ -1812,19 +1812,19 @@
       },
       {
         "id": 2035,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 3,
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 2041,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2063,
@@ -1918,9 +1918,9 @@
         "id": 2139,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2142,
@@ -1932,19 +1932,19 @@
       },
       {
         "id": 2143,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2162,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2164,
@@ -1964,11 +1964,11 @@
       },
       {
         "id": 2180,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2192,
@@ -2108,11 +2108,11 @@
       },
       {
         "id": 2266,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2268,
@@ -2134,9 +2134,9 @@
         "id": 2275,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2284,
@@ -2164,11 +2164,11 @@
       },
       {
         "id": 2303,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2304,
@@ -2604,11 +2604,11 @@
       },
       {
         "id": 2571,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 3,
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 2577,
@@ -2636,11 +2636,11 @@
       },
       {
         "id": 2589,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2590,
@@ -2692,11 +2692,11 @@
       },
       {
         "id": 2617,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2622,
@@ -2716,11 +2716,11 @@
       },
       {
         "id": 2637,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2649,
@@ -2756,11 +2756,11 @@
       },
       {
         "id": 2674,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2677,
@@ -2852,11 +2852,11 @@
       },
       {
         "id": 2749,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2751,
@@ -2908,11 +2908,11 @@
       },
       {
         "id": 2780,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2785,
@@ -2924,11 +2924,11 @@
       },
       {
         "id": 2787,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2790,
@@ -2982,7 +2982,7 @@
         "id": 2820,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
+        "num_instructions": 1,
         "inst_strict": 0,
         "inst_loose": 0
       },
@@ -3028,19 +3028,19 @@
       },
       {
         "id": 2849,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2853,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 2857,
@@ -3053,18 +3053,18 @@
       {
         "id": 2859,
         "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
+        "prompt_loose": true,
+        "num_instructions": 1,
         "inst_strict": 0,
-        "inst_loose": 0
+        "inst_loose": 1
       },
       {
         "id": 2870,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 2871,
@@ -3252,11 +3252,11 @@
       },
       {
         "id": 3041,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3048,
@@ -3334,9 +3334,9 @@
         "id": 3089,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3091,
@@ -3350,9 +3350,9 @@
         "id": 3098,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3109,
@@ -3438,9 +3438,9 @@
         "id": 3188,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3191,
@@ -3532,11 +3532,11 @@
       },
       {
         "id": 3256,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 3,
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 3263,
@@ -3556,11 +3556,11 @@
       },
       {
         "id": 3276,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 3,
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 3280,
@@ -3652,11 +3652,11 @@
       },
       {
         "id": 3329,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3335,
@@ -3692,11 +3692,11 @@
       },
       {
         "id": 3362,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3367,
@@ -3758,9 +3758,9 @@
         "id": 3407,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3409,
@@ -3774,9 +3774,9 @@
         "id": 3414,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3415,
@@ -3814,9 +3814,9 @@
         "id": 3429,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 2,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3434,
@@ -3860,11 +3860,11 @@
       },
       {
         "id": 3455,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3456,
@@ -3932,11 +3932,11 @@
       },
       {
         "id": 3513,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3518,
@@ -3950,9 +3950,9 @@
         "id": 3534,
         "prompt_strict": false,
         "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "num_instructions": 3,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3536,
@@ -4148,11 +4148,11 @@
       },
       {
         "id": 3672,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 3,
+        "inst_strict": 3,
+        "inst_loose": 3
       },
       {
         "id": 3680,
@@ -4180,11 +4180,11 @@
       },
       {
         "id": 3691,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 2,
+        "inst_strict": 2,
+        "inst_loose": 2
       },
       {
         "id": 3697,
@@ -4252,11 +4252,11 @@
       },
       {
         "id": 3739,
-        "prompt_strict": false,
-        "prompt_loose": false,
-        "num_instructions": 0,
-        "inst_strict": 0,
-        "inst_loose": 0
+        "prompt_strict": true,
+        "prompt_loose": true,
+        "num_instructions": 1,
+        "inst_strict": 1,
+        "inst_loose": 1
       },
       {
         "id": 3743,
