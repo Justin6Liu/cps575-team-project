@@ -64,7 +64,8 @@ async def run(args):
         retry_on_error=5,
         fail_on_error=False,
         log_dir=log_dir,
-        max_connections=512,
+        log_realtime=False,  # Avoid the optional local SQLite live sample buffer.
+        max_connections=32,
     )
 
     # Extract aggregate metrics
