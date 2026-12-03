@@ -1,5 +1,21 @@
 # Performance experiment log
 
+## Full public evaluations
+
+The mean gives each benchmark equal weight. All scores are percentages. Each linked JSON contains the evaluated sampler path, full settings and per-sample scores.
+
+| Checkpoint | IFEval | MATH-500 | MBPP | Mean |
+|---|---:|---:|---:|---:|
+| [Pilot SFT](results/sft_results.json) | 72.05 | 61.00 | 74.71 | 69.25 |
+| [Submitted pilot](results/extension_results.json) | 78.52 | 78.00 | 74.71 | 77.08 |
+| [Scaled SFT](experiments/scale1/sft_results.json) | 79.78 | 69.20 | 74.32 | 74.43 |
+| [35B math distillation](experiments/scale1/extension_results.json) | 79.76 | 81.20 | 75.49 | 78.82 |
+| [Competition-math SFT](experiments/scale2/results.json) | 79.41 | 58.20 | 74.71 | 70.77 |
+| [397B multitask after competition SFT](experiments/large_teacher/from_scale2_results.json) | 78.70 | 63.20 | 74.71 | 72.20 |
+| [397B multitask from 35B distillation](experiments/large_teacher/direct_results.json) | 77.37 | 61.60 | 74.71 | 71.23 |
+| [397B worked math, 41 updates](experiments/math_teacher/results.json) | 81.79 | 84.00 | 75.49 | 80.42 |
+| [397B worked math, 12 updates](experiments/math_teacher/short_results.json) | 80.11 | 85.80 | 78.21 | 81.37 |
+
 ## December 3, 2026
 
 The target is a mean above 82% across the full public IFEval, MATH-500 and MBPP scores. The screenshot confirms the pilot submission passed. The three raw scores were 78.52%, 78.00% and 74.71%, giving a mean of 77.08%. The course also evaluates a hidden set. The public mean measures progress on the released tasks.
@@ -241,4 +257,23 @@ uv run --locked --env-file .env python -u -m finetune.train \
   --warm-start runs/math_teacher/student/checkpoint_info.json --balance-task-loss \
   --seed 4147 --batch-size 16 --learning-rate 0.00003
 uv run --locked --env-file .env python -m experiments.evaluate_run runs/plans/balanced
+```
+
+The short adaptation scored 80.11% IFEval, 85.80% MATH-500 (429/500) and 78.21% MBPP (201/257). Its full mean of 81.37% was 0.63 points short of the requested threshold. It had 42 truncated math misses and 29 incorrect extracted answers, with median generation length 585.5 tokens. [Full short-run results](experiments/math_teacher/short_results.json)
+
+### Small updates from the 81.37% checkpoint
+
+Use two separate, small continuations from the strongest fully evaluated checkpoint so far. One takes 10 updates on the existing compact math corpus. The other combines the compact math, original replay and verified plan targets, deduplicates IDs, and takes 18 updates with equal task loss. Both keep a fresh optimizer. [Joint data manifest](experiments/joint/data_manifest.json)
+
+```sh
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/concise/data --output-dir runs/concise/short-parent --name compact-397b-short-parent \
+  --warm-start runs/math_teacher/short/checkpoint_info.json --max-steps 10 --learning-rate 0.000015 \
+  --batch-size 16 --seed 841
+uv run --locked python -m experiments.prepare_joint --concise runs/concise/data \
+  --plans runs/plans/data --output runs/joint/data
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/joint/data --output-dir runs/joint/student --name joint-short-397b \
+  --warm-start runs/math_teacher/short/checkpoint_info.json --balance-task-loss --max-steps 18 \
+  --learning-rate 0.00002 --batch-size 16 --seed 3091
 ```

@@ -1,0 +1,26 @@
+{
+  "seed": 3091,
+  "revisions": {
+    "allenai/tulu-3-sft-mixture": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+    "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "nvidia/OpenCodeInstruct": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d",
+    "google/IFEval": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "HuggingFaceH4/MATH-500": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "google-research-datasets/mbpp": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "DigitalLearningGmbH/MATH-lighteval": "0530c78699ea5e8eb5530600900e1f328b48acad",
+    "HuggingFaceH4/no_robots": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+    "allenai/IF_sft_data_verified": "82aa64d36baf42e28c06cc263969c6cb130c48db"
+  },
+  "input_hashes": {
+    "runs/concise/data": "5bb1296972c0bb8f7588552b69e6724da43903fb42831d0dbf81561a84cd8fb4",
+    "runs/plans/data": "f278985a455ca25fe86c0a8ce270434cf85e065789f43bec3eb2231bbfe7850e"
+  },
+  "counts": {
+    "code": 401,
+    "math": 323,
+    "instruction": 234
+  },
+  "files": {
+    "sft.jsonl": "3c51bc0a2b5f8bbc1a56ce2dd02b0faec6866e2253d5863a679ba63a04845eea"
+  }
+}
