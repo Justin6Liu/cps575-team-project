@@ -1,0 +1,9 @@
+{
+  "checkpoint": "tinker://2de06be0-5a70-5a40-a75a-3706e7b84544:train:0/sampler_weights/hard-code-27184",
+  "action": "retired after development evaluation",
+  "paths": [
+    "tinker://2de06be0-5a70-5a40-a75a-3706e7b84544:train:0/sampler_weights/hard-code-27184",
+    "tinker://2de06be0-5a70-5a40-a75a-3706e7b84544:train:0/weights/hard-code-27184"
+  ],
+  "development_sha256": "020613f2af55884ac670fb9a011e7ee357f06b255ecf21eb43b96cfc07e8fda6"
+}

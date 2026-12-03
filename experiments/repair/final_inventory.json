@@ -1,0 +1,30 @@
+{
+  "count": 10,
+  "bytes": 7567941468,
+  "submissions": {
+    "new_private": {
+      "file": "submissions/private-81.64/submission.json",
+      "sha256": "3c8858353b7f868e791da1e184b669ab844142e7b1de9e6ffc77f16722084c66",
+      "mean": 0.8163502686777986,
+      "sampler": "tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/sampler_weights/finish-math-27183",
+      "public": false,
+      "expiry": null
+    },
+    "published": {
+      "file": "submissions/private-81.43/submission.json",
+      "sha256": "28be606adef799a076ac9658b76902bd9d17cdb4333247d947f748700f75409b",
+      "mean": 0.8143466274672603,
+      "sampler": "tinker://9d9ed9dc-c383-5c2b-8464-a02cb7d8d140:train:0/sampler_weights/self-verified-18",
+      "public": true,
+      "expiry": null
+    },
+    "previous_published": {
+      "file": "submission.json",
+      "sha256": "6a5b34d75c65c11604501418f8fe05ee095a4f11041ec3d56d07a4b2eea5a1c8",
+      "mean": 0.8137178287577724,
+      "sampler": "tinker://d08ae025-0be1-5da1-80a2-4cad42d7c3f6:train:0/sampler_weights/short-397b-math",
+      "public": true,
+      "expiry": null
+    }
+  }
+}
