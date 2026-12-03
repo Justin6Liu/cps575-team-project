@@ -2,6 +2,8 @@
 
 ## Upload-ready checkpoint
 
+The selected 81.43% sampler is now public on Tinker. After publication, Tinker confirmed public access and no expiry for the exact checkpoint in the [81.43% submission.json](submissions/private-81.43/submission.json). Use this file for the Gradescope upload.
+
 [submission.json](submission.json) is pinned to the 81.37% checkpoint selected for upload. Tinker confirmed public access and no expiry. The file is byte-for-byte identical to the validated full evaluation from the 12-update math run. SHA-256 is 6a5b34d75c65c11604501418f8fe05ee095a4f11041ec3d56d07a4b2eea5a1c8. Further experiments target a mean of 85% and record their results separately.
 
 ## Full public evaluations
@@ -362,7 +364,7 @@ The account listed 32 artifacts at the initial inventory. One active training ru
 
 ### Preference learning on independently checked answers
 
-The verified student-completion run gave 82.64% IFEval, 85.40% MATH-500 and 76.26% MBPP. Its mean of 81.43% exceeded the pinned result by 0.06 percentage points. This is a small public-set difference, with five fewer Python tasks and two fewer math tasks solved. The 81.43% checkpoint is private. Selecting a successor requires weighing the three task results and the unseen course benchmarks.
+The verified student-completion run gave 82.64% IFEval, 85.40% MATH-500 and 76.26% MBPP. Its mean of 81.43% exceeded the pinned result by 0.06 percentage points. This is a small public-set difference, with five fewer Python tasks and two fewer math tasks solved. At the time of this evaluation the 81.43% checkpoint was private. Selecting a successor requires weighing the three task results and the unseen course benchmarks.
 
 To test whether the student can learn from its own mistakes, regenerate three responses on each of the 201 training prompts that had mixed outcomes. Retain a correct and an incorrect completed response, choosing the pair closest in length if several qualify. Both responses share the same user prompt. Exclude truncated responses from both sides. Use the frozen 81.37% parent for the reference probabilities, and apply the Tinker Cookbook's DPO loss only to the generated tokens. The training run uses a single pass, eight pairs per batch, beta 0.1 and learning rate 0.000008.
 
