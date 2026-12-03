@@ -160,14 +160,16 @@ def train(args):
         if args.max_steps is not None and steps >= args.max_steps:
             break
 
-    state = client.save_state(name=args.name, ttl_seconds=None).result().path
-    sampler = client.save_weights_for_sampler(name=args.name, ttl_seconds=None).result().path
+    ttl_seconds = args.checkpoint_ttl_hours * 3600 if args.checkpoint_ttl_hours else None
+    state = client.save_state(name=args.name, ttl_seconds=ttl_seconds).result().path
+    sampler = client.save_weights_for_sampler(name=args.name, ttl_seconds=ttl_seconds).result().path
     stage = "distillation" if baseline else "sft"
     info = {
         "stage": "continuation" if args.warm_start else stage, "base_model": MODEL,
         "renderer_name": RENDERER, "state_path": state, "checkpoint_path": sampler,
         "resumed_from": parent["state_path"] if parent else None,
-        "published": False, "sft_sha256": sft_sha, "teacher": teacher,
+        "published": False, "checkpoint_ttl_seconds": ttl_seconds,
+        "sft_sha256": sft_sha, "teacher": teacher,
         "trained_example_ids": sorted(seen_examples),
         "counts": counts, "dropped": dropped, "assistant_target_tokens": token_counts,
         "training_example_exposures": training_exposures, "training_input_tokens": training_tokens,
@@ -205,7 +207,10 @@ def main():
     parser.add_argument("--max-steps", type=positive_int)
     parser.add_argument("--max-length", type=positive_int, default=2048)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--publish", action="store_true")
+    storage = parser.add_mutually_exclusive_group()
+    storage.add_argument("--publish", action="store_true")
+    storage.add_argument("--checkpoint-ttl-hours", type=positive_int,
+                         help="Automatically expire a private experimental sampler and training state")
     parser.add_argument("--balance-task-loss", action="store_true",
                         help="Rescale assistant-token loss so each task has equal total weight")
     parser.add_argument("--dry-run", action="store_true", help="Build datums without a Tinker run")

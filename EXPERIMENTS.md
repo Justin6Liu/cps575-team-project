@@ -26,6 +26,7 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Concise math from 12-update parent](experiments/concise/short_parent_results.json) | 81.77 | 82.60 | 75.49 | 79.95 |
 | [Joint short continuation](experiments/joint/results.json) | 73.51 | 82.60 | 76.26 | 77.46 |
 | [397B worked math, 20 updates](experiments/math_teacher/twenty_results.json) | 78.98 | 81.20 | 75.49 | 78.55 |
+| [Group-centered outcome rewards](experiments/reward/results.json) | 80.53 | 82.60 | 75.88 | 79.67 |
 | [Verified student completions](experiments/rejection/results.json) | 82.64 | 85.40 | 76.26 | 81.43 |
 
 ## December 3, 2026
@@ -367,4 +368,19 @@ uv run --locked --env-file .env python -m experiments.verified_preferences \
   --parent runs/math_teacher/short --selections runs/rejection/distinct \
   --plans runs/plans/pool --math runs/math_teacher/pool --output runs/preference/student
 uv run --locked --env-file .env python -m experiments.evaluate_run runs/preference/student
+```
+
+### Scale the verified mixture with a storage limit
+
+The prior short continuations saw at most a few hundred examples. For a larger comparison, start from the 81.43% verified-completion student. Combine worked math and verified Python and instruction answers from prior experiments, then add 896 independently tested Python implementations and 640 publisher-verified instruction examples from training splits. Deduplicate IDs and normalized prompts. Apply the same held-out prompt and Python assertion exclusions to the new source problems. Train for one pass at a lower learning rate with a batch of 32. Both new private artifacts are created with a 24-hour expiry. Selected submission weights remain permanent.
+
+```sh
+uv run --locked python -m experiments.prepare_verified_mixture \
+  --reference runs/reference/data --worked runs/math_teacher/data --plans runs/plans/data \
+  --large runs/large_teacher/data --output runs/verified_mix/data
+uv run --locked --env-file .env python -m finetune.train --data-dir runs/verified_mix/data \
+  --output-dir runs/verified_mix/student --name verified-mixture \
+  --warm-start runs/rejection/student/checkpoint_info.json --learning-rate 0.000012 \
+  --batch-size 32 --seed 7329 --max-length 3072 --checkpoint-ttl-hours 24
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/verified_mix/student
 ```
