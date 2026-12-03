@@ -1,0 +1,9 @@
+{
+  "checkpoint": "tinker://e148738b-3485-520d-ac09-d40eefb77ced:train:0/sampler_weights/finish-math-27184",
+  "action": "retired after development evaluation",
+  "paths": [
+    "tinker://e148738b-3485-520d-ac09-d40eefb77ced:train:0/sampler_weights/finish-math-27184",
+    "tinker://e148738b-3485-520d-ac09-d40eefb77ced:train:0/weights/finish-math-27184"
+  ],
+  "development_sha256": "97ea4404462371b3d2e20773411998834ac807e7bd0aee27e8003dbf6f0f7ee0"
+}
