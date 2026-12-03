@@ -1,0 +1,58 @@
+{
+  "incumbent": "tinker://9d9ed9dc-c383-5c2b-8464-a02cb7d8d140:train:0/sampler_weights/self-verified-18",
+  "draws": 20000,
+  "seed": 575,
+  "method": "Paired within benchmark, independently resampled prompts, IFEval instruction denominators recalculated. IFEval gained/lost uses strict-prompt outcomes. Item-sampling uncertainty only.",
+  "comparisons": {
+    "math": {
+      "checkpoint": "tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/sampler_weights/finish-math-27183",
+      "paired_by_task": {
+        "ifeval": {
+          "score_delta_pp": 0.6119873047957198,
+          "gained": 20,
+          "lost": 13
+        },
+        "math500": {
+          "score_delta_pp": -0.4,
+          "gained": 13,
+          "lost": 15
+        },
+        "mbpp": {
+          "score_delta_pp": 0.38910505836575876,
+          "gained": 4,
+          "lost": 3
+        }
+      },
+      "overall_delta_pp": 0.2003641210538262,
+      "bootstrap95_pp": [
+        -0.9174587161356355,
+        1.3439163246306454
+      ]
+    },
+    "instruction": {
+      "checkpoint": "tinker://d801a464-e448-515a-9c83-4fe1d5a60619:train:0/sampler_weights/content-format-27183",
+      "paired_by_task": {
+        "ifeval": {
+          "score_delta_pp": -2.1444766552746715,
+          "gained": 23,
+          "lost": 35
+        },
+        "math500": {
+          "score_delta_pp": -0.4,
+          "gained": 18,
+          "lost": 20
+        },
+        "mbpp": {
+          "score_delta_pp": 0.38910505836575876,
+          "gained": 5,
+          "lost": 4
+        }
+      },
+      "overall_delta_pp": -0.7184571989696376,
+      "bootstrap95_pp": [
+        -2.044721996734008,
+        0.5932959485280762
+      ]
+    }
+  }
+}
