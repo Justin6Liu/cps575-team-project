@@ -1,0 +1,1584 @@
+{
+  "checkpoint": "tinker://2de06be0-5a70-5a40-a75a-3706e7b84544:train:0/sampler_weights/hard-code-27184",
+  "development_sha256": "8c8832876e22e9f31de5c190edefddda34dfea7cd6fe3cce805aa58d06fe17b8",
+  "correct": {
+    "math": 39,
+    "instruction": 33,
+    "code": 106
+  },
+  "total": {
+    "math": 48,
+    "instruction": 48,
+    "code": 128
+  },
+  "items": [
+    {
+      "id": "competition-train:3013",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 459
+    },
+    {
+      "id": "robots:0ea9a786d2ef869641156004965c81978a789344f523e3b39cd68d66b1f42fce",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 104
+    },
+    {
+      "id": "opencode:bcbacc76ec136dee6ff237fc5ae049a5",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 260
+    },
+    {
+      "id": "opencode:672f891eb4b9680ebeebb39a130ce5c9",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 116
+    },
+    {
+      "id": "robots:4ae66e4af1798bd304f7a35f7ca0c0012e8a3f02f13b415ccf182e662b28c529",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 51
+    },
+    {
+      "id": "robots:d3692122395e8e3a46b3ea36cff2fb098d6d9d5a83aa00d9eb9d42037c7fce02",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 104
+    },
+    {
+      "id": "opencode:f265e3f4727990af0d03ee47c936d83d",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 230
+    },
+    {
+      "id": "opencode:f41624578ad5f53d750e95ab4ebead83",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 194
+    },
+    {
+      "id": "opencode:808daf7e9de1a428e1a62bbb39a2caf2",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 80
+    },
+    {
+      "id": "opencode:2db4ffb1e0763ae8de2fd298b22885a5",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 202
+    },
+    {
+      "id": "opencode:cd03c7d557e24ec75ef56f32a19f8570",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 212
+    },
+    {
+      "id": "opencode:fc278d958cb72bb3c0807463c395547b",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 215
+    },
+    {
+      "id": "robots:e3be034e9acd7aa5cea6d04eab59ae5c6b92bedacd2fe1d5053a518a75bb7400",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 69
+    },
+    {
+      "id": "opencode:90632e2bb8312a2c2f439adb596fbf99",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 135
+    },
+    {
+      "id": "competition-train:3632",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 923
+    },
+    {
+      "id": "opencode:06586c3f549c15d0a99e7edc0ee66afa",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 106
+    },
+    {
+      "id": "opencode:d97e2c71e952779123bb306918997e51",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 158
+    },
+    {
+      "id": "opencode:27b0fd7a389e1af85e6768351ed52a9d",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 34
+    },
+    {
+      "id": "opencode:95252a2ed65c69255cda5a1f8783f10d",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 244
+    },
+    {
+      "id": "opencode:362ea3653ea0a5dd8e1a6b1bdd9eb513",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 255
+    },
+    {
+      "id": "opencode:e1a1bbfb4d40b7fe07412d5a6d0fe437",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 366
+    },
+    {
+      "id": "opencode:93e06ac54a01c17ca21e45d94ebcdd9a",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 191
+    },
+    {
+      "id": "competition-train:2602",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 94
+    },
+    {
+      "id": "opencode:f84bf72421d73d09bcdac7c24245cb9b",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 103
+    },
+    {
+      "id": "competition-train:313",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 325
+    },
+    {
+      "id": "opencode:1a074cc03ff184fa05767faa4e62c1f5",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 237
+    },
+    {
+      "id": "opencode:25434b498a1807484c46cabd906cdccf",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 112
+    },
+    {
+      "id": "robots:a8f2c21e1203f848cdef2fb4fe08b00fc9082f95d7fe671bc2026cfbe8d74172",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 127
+    },
+    {
+      "id": "robots:3f12f7348de082012e371ffc7d8aa79f08c7f5195df9074a524f0f23e9e4f549",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 72
+    },
+    {
+      "id": "competition-train:6821",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 652
+    },
+    {
+      "id": "opencode:cbfbd9cd22565c9448a2f1fb4738b64a",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 89
+    },
+    {
+      "id": "opencode:be5876c9a3b804058a9214c1cfd6cd4c",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 53
+    },
+    {
+      "id": "opencode:337e9ef4213aeea54c7e8b43032c2444",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 904
+    },
+    {
+      "id": "opencode:94e1da26ba431fe8a7204b578e979601",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 107
+    },
+    {
+      "id": "opencode:9239075d31589f5a424e661f0b9364fd",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 62
+    },
+    {
+      "id": "opencode:38d166796d2283fccdc8d609726478b4",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 179
+    },
+    {
+      "id": "opencode:5b1ee400a2d5f69ca2c52a8ea06bb058",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 240
+    },
+    {
+      "id": "competition-train:3063",
+      "task": "math",
+      "passed": false,
+      "capped": true,
+      "tokens": 4096
+    },
+    {
+      "id": "opencode:44f82a5b4cb9d6b127248ea67c7cfdc9",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 174
+    },
+    {
+      "id": "robots:4147be6eb45cc838aa4b64d5cd67bddab5b6c134763dadf4936d7b2de159d445",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 90
+    },
+    {
+      "id": "opencode:01588646dda3c580d0561a70d6833bdc",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 171
+    },
+    {
+      "id": "opencode:59b758f4df674a52d3cbe3a749667b82",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 151
+    },
+    {
+      "id": "robots:c074f5a7cd0c4b48fe88fc402a592fba75f37c7504b1838a62a97dcd7cd45fd7",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 197
+    },
+    {
+      "id": "opencode:012dc1bcfeebfab0a116d8459bf38981",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 186
+    },
+    {
+      "id": "opencode:10e90a145d072fb06ba2c0340fffc5ef",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 124
+    },
+    {
+      "id": "competition-train:2261",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 339
+    },
+    {
+      "id": "robots:9bb9de29d15a07fe35fd3ef4fba036eed2b3fda11d37b282acce0753ac6848a7",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 96
+    },
+    {
+      "id": "robots:43b2ab6987c4fe6ceec67d65b507fe7d952b32e14c15cec31ab3464738540297",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 201
+    },
+    {
+      "id": "opencode:b780823c1278450868ce40f891409f31",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 425
+    },
+    {
+      "id": "competition-train:733",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 435
+    },
+    {
+      "id": "opencode:bfeb96677078f51f034525ea7fe8ef2d",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 142
+    },
+    {
+      "id": "competition-train:5152",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 129
+    },
+    {
+      "id": "opencode:31e2194af449c3c1e97f4368bc087a06",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 136
+    },
+    {
+      "id": "opencode:e2d5cd09f0da6dd96cbc9568133400bc",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 185
+    },
+    {
+      "id": "competition-train:4698",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 345
+    },
+    {
+      "id": "opencode:a017b47d914d973a9482fdd6e777d944",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 279
+    },
+    {
+      "id": "competition-train:4599",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 904
+    },
+    {
+      "id": "opencode:def5c7bb2fa02dc9bf786291b219a4e3",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 203
+    },
+    {
+      "id": "robots:c6af095014ceed3c6e3ec3af3f1aeae207d37376edae66817cc02a42d62111ae",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 45
+    },
+    {
+      "id": "opencode:f0e315260a89e8352770798a62df3017",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 132
+    },
+    {
+      "id": "opencode:d02516fa0d9073da5b1de888c160c53b",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 181
+    },
+    {
+      "id": "competition-train:6986",
+      "task": "math",
+      "passed": false,
+      "capped": false,
+      "tokens": 3115
+    },
+    {
+      "id": "opencode:d187f883b7c83b8e527f90f58cbeb623",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 34
+    },
+    {
+      "id": "opencode:04c730aa540f001ab13c35c163bdaa7c",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 129
+    },
+    {
+      "id": "competition-train:7489",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 2556
+    },
+    {
+      "id": "competition-train:3794",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 2004
+    },
+    {
+      "id": "robots:64c9a49b2359834f4ae837058e71212726eb3165b4eeeb233a08a27563074be5",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 93
+    },
+    {
+      "id": "robots:c5da42984f635b26ae0b46f5cbb1d8631198c28f3f8215e7bfef5a5b32c13d49",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 341
+    },
+    {
+      "id": "competition-train:4653",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 481
+    },
+    {
+      "id": "robots:a9c9f6926918d377ff3d5e13d87b261d98f4c0cbf4cc8b17c720519ea2f8dda9",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 164
+    },
+    {
+      "id": "competition-train:2743",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 418
+    },
+    {
+      "id": "competition-train:6458",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 280
+    },
+    {
+      "id": "robots:104a2c5d7db9c09bb87cccb526845e685ce67c4f791a53b5a312c83b0dc469c8",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 94
+    },
+    {
+      "id": "opencode:9013d8b215cd134e298fa9bd751c00ca",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 112
+    },
+    {
+      "id": "opencode:97536329f148ac1834f0b50d72bfe5fd",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 194
+    },
+    {
+      "id": "opencode:28f5222d481ca226dcaabc7642c4e0ec",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 87
+    },
+    {
+      "id": "competition-train:4540",
+      "task": "math",
+      "passed": false,
+      "capped": true,
+      "tokens": 4096
+    },
+    {
+      "id": "opencode:2c9d6e08a9e71c528f17ec763fef81e3",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 126
+    },
+    {
+      "id": "robots:4922a0eb5ff6c19dab711ede0459a34cfa722e88dda7b35adca85dea9f2635ea",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 128
+    },
+    {
+      "id": "competition-train:4447",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 276
+    },
+    {
+      "id": "opencode:077322a10f2966495c30bcf4d6ffd281",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 40
+    },
+    {
+      "id": "competition-train:4616",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 2691
+    },
+    {
+      "id": "opencode:338e2473053f42c0f37c7c2d7a65bf73",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 214
+    },
+    {
+      "id": "robots:f49a5458817bca98b95f10822651413a0a5e655d462bb52ee95a4a13c08fefe0",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 132
+    },
+    {
+      "id": "competition-train:2332",
+      "task": "math",
+      "passed": false,
+      "capped": false,
+      "tokens": 377
+    },
+    {
+      "id": "robots:01978f41fb9801bd51135d8c0beb5b8d8eec805196b4cb045b479831ab8f3811",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 114
+    },
+    {
+      "id": "opencode:1e9f72d9dee9716c98cc5bdf860d4c27",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 903
+    },
+    {
+      "id": "opencode:4e1bd34cd47dd778fcaa1a335442aa1a",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 32
+    },
+    {
+      "id": "opencode:35cce3f5ba23febfbe2ea2957dbd6054",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 106
+    },
+    {
+      "id": "robots:47e66c586db56b03912f8283cab3ca950c89375f5f1ad92fd479a1a5bfdb4b3d",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 182
+    },
+    {
+      "id": "opencode:ecb65b4abb840bda336a976859a77499",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 93
+    },
+    {
+      "id": "competition-train:47",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 222
+    },
+    {
+      "id": "opencode:ec15cc04ba513907b4ceecae1ca00614",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 440
+    },
+    {
+      "id": "opencode:ab4b7b9381309029b0429c874969d52c",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 46
+    },
+    {
+      "id": "opencode:61ffc2b3fc69749266d2ecebe5bca3df",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 247
+    },
+    {
+      "id": "robots:71e7c5829fa814e7735c9e31bb31d383d94c1fbd71f2c9251a6c086aed7bc016",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 107
+    },
+    {
+      "id": "opencode:119f1c820b53726cfc3f78593168a2dd",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 228
+    },
+    {
+      "id": "opencode:3ae6a49b27ab515d44f08893e3b9e2ba",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 89
+    },
+    {
+      "id": "opencode:cacea194d584d6c4897c6dfb2a42c85b",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 92
+    },
+    {
+      "id": "opencode:c3f75fa9d11688965b676a5fce841327",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 203
+    },
+    {
+      "id": "competition-train:2738",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 224
+    },
+    {
+      "id": "competition-train:5068",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 355
+    },
+    {
+      "id": "opencode:b555cf1dc9296f47a0d476124209be4f",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 318
+    },
+    {
+      "id": "opencode:15dc3a89862839801b99ec34ccad4c74",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 278
+    },
+    {
+      "id": "opencode:8493d4aa041523b1eb7c718f57b269fd",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 302
+    },
+    {
+      "id": "opencode:3b49a424c3e457fb5f1c99d981a56580",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 200
+    },
+    {
+      "id": "opencode:555804f5065c58759e12472a645ddc8b",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 128
+    },
+    {
+      "id": "opencode:bb54287a8faf048eb10105822a4d2043",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 156
+    },
+    {
+      "id": "opencode:75d85285a33c3a63f19da18474ff414f",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 183
+    },
+    {
+      "id": "competition-train:2709",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 252
+    },
+    {
+      "id": "opencode:9b8d29b7fec9da3d5689bd297f08f7f8",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 112
+    },
+    {
+      "id": "opencode:e6be7a05b4a4e8bcad68b4cfebf5e7a3",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 136
+    },
+    {
+      "id": "opencode:60e59d0ef5fa71787b6a8e6c5cbd8cd0",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 72
+    },
+    {
+      "id": "opencode:0547cf6d40d482eff297080c5edef16e",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 386
+    },
+    {
+      "id": "opencode:6841850eb7818e748ec75942dd98e5fd",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 176
+    },
+    {
+      "id": "opencode:c130c88eed3f748c0603fbeeebc5ee77",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 153
+    },
+    {
+      "id": "opencode:7818990c022420759168819bcd177209",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 94
+    },
+    {
+      "id": "competition-train:4100",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 1298
+    },
+    {
+      "id": "robots:33181a156a777c31ab48d4acb5d36370dad63063e69f3ca15196d24be6d55f95",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 283
+    },
+    {
+      "id": "opencode:5b3e000e3104a3080a52d6b3f26ef53c",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 168
+    },
+    {
+      "id": "robots:a29ccc13dfe5c6defc32b4324b7709f5a787967c387c3a51c80862f8938a0a30",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 64
+    },
+    {
+      "id": "competition-train:4042",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 631
+    },
+    {
+      "id": "robots:e45ce15f99bd0208e867fa33d74def46ba386df2e784e1f57defd0cdb8293358",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 296
+    },
+    {
+      "id": "opencode:8d134ff014dcbcbd60988a23603ae1db",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 216
+    },
+    {
+      "id": "opencode:041809174387539225df48d6b85108d7",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 192
+    },
+    {
+      "id": "opencode:ac258c8aec57fb0ffb7ba96355b374ad",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 90
+    },
+    {
+      "id": "robots:0bacb555bd11f73bffc8fa6814ad6c81cd0fefb6bed1650e32ad17e426e3974a",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 247
+    },
+    {
+      "id": "opencode:40cf3375c06e8bde382d7e6896c78a00",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 204
+    },
+    {
+      "id": "opencode:b27b69954f08f216d25aeb3a637fa218",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 110
+    },
+    {
+      "id": "opencode:7d57a079ff358a906daceb4714bbea65",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 401
+    },
+    {
+      "id": "opencode:225eb28277ba9e0b52d94bc525b43180",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 249
+    },
+    {
+      "id": "opencode:785ec6c562574a63449bc955bbd688f3",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 354
+    },
+    {
+      "id": "robots:8cd0635081090bbd6840483d058a47bfe577ab535c105a40096679d93a5ff84c",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 86
+    },
+    {
+      "id": "competition-train:2113",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 876
+    },
+    {
+      "id": "opencode:d3c698761062c2b926db2b61a39cb8a4",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 375
+    },
+    {
+      "id": "robots:837f449fdc4338d27458579881d353ceffe6d2b35e83d6f3602c21591b5a35b8",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 569
+    },
+    {
+      "id": "opencode:f9428f36a6b37b57f14e7404907fd899",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 194
+    },
+    {
+      "id": "robots:1c5e0bcb9ec6a97a4ca156826979da4a667913165ed850e05f685961bf58b337",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 327
+    },
+    {
+      "id": "robots:31464db1d5f61215c5c5fa39c6b16e243a19f3198d66faccece457653a302cc3",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 109
+    },
+    {
+      "id": "opencode:02e746b73dc21709c38aab62cb0e152a",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 156
+    },
+    {
+      "id": "opencode:83a042f69c259b84e102bdee5bc76626",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 76
+    },
+    {
+      "id": "opencode:acab3a685a9847c5199ccab4f62c1479",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 93
+    },
+    {
+      "id": "opencode:791cf218835c2eb6f7a9ec143096f8a0",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 120
+    },
+    {
+      "id": "opencode:4b69da27a80daff65cfcc82b5406313e",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 204
+    },
+    {
+      "id": "competition-train:7411",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 1054
+    },
+    {
+      "id": "robots:51dd3f1d9af309370cf42c4da696d4fa8dfbf009cefaa89f2f8d17b7ec3218db",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 210
+    },
+    {
+      "id": "opencode:ea9a75771fb339c104af6609589f1aa0",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 223
+    },
+    {
+      "id": "robots:23e19eafeae14739c12c86e184c4e586ba63a2113a129086f4286fcafcb08605",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 73
+    },
+    {
+      "id": "robots:89afde7e0d28c50c0232488d7d0bb5155e9755950f11ff6a97269ec4615a91ae",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 110
+    },
+    {
+      "id": "competition-train:2453",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 596
+    },
+    {
+      "id": "competition-train:5210",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 167
+    },
+    {
+      "id": "opencode:a000a0f275896292067e65d21537b080",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 234
+    },
+    {
+      "id": "opencode:bc9f29274382ebd99273e1d0a860dccf",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 150
+    },
+    {
+      "id": "opencode:1dff3408e059d7a4dc2cc5481b705358",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 136
+    },
+    {
+      "id": "opencode:94501f6e4c448e6cea514bb1dcf97b73",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 326
+    },
+    {
+      "id": "robots:6e43533fe027e5393794b585898d0d61032630abecd5ef5644d0e8d3493b302f",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 175
+    },
+    {
+      "id": "opencode:b795a6b0fc3c8afde34c0065fcc67854",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 133
+    },
+    {
+      "id": "opencode:ab11ac1bb5239d08af70ba3ec4895537",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 118
+    },
+    {
+      "id": "opencode:e45cee99eab2b741d58aa403ddfa0379",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 278
+    },
+    {
+      "id": "robots:19f611ec523d6b4423f45db314c73cbe75b6a5f4133a83c652a34a2ee7dc2670",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 104
+    },
+    {
+      "id": "competition-train:3371",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 129
+    },
+    {
+      "id": "robots:259711a50f815c6a1b5a0299ff209ba694d0b7f6f321eda2a85e9cdacfe39789",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 63
+    },
+    {
+      "id": "opencode:b42da50958dde40d813cb617c4f08ea8",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 213
+    },
+    {
+      "id": "robots:63e3d5330ea107ced65a129f757fbda8f9b0c714cc023d62f2b4bc89707b4f69",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 72
+    },
+    {
+      "id": "opencode:2ff8f28ffcbfa1376af8c3492f25f348",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 522
+    },
+    {
+      "id": "opencode:98cd64c8187772b0a5f726b0a472e8d6",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 168
+    },
+    {
+      "id": "robots:6111eb678860edf25d2365a3565809e60829bb22a4460e33f1debeb32574aba1",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 220
+    },
+    {
+      "id": "competition-train:1638",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 795
+    },
+    {
+      "id": "opencode:348cc341ab474ebaa2a0faa34caf89a0",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 116
+    },
+    {
+      "id": "competition-train:1242",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 423
+    },
+    {
+      "id": "opencode:30d32b4703361324fed6ca8dc8c72ca1",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 153
+    },
+    {
+      "id": "competition-train:5011",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 526
+    },
+    {
+      "id": "opencode:fda46003b3051cf9a30a06d9db618bb8",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 124
+    },
+    {
+      "id": "opencode:f8b0bdd845c667653f191587c73674ea",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 214
+    },
+    {
+      "id": "opencode:2ca56c3060c99386d9ab3f2d2a3302bc",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 137
+    },
+    {
+      "id": "robots:096916c78e302dd3a46aa068bb0d88b0173384dc1d1ed450583abe2729013191",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 38
+    },
+    {
+      "id": "robots:b3f5c7075560d3b82ecf1d8804b6734200fc77e9a0e0c01e00f38f4bb57ea550",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 232
+    },
+    {
+      "id": "competition-train:7382",
+      "task": "math",
+      "passed": false,
+      "capped": true,
+      "tokens": 4096
+    },
+    {
+      "id": "competition-train:7381",
+      "task": "math",
+      "passed": false,
+      "capped": true,
+      "tokens": 4096
+    },
+    {
+      "id": "opencode:9406c996109c4808bd0b0309ec6ba18d",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 83
+    },
+    {
+      "id": "opencode:b22b02dbf11872d32d04209d3ad43a3b",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 252
+    },
+    {
+      "id": "competition-train:1137",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 732
+    },
+    {
+      "id": "opencode:1442a9576e3f4ee7e3c05cf22d8e1c08",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 496
+    },
+    {
+      "id": "competition-train:7116",
+      "task": "math",
+      "passed": false,
+      "capped": false,
+      "tokens": 966
+    },
+    {
+      "id": "opencode:7d6db7ca2a25c68ef5def76ec6514b64",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 154
+    },
+    {
+      "id": "opencode:1d33d2c683aab6ae62daf0383b937207",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 149
+    },
+    {
+      "id": "robots:af3eb2af2f109c592f9ab2b47be024554c1bab6d86da14ced78e7cce202c421a",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 101
+    },
+    {
+      "id": "opencode:d08b75bd15930bb5f1999ada214c96a4",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 83
+    },
+    {
+      "id": "opencode:c5894969da910b9e577637cdb48e425c",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 128
+    },
+    {
+      "id": "robots:0921651ee855da6b7feeff4e4af6132b2d22b8c8cecf74ae2ba583325fc93058",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 67
+    },
+    {
+      "id": "opencode:7f8730c06da033c9f8af38926489d000",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 157
+    },
+    {
+      "id": "opencode:0fdb76de099aa392373bb51ebbf221e1",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 252
+    },
+    {
+      "id": "competition-train:2671",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 1681
+    },
+    {
+      "id": "opencode:81cb8068ff41d9487a12e9f3316aef6e",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 168
+    },
+    {
+      "id": "opencode:77c49323073b73fd69e488293be57e65",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 166
+    },
+    {
+      "id": "competition-train:4096",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 1011
+    },
+    {
+      "id": "robots:17157271d31d7f5d5982813adeac2a065535c90efb8f7edf50dde560b378eb6e",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 185
+    },
+    {
+      "id": "opencode:51f041ced0e03b0a0ccaba72fd703be4",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 129
+    },
+    {
+      "id": "opencode:b902c996bb9d7f620c1d021b7ad61912",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 190
+    },
+    {
+      "id": "opencode:5f567e521e7a390b4b9cb982d2bf4c92",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 156
+    },
+    {
+      "id": "opencode:c66bb5170ddba6531886e2b833094cf6",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 85
+    },
+    {
+      "id": "competition-train:5595",
+      "task": "math",
+      "passed": false,
+      "capped": false,
+      "tokens": 767
+    },
+    {
+      "id": "competition-train:3567",
+      "task": "math",
+      "passed": false,
+      "capped": true,
+      "tokens": 4096
+    },
+    {
+      "id": "opencode:d16bdcf3762f2c5df2a438cb9b01ef94",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 119
+    },
+    {
+      "id": "opencode:acfa9bb4cbec440a232e40f80a94c801",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 230
+    },
+    {
+      "id": "opencode:b9545732679a2a7cc5dd6c1f4067fa1a",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 44
+    },
+    {
+      "id": "robots:101c16d7085a8dca0e9dd85205d38ce06211873d86dbbd882331ba4452ecd5d4",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 102
+    },
+    {
+      "id": "competition-train:4317",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 2000
+    },
+    {
+      "id": "opencode:d460ce7fe10c68cc7ef816ff552b1e2f",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 247
+    },
+    {
+      "id": "opencode:f79378a6966797f4ada89864c833045d",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 164
+    },
+    {
+      "id": "robots:d9163161a3a4984e583c67de3160e987db6c2016d41b7b38bc9f5b5dd54d95c3",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 124
+    },
+    {
+      "id": "competition-train:1546",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 275
+    },
+    {
+      "id": "robots:de02cd372a61e726383683451a31613bf2b4bd7971f7759f5fcf7cc5aa92c9d2",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 62
+    },
+    {
+      "id": "robots:613e56653c251c3b53f553c1f6439b8161b558f3c43b6a1071d5dfe6a16618f6",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 117
+    },
+    {
+      "id": "opencode:5a712743d4ca22145f324cb094b0c253",
+      "task": "code",
+      "passed": false,
+      "capped": false,
+      "tokens": 262
+    },
+    {
+      "id": "robots:8432652098a896c28e60a2b9787d4ecb951c6ccf2cc4af6a09fe8a887b75ed2d",
+      "task": "instruction",
+      "passed": false,
+      "capped": false,
+      "tokens": 220
+    },
+    {
+      "id": "competition-train:5196",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 652
+    },
+    {
+      "id": "opencode:fa23f37b9ea57a7f56262df584cb53b6",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 90
+    },
+    {
+      "id": "competition-train:3478",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 938
+    },
+    {
+      "id": "opencode:ffffe93221b03649bd0bdb52feccebd4",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 196
+    },
+    {
+      "id": "robots:1ab5709f8d4bc234c8f226e05bda9e729b1a0411644fbe2388d4eb9165866ecc",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 57
+    },
+    {
+      "id": "opencode:5e59c20372204b72023871b4e9f8dd2b",
+      "task": "code",
+      "passed": true,
+      "capped": false,
+      "tokens": 201
+    },
+    {
+      "id": "robots:19397dfbb2edc901922631f6f5faba9e52b762a291b2d63fa9272f52c115fbef",
+      "task": "instruction",
+      "passed": true,
+      "capped": false,
+      "tokens": 59
+    },
+    {
+      "id": "competition-train:4330",
+      "task": "math",
+      "passed": true,
+      "capped": false,
+      "tokens": 473
+    }
+  ]
+}

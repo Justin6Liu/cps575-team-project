@@ -1,0 +1,370 @@
+{
+  "rates_per_million_tokens": {
+    "9B": {
+      "input": 0.3,
+      "output": 0.807,
+      "train": 1.463
+    },
+    "397B": {
+      "input": 1.65,
+      "output": 7.5,
+      "train": 6.6
+    }
+  },
+  "pricing": "https://thinkingmachines.ai/tinker/pricing/",
+  "assumption": "uncached input, excludes storage; token-based estimate, no billing data",
+  "total_usd": 4.262117684000001,
+  "by_stage_usd": {
+    "repair-generation": 0.593537901,
+    "finish_math-generation": 0.896611077,
+    "hard-code-audit": 0.08956589999999999,
+    "development": 0.8514624420000001,
+    "content-probe": 0.005813463,
+    "training": 0.557786306,
+    "full-evaluation": 1.267340595
+  },
+  "records": [
+    {
+      "stage": "repair-generation",
+      "source": "runs/repair/draws.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 158226,
+        "output": 156483
+      },
+      "usd": 0.17374958100000001
+    },
+    {
+      "stage": "repair-generation",
+      "source": "runs/repair/extra_draws.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53658,
+        "output": 63510
+      },
+      "usd": 0.06734997
+    },
+    {
+      "stage": "repair-generation",
+      "source": "runs/repair/teacher.jsonl",
+      "model": "397B",
+      "tokens": {
+        "input": 105667,
+        "output": 2559
+      },
+      "usd": 0.19354305
+    },
+    {
+      "stage": "repair-generation",
+      "source": "runs/repair/guided_teacher.jsonl",
+      "model": "397B",
+      "tokens": {
+        "input": 20732,
+        "output": 16625
+      },
+      "usd": 0.1588953
+    },
+    {
+      "stage": "finish_math-generation",
+      "source": "runs/finish_math/draws.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 23220,
+        "output": 304961
+      },
+      "usd": 0.253069527
+    },
+    {
+      "stage": "finish_math-generation",
+      "source": "runs/finish_math/teacher.jsonl",
+      "model": "397B",
+      "tokens": {
+        "input": 46654,
+        "output": 42446
+      },
+      "usd": 0.39532409999999996
+    },
+    {
+      "stage": "finish_math-generation",
+      "source": "runs/finish_math/teacher_retry.jsonl",
+      "model": "397B",
+      "tokens": {
+        "input": 35153,
+        "output": 25362
+      },
+      "usd": 0.24821745
+    },
+    {
+      "stage": "hard-code-audit",
+      "source": "runs/hard_code/audit.jsonl",
+      "model": "397B",
+      "tokens": {
+        "input": 37596,
+        "output": 3671
+      },
+      "usd": 0.08956589999999999
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/dba76bf3a8354cfb/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 93237
+      },
+      "usd": 0.09124425900000001
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/650a63614d7f4733/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 85539
+      },
+      "usd": 0.085031973
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/4796cd3a311f057f/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 73932
+      },
+      "usd": 0.07566512400000001
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/81b978149f169c6c/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 86540
+      },
+      "usd": 0.08583978
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/4b3a774acc972311/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 90520
+      },
+      "usd": 0.08905164
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/3a565e719e789856/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 77257
+      },
+      "usd": 0.078348399
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/ae2eeacafedba500/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 86129
+      },
+      "usd": 0.085508103
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/743f4729bfcfebea/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 88622
+      },
+      "usd": 0.087519954
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/f9512e24261f823a/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 83539
+      },
+      "usd": 0.08341797299999999
+    },
+    {
+      "stage": "development",
+      "source": "runs/repair/development/9564d9f9eefbd1d5/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 53340,
+        "output": 91491
+      },
+      "usd": 0.08983523700000001
+    },
+    {
+      "stage": "content-probe",
+      "source": "runs/rejection/student/content_probe/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 4658,
+        "output": 643
+      },
+      "usd": 0.001916301
+    },
+    {
+      "stage": "content-probe",
+      "source": "runs/constraints/student/content_probe/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 4658,
+        "output": 692
+      },
+      "usd": 0.001955844
+    },
+    {
+      "stage": "content-probe",
+      "source": "runs/constraints/replica/content_probe/responses.jsonl",
+      "model": "9B",
+      "tokens": {
+        "input": 4658,
+        "output": 674
+      },
+      "usd": 0.0019413179999999998
+    },
+    {
+      "stage": "training",
+      "source": "runs/repair/control/student/checkpoint_info.json",
+      "model": "9B",
+      "tokens": {
+        "train": 19137
+      },
+      "usd": 0.027997431
+    },
+    {
+      "stage": "training",
+      "source": "runs/repair/repair/student/checkpoint_info.json",
+      "model": "9B",
+      "tokens": {
+        "train": 19489
+      },
+      "usd": 0.028512407000000003
+    },
+    {
+      "stage": "training",
+      "source": "runs/finish_math/student/checkpoint_info.json",
+      "model": "9B",
+      "tokens": {
+        "train": 51097
+      },
+      "usd": 0.07475491100000001
+    },
+    {
+      "stage": "full-evaluation",
+      "source": "runs/finish_math/student/eval-e1qr2cy1/2026-12-03T22-59-16+00-00_mbpp_NSBRsmKDfgfTnZcFNEKo8c.eval",
+      "model": "9B",
+      "tokens": {
+        "input": 204078,
+        "output": 18107
+      },
+      "usd": 0.075835749
+    },
+    {
+      "stage": "full-evaluation",
+      "source": "runs/finish_math/student/eval-e1qr2cy1/2026-12-03T22-54-22+00-00_ifeval_aaFg9jiXMjVYVoELDHp9Pv.eval",
+      "model": "9B",
+      "tokens": {
+        "input": 27929,
+        "output": 164085
+      },
+      "usd": 0.14079529500000001
+    },
+    {
+      "stage": "full-evaluation",
+      "source": "runs/finish_math/student/eval-e1qr2cy1/2026-12-03T22-56-36+00-00_math_6XNfXvKhdzrpuoC4ZPvA3S.eval",
+      "model": "9B",
+      "tokens": {
+        "input": 86152,
+        "output": 503447
+      },
+      "usd": 0.432127329
+    },
+    {
+      "stage": "training",
+      "source": "runs/finish_math/replica/checkpoint_info.json",
+      "model": "9B",
+      "tokens": {
+        "train": 51097
+      },
+      "usd": 0.07475491100000001
+    },
+    {
+      "stage": "training",
+      "source": "runs/constraints/student/checkpoint_info.json",
+      "model": "9B",
+      "tokens": {
+        "train": 85578
+      },
+      "usd": 0.125200614
+    },
+    {
+      "stage": "full-evaluation",
+      "source": "runs/constraints/student/eval-y5x7z50_/2026-12-03T23-00-15+00-00_math_A5hCFEsTnaZxaAkBuP87hT.eval",
+      "model": "9B",
+      "tokens": {
+        "input": 86152,
+        "output": 475351
+      },
+      "usd": 0.40945385700000003
+    },
+    {
+      "stage": "full-evaluation",
+      "source": "runs/constraints/student/eval-y5x7z50_/2026-12-03T23-03-10+00-00_mbpp_YzTHiNrHriKFEgF7yR79UZ.eval",
+      "model": "9B",
+      "tokens": {
+        "input": 204078,
+        "output": 15675
+      },
+      "usd": 0.073873125
+    },
+    {
+      "stage": "full-evaluation",
+      "source": "runs/constraints/student/eval-y5x7z50_/2026-12-03T22-58-39+00-00_ifeval_nLKngLZfwco8fXtAspvAGn.eval",
+      "model": "9B",
+      "tokens": {
+        "input": 27929,
+        "output": 157220
+      },
+      "usd": 0.13525524000000003
+    },
+    {
+      "stage": "training",
+      "source": "runs/constraints/replica/checkpoint_info.json",
+      "model": "9B",
+      "tokens": {
+        "train": 85578
+      },
+      "usd": 0.125200614
+    },
+    {
+      "stage": "training",
+      "source": "runs/hard_code/student/checkpoint_info.json",
+      "model": "9B",
+      "tokens": {
+        "train": 34643
+      },
+      "usd": 0.050682709
+    },
+    {
+      "stage": "training",
+      "source": "runs/hard_code/replica/checkpoint_info.json",
+      "model": "9B",
+      "tokens": {
+        "train": 34643
+      },
+      "usd": 0.050682709
+    }
+  ]
+}
