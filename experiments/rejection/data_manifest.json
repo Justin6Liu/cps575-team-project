@@ -1,0 +1,42 @@
+{
+  "sampler": "tinker://d08ae025-0be1-5da1-80a2-4cad42d7c3f6:train:0/sampler_weights/short-397b-math",
+  "seed": 8113,
+  "sample_seeds": "one fixed distinct seed per draw",
+  "caps": {
+    "instruction": 768,
+    "code": 900,
+    "math": 1400
+  },
+  "temperature": 0.85,
+  "group": 3,
+  "sources": {
+    "runs/plans/pool": "c4ed15ecef27c96d34e5f09e580846e895c598d00eeb34ddc919cbee024c3ffd",
+    "runs/math_teacher/pool": "d75de62fc6b263aab3a8ca3098e65e4610bda94ffdd3a0cccb0e0855a00666e1"
+  },
+  "revisions": {
+    "allenai/tulu-3-sft-mixture": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+    "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "nvidia/OpenCodeInstruct": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d",
+    "google/IFEval": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "HuggingFaceH4/MATH-500": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "google-research-datasets/mbpp": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "DigitalLearningGmbH/MATH-lighteval": "0530c78699ea5e8eb5530600900e1f328b48acad",
+    "HuggingFaceH4/no_robots": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+    "allenai/IF_sft_data_verified": "82aa64d36baf42e28c06cc263969c6cb130c48db"
+  },
+  "attempted": {
+    "instruction": 160,
+    "code": 224,
+    "math": 224
+  },
+  "accepted": {
+    "code": 216,
+    "instruction": 137,
+    "math": 189
+  },
+  "input_tokens": 366150,
+  "output_tokens": 677299,
+  "files": {
+    "sft.jsonl": "cfb394b21b021fb771a59daa001c8e6eb344550cb22d7b2caa03abfa306d73f8"
+  }
+}

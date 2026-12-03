@@ -19,6 +19,12 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [397B multitask from 35B distillation](experiments/large_teacher/direct_results.json) | 77.37 | 61.60 | 74.71 | 71.23 |
 | [397B worked math, 41 updates](experiments/math_teacher/results.json) | 81.79 | 84.00 | 75.49 | 80.42 |
 | [397B worked math, 12 updates](experiments/math_teacher/short_results.json) | 80.11 | 85.80 | 78.21 | 81.37 |
+| [397B on-policy feedback](experiments/on_policy/results.json) | 76.13 | 84.60 | 77.43 | 79.39 |
+| [Concise math](experiments/concise/results.json) | 82.98 | 84.00 | 74.32 | 80.43 |
+| [Verified plans](experiments/plans/results.json) | 78.94 | 84.00 | 76.65 | 79.86 |
+| [Verified plans, equal task loss](experiments/plans/balanced_results.json) | 79.78 | 79.00 | 75.49 | 78.09 |
+| [Concise math from 12-update parent](experiments/concise/short_parent_results.json) | 81.77 | 82.60 | 75.49 | 79.95 |
+| [Joint short continuation](experiments/joint/results.json) | 73.51 | 82.60 | 76.26 | 77.46 |
 
 ## December 3, 2026
 
@@ -308,4 +314,36 @@ uv run --locked --env-file .env python -u -m finetune.train \
   --warm-start runs/scale1/distill/checkpoint_info.json --max-steps 20 \
   --learning-rate 0.00003 --batch-size 16 --seed 2077
 uv run --locked --env-file .env python -m experiments.evaluate_run runs/math_teacher/twenty
+```
+
+### Outcome-based runs from the pinned checkpoint
+
+The 9B sampler attempted 608 training prompts three times each. It produced three distinct completions on 606 prompts and two distinct completions on the other two. Of those prompts, 341 passed on every draw, 201 had a mix of successes and failures, and 66 had no passing draw. The final set contained 189 math, 216 Python and 137 instruction targets. The 18-update student saw 98 math, 120 Python and 70 instruction examples. Target selection cost about $0.66 and the student update cost about $0.19 using recorded tokens and uncached pricing. [Exact targets](experiments/rejection/sft.jsonl.gz) · [Data manifest](experiments/rejection/data_manifest.json) · [Tinker rates](https://thinkingmachines.ai/tinker/pricing/)
+
+The reward-trained student completed 12 optimizer steps. Of 216 groups, 82 had both a passing and a failing response. Sampling and training cost about $0.57 for this corrected run, excluding the initial seed pilot and evaluation. [Per-step training metrics](experiments/reward/steps.jsonl)
+
+```sh
+uv run --locked --env-file .env python -m finetune.train \
+  --data-dir runs/rejection/distinct --output-dir runs/rejection/student --name self-verified-18 \
+  --warm-start runs/math_teacher/short/checkpoint_info.json --max-steps 18 --batch-size 16 \
+  --learning-rate 0.00002 --seed 8113
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/rejection/student
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/reward/distinct
+```
+
+### Give the teacher training-source references
+
+The next experiment gives the 397B teacher a worked reference when solving each training problem. The student sees the problem and verified target. The pool contains 336 new competition math training problems, 48 from each of seven subjects, and 224 new Python training tasks. Math targets must give a final answer equivalent to the source. Only two Python assertions are shown to the teacher, and a candidate must pass all source tests locally. The 384 instruction examples are publisher-verified responses to PersonaHub and No Robots prompts from the AllenAI training split. The preparation script checks normalized benchmark prompts, numeric-normalized math shingles and code assertions before emitting new problems. Source snapshots, counts and hashes are in the [pool manifest](experiments/reference/pool_manifest.json).
+
+```sh
+uv run --locked python -m experiments.prepare_reference --scale1 runs/scale1/data \
+  --scale2 runs/scale2/data --large runs/large_teacher/pool --plans runs/plans/pool \
+  --output runs/reference/pool
+uv run --locked --env-file .env python -m experiments.distill_multitask \
+  --pool runs/reference/pool --output runs/reference/data --concurrency 32
+uv run --locked --env-file .env python -m finetune.train --data-dir runs/reference/data \
+  --output-dir runs/reference/student --name reference-guided-28 \
+  --warm-start runs/math_teacher/short/checkpoint_info.json --max-steps 28 --batch-size 16 \
+  --learning-rate 0.000025 --seed 17291
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/reference/student
 ```
