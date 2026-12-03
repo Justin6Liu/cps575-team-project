@@ -89,6 +89,12 @@ def train(args):
     else:
         rows = sft
 
+    parent = baseline
+    if args.warm_start:
+        parent = json.loads(args.warm_start.read_text())
+        if parent["base_model"] != MODEL or parent["renderer_name"] != RENDERER or not parent.get("state_path"):
+            raise ValueError("Warm start requires matching model, renderer and training state")
+
     output = args.output_dir / "checkpoint_info.json"
     if output.exists() and not args.dry_run:
         raise ValueError(f"{output} already exists; use a new run directory")
@@ -105,9 +111,9 @@ def train(args):
         return
 
     service = tinker.ServiceClient()
-    if baseline:
-        client = service.create_training_client_from_state(baseline["state_path"]).result()
-        rank = baseline["training"]["lora_rank"]
+    if parent:
+        client = service.create_training_client_from_state(parent["state_path"]).result()
+        rank = parent["training"]["lora_rank"]
     else:
         client = service.create_lora_training_client(base_model=MODEL, rank=args.rank, seed=args.seed).result()
         rank = args.rank
@@ -145,10 +151,11 @@ def train(args):
 
     state = client.save_state(name=args.name, ttl_seconds=None).result().path
     sampler = client.save_weights_for_sampler(name=args.name, ttl_seconds=None).result().path
+    stage = "distillation" if baseline else "sft"
     info = {
-        "stage": "distillation" if baseline else "sft", "base_model": MODEL,
+        "stage": "continuation" if args.warm_start else stage, "base_model": MODEL,
         "renderer_name": RENDERER, "state_path": state, "checkpoint_path": sampler,
-        "resumed_from": baseline["state_path"] if baseline else None,
+        "resumed_from": parent["state_path"] if parent else None,
         "published": False, "sft_sha256": sft_sha, "teacher": teacher,
         "trained_example_ids": sorted(seen_examples),
         "counts": counts, "dropped": dropped, "assistant_target_tokens": token_counts,
@@ -158,7 +165,7 @@ def train(args):
             "batch_size": args.batch_size, "learning_rate": args.learning_rate,
             "lora_rank": rank, "max_length": args.max_length, "seed": args.seed,
             "replay_ratio_requested": args.replay_ratio if baseline else None,
-            "optimizer_reset": bool(baseline),
+            "optimizer_reset": bool(parent),
         },
     }
     write_json(output, info)
@@ -175,7 +182,9 @@ def main():
     parser.add_argument("--data-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--name", required=True)
-    parser.add_argument("--resume-from", type=Path, help="SFT run's checkpoint_info.json")
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--resume-from", type=Path, help="SFT run's checkpoint_info.json for teacher distillation")
+    source.add_argument("--warm-start", type=Path, help="Checkpoint metadata for supervised training on a new mixture")
     parser.add_argument("--teacher-dir", type=Path)
     parser.add_argument("--replay-ratio", type=float, default=0.3)
     parser.add_argument("--rank", type=positive_int, default=32)
@@ -193,7 +202,7 @@ def main():
     if not 0 <= args.replay_ratio < 1:
         parser.error("--replay-ratio must be in [0, 1)")
     if args.learning_rate is None:
-        args.learning_rate = 5e-5 if args.resume_from else 1e-4
+        args.learning_rate = 5e-5 if args.resume_from or args.warm_start else 1e-4
     if not math.isfinite(args.learning_rate) or args.learning_rate <= 0:
         parser.error("--learning-rate must be finite and positive")
     train(args)

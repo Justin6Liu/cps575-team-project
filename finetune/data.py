@@ -95,7 +95,9 @@ def prepared_rows(directory, filename):
 
 
 def validate_source(row):
-    if row["split"] != "train" or SOURCES.get(row["task"]) != row["dataset"]:
+    known_source = row["dataset"] == SOURCES.get(row["task"]) and row["task"] in SOURCES
+    competition_math = row["task"] == "math" and row["dataset"] == "DigitalLearningGmbH/MATH-lighteval"
+    if row["split"] != "train" or not (known_source or competition_math):
         raise ValueError(f"Unexpected training data provenance for {row['id']}")
 
 

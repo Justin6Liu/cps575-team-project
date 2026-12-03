@@ -1,0 +1,16 @@
+{
+  "teacher_model": "Qwen/Qwen3.6-35B-A3B",
+  "teacher_renderer": "qwen3_5",
+  "temperature": 0.0,
+  "max_tokens": 3072,
+  "pool_sha256": "9892e343e92541da505211d7c3c9a9ee7cfca300eff1a6ee7f0f3e5bc8ce1b8a",
+  "prompt": "student user prompt with an extra request for a visible worked solution",
+  "attempted": 180,
+  "outcomes": {
+    "accepted": 167,
+    "truncated": 7,
+    "wrong_final_answer": 5,
+    "unparseable_final_answer": 1
+  },
+  "targets_sha256": "08bbf94ecf23b0941f63a55fb3b3aeeedf41bd12ece7ef068466486cc26bfaf0"
+}
