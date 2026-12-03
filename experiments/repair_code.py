@@ -253,10 +253,11 @@ def repairs():
     print("Verified teacher repairs", len(certified), flush=True)
 
 
-def build():
+def build(source_guided=False):
     rows = {r["id"]: r for r in split_rows("training")}
-    controls = {r["id"]: r["control"] for r in read_jsonl(ROOT / "candidates.jsonl")}
-    fixes = read_jsonl(ROOT / "witnesses.jsonl")
+    prefix = "guided_" if source_guided else ""
+    controls = {r["id"]: r["control"] for r in read_jsonl(ROOT / (prefix + "candidates.jsonl"))}
+    fixes = read_jsonl(ROOT / (prefix + "witnesses.jsonl"))
     # Manual specification review is shared by both arms. The file records every decision.
     decisions = json.loads((ROOT / "spec_review.json").read_text())
     if set(decisions) != {r["id"] for r in fixes}:
@@ -312,11 +313,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["split", "draws", "repairs", "build", "dev"])
     parser.add_argument("directory", type=Path, nargs="?")
+    parser.add_argument("--source-guided", action="store_true", help="Build from the source-guided audit")
     args = parser.parse_args()
     if args.stage == "dev":
         if not args.directory:
             parser.error("dev requires a checkpoint directory")
         development(args.directory)
+    elif args.stage == "build":
+        build(args.source_guided)
     else:
-        {"split": split_pool, "draws": draws, "repairs": repairs, "build": build}[args.stage]()
+        {"split": split_pool, "draws": draws, "repairs": repairs}[args.stage]()
 
