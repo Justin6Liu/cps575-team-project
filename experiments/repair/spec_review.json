@@ -1,0 +1,74 @@
+{
+  "opencode:0757980758e4ef6084f8c3374ba8d62c": {
+    "keep": false,
+    "reason": "Both underscore inputs are valid. The teacher regex also accepts a trailing newline in the stem and treats alphanumeric as ASCII only."
+  },
+  "opencode:58df9114a8050e7c826231b71ed4df51": {
+    "keep": true,
+    "reason": "The student incorrectly requires the original first word to be sorted. Sorting both strings independently fixes the valid counterexamples."
+  },
+  "opencode:8247d6fc60053719814c8534965ce3f5": {
+    "keep": true,
+    "reason": "The integers and positive divisors are in range. The correction also respects the ban on remainder and divmod."
+  },
+  "opencode:0d0e7791d8b4b57d60bfb4029e7a6cd6": {
+    "keep": false,
+    "reason": "The specification explicitly makes the search word case-insensitive. It does not require case-insensitive category matching."
+  },
+  "opencode:1c80018cc0bd9c51299d750190d05b89": {
+    "keep": false,
+    "reason": "The two programs return the same unique edges. The test requires a particular list order that the prose leaves open."
+  },
+  "opencode:9c2cc05cce2ae0150a263b018f1daebc": {
+    "keep": false,
+    "reason": "None is outside the declared integer or string identifier type."
+  },
+  "opencode:940670bb2f3197328c6721dde2fe9d86": {
+    "keep": true,
+    "reason": "Negative decimal integers are within scope. The correction retains them while skipping nonnumeric fields."
+  },
+  "opencode:2a865323e4cecd1afaf18f18b7d04343": {
+    "keep": true,
+    "reason": "The vectors have the same unique elements but different multiplicities. The correction checks multiplicity without sorting or sets."
+  },
+  "opencode:365b76c64014d1bbc4cc33199b3764ef": {
+    "keep": false,
+    "reason": "The test accepts a mixed integer and string list despite the declared list-of-integers requirement and unsupported-type error."
+  },
+  "opencode:0bea022a8149dc2a4cd010c4953cb2b8": {
+    "keep": false,
+    "reason": "Both algorithms compute the same real power. This exact float comparison distinguishes rounding paths."
+  },
+  "opencode:b8111d15f461499c1427f858ad512215": {
+    "keep": true,
+    "reason": "The input uses the defined single-point shape with nested tags. The expected result flattens nested keys and wraps the point."
+  },
+  "opencode:0c29b307cc6b58be083763008a304ac3": {
+    "keep": false,
+    "reason": "The task requires a real valid directory and uses a wall-clock timestamp. This placeholder-directory witness cannot establish a reproducible in-spec error."
+  },
+  "opencode:0302375253721f1794ac9c34bb810a75": {
+    "keep": true,
+    "reason": "The URL and its expected two-letter suffix appear verbatim in the task specification."
+  },
+  "opencode:396f2dd8d7e5406acd7c730ce779225f": {
+    "keep": false,
+    "reason": "The written case sensitivity requirement conflicts with two supplied examples. The corrected program fails those prompt examples."
+  },
+  "opencode:0ac58c22f78c19515b63a8a0daa99318": {
+    "keep": true,
+    "reason": "The provided examples establish a conservative margin. The witness tests its lower limit and the correction matches that convention."
+  },
+  "opencode:58d947168dbbd3d7e6cb0b5439584fed": {
+    "keep": false,
+    "reason": "The packaging type is outside the five listed options. No default price is specified."
+  },
+  "opencode:00eab2faaff183c627d8b35f16005df2": {
+    "keep": true,
+    "reason": "The prompt explicitly requires case-insensitive membership and includes an uppercase allowed character in its examples."
+  },
+  "opencode:1ddd6691a3ad6b4a9344f685b0bede55": {
+    "keep": false,
+    "reason": "The proposed correction fails the prompt example allowing a shared string pattern for a list."
+  }
+}
