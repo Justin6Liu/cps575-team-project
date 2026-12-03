@@ -105,6 +105,17 @@ def train(args):
     counts = Counter(row["task"] for row in kept)
     if not datums or (baseline and not counts["math"]) or (not baseline and len(counts) != 3):
         raise ValueError(f"Insufficient usable examples after token filtering: {dict(counts)}")
+    task_loss_scales = {}
+    if args.balance_task_loss:
+        # Keep the total loss weight fixed while giving each task an equal token budget.
+        average = sum(token_counts.values()) / len(token_counts)
+        task_loss_scales = {task: average / tokens for task, tokens in token_counts.items()}
+        for row, datum in zip(kept, datums, strict=True):
+            weights = np.asarray(datum.loss_fn_inputs["weights"].tolist(), dtype=np.float32)
+            datum.loss_fn_inputs["weights"] = tinker.TensorData.from_numpy(
+                weights * task_loss_scales[row["task"]]
+            )
+        print(f"Task loss multipliers: {task_loss_scales}", flush=True)
     print(f"Prepared {len(datums)} examples: {dict(counts)}; dropped: {dict(dropped)}", flush=True)
     print(f"Assistant target tokens: {dict(token_counts)}", flush=True)
     if args.dry_run:
@@ -165,7 +176,7 @@ def train(args):
             "batch_size": args.batch_size, "learning_rate": args.learning_rate,
             "lora_rank": rank, "max_length": args.max_length, "seed": args.seed,
             "replay_ratio_requested": args.replay_ratio if baseline else None,
-            "optimizer_reset": bool(parent),
+            "optimizer_reset": bool(parent), "task_loss_scales": task_loss_scales,
         },
     }
     write_json(output, info)
@@ -195,6 +206,8 @@ def main():
     parser.add_argument("--max-length", type=positive_int, default=2048)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--balance-task-loss", action="store_true",
+                        help="Rescale assistant-token loss so each task has equal total weight")
     parser.add_argument("--dry-run", action="store_true", help="Build datums without a Tinker run")
     args = parser.parse_args()
     if bool(args.resume_from) != bool(args.teacher_dir):

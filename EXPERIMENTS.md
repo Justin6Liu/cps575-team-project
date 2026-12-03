@@ -230,3 +230,15 @@ uv run --locked --env-file .env python -u -m finetune.train \
   --warm-start runs/math_teacher/student/checkpoint_info.json --learning-rate 0.00003 \
   --batch-size 16 --seed 4147
 ```
+
+### Balance the loss across the three skills
+
+The 762 retained plan-training examples supplied 209,355 math target tokens, 63,288 code target tokens and 29,292 instruction target tokens. In the ordinary cross-entropy objective each supervised token receives weight one. A matched ablation rescales the weights for each task so the three totals match over the epoch, preserving total supervision weight. The measured multipliers are 0.481 for math, 1.590 for code and 3.436 for instructions. All other settings, examples and the parent checkpoint match the unweighted plan student.
+
+```sh
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/plans/data --output-dir runs/plans/balanced --name balanced-plan-397b \
+  --warm-start runs/math_teacher/student/checkpoint_info.json --balance-task-loss \
+  --seed 4147 --batch-size 16 --learning-rate 0.00003
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/plans/balanced
+```
