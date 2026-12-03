@@ -1,5 +1,9 @@
 # Performance experiment log
 
+## Upload-ready checkpoint
+
+[submission.json](submission.json) is pinned to the 81.37% checkpoint selected for upload. Tinker confirmed public access and no expiry. The file is byte-for-byte identical to the validated full evaluation from the 12-update math run. SHA-256 is 6a5b34d75c65c11604501418f8fe05ee095a4f11041ec3d56d07a4b2eea5a1c8. Further experiments target a mean of 85% and record their results separately.
+
 ## Full public evaluations
 
 The mean gives each benchmark equal weight. All scores are percentages. Each linked JSON contains the evaluated sampler path, full settings and per-sample scores.
@@ -276,4 +280,32 @@ uv run --locked --env-file .env python -u -m finetune.train \
   --data-dir runs/joint/data --output-dir runs/joint/student --name joint-short-397b \
   --warm-start runs/math_teacher/short/checkpoint_info.json --balance-task-loss --max-steps 18 \
   --learning-rate 0.00002 --batch-size 16 --seed 3091
+```
+
+### Verified student answers and training duration
+
+The 397B on-policy run finished all 20 updates from scale1 distillation. The full result is listed in the table above. Teacher imitation and shorter answers alone still left a gap, so two additional branches start from the 81.37% student and use direct outcome checks on training data.
+
+- **Outcome rewards.** The algorithm follows the group-centered objective in Tinker Cookbook's recipes/rl_loop.py. For each of 12 batches, draw six screened questions per task and sample four student answers per question. Reward a complete answer only if the original math reference matches, the code passes the training-source assertions, or the response meets the added instruction constraints. Center rewards within each prompt group. Scale each rollout's total advantage equally across its generated tokens. Use a 1,536-token training cap for math and 768 for the other two tasks. All graded evaluations use the original course caps.
+- **Rejection sampling.** Draw 224 math, 224 Python and 160 instruction training prompts, excluding the parent run's trained example IDs. Sample three answers from the student at temperature 0.85 and retain the shortest that passes the independent verifier. Save per-prompt selection counts and exact target text.
+- **Sampling correction.** The first grouped calls passed a fixed seed to a single multi-sample request. They produced identical completions within each group. A separate three-sample training-prompt check gave one unique completion with a fixed seed and three with the seed unset. We stopped both initial pilots. The reward pilot had made zero optimizer updates. The corrected code submits a separate reproducible seed per draw and writes to new directories.
+
+```sh
+uv run --locked --env-file .env python -u -m experiments.reward_training \
+  --parent runs/math_teacher/short --plans runs/plans/pool --math runs/math_teacher/pool \
+  --output runs/reward/distinct --name verified-outcomes --steps 12 --per-task 6 --group 4 \
+  --learning-rate 0.00002 --seed 3119
+uv run --locked --env-file .env python -u -m experiments.rejection_sample \
+  --parent runs/math_teacher/short --plans runs/plans/pool --math runs/math_teacher/pool \
+  --output runs/rejection/distinct
+```
+
+A controlled duration comparison also repeats the 12-update recipe for 20 total updates from the exact same parent, learning rate, batch size, seed and verified data. This compares training duration directly.
+
+```sh
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/math_teacher/data --output-dir runs/math_teacher/twenty --name worked-math-20 \
+  --warm-start runs/scale1/distill/checkpoint_info.json --max-steps 20 \
+  --learning-rate 0.00003 --batch-size 16 --seed 2077
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/math_teacher/twenty
 ```
