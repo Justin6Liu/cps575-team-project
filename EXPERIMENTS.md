@@ -1,5 +1,7 @@
 # Performance experiment log
 
+For the diagnosis of the 81.43% checkpoint and the next proposed experiment, see the [performance review](PERFORMANCE_REVIEW.md).
+
 ## Upload-ready checkpoint
 
 The selected 81.43% sampler is now public on Tinker. After publication, Tinker confirmed public access and no expiry for the exact checkpoint in the [81.43% submission.json](submissions/private-81.43/submission.json). Use this file for the Gradescope upload.
