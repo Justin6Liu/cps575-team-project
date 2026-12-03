@@ -4,11 +4,9 @@ The [performance review](PERFORMANCE_REVIEW.md) diagnoses the 81.43% checkpoint.
 
 ## Upload-ready checkpoint
 
-The selected 81.43% sampler is now public on Tinker. After publication, Tinker confirmed public access and no expiry for the exact checkpoint in the [81.43% submission.json](submissions/private-81.43/submission.json). Use this file for the Gradescope upload.
+Upload the [81.64% submission.json](submissions/private-81.64/submission.json) to Gradescope. Tinker confirmed that its sampler, `tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/sampler_weights/finish-math-27183`, is public with no expiry. The directory name dates from the private evaluation. The JSON matches the full evaluation committed in `5fbb45e`.
 
-[submission.json](submission.json) is pinned to the 81.37% checkpoint selected for upload. Tinker confirmed public access and no expiry. The file is byte-for-byte identical to the validated full evaluation from the 12-update math run. SHA-256 is 6a5b34d75c65c11604501418f8fe05ee095a4f11041ec3d56d07a4b2eea5a1c8. Further experiments target a mean of 85% and record their results separately.
-
-The latest fully evaluated private candidate scored **81.64%**. Its Tinker sampler and resumable state are retained without expiry. The [81.64% JSON](submissions/private-81.64/submission.json) is committed at 5fbb45e. Gradescope needs that sampler to be published before this file can be used.
+The [81.43% submission](submissions/private-81.43/submission.json) and the [81.37% submission](submission.json) also point to published, non-expiring samplers.
 
 ## Full public evaluations
 

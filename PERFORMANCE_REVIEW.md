@@ -34,6 +34,6 @@ The three steps above are proposals. The archived public evaluation outputs used
 
 ## Follow-up results
 
-The math recovery experiment produced an 81.64% private candidate. The instruction experiment replicated its gains on the development tasks and scored 80.72% on the full benchmarks. The paired Python repair comparison lost three code solves to its control on development. Subsequent run notes and source decisions are in the [follow-up experiment log](experiments/repair/README.md).
+The math recovery experiment produced the published 81.64% sampler. The instruction experiment replicated its gains on the development tasks and scored 80.72% on the full benchmarks. The paired Python repair comparison lost three code solves to its control on development. Subsequent run notes and source decisions are in the [follow-up experiment log](experiments/repair/README.md).
 
-Recovering previously discarded hard Python tasks raised development Python by three solves in the first seed and one in the second against the 81.64% parent. The second seed missed the two-solve replication criterion. The final private candidate, two official evaluations, and storage and compute totals are recorded in the [experiment closeout](experiments/repair/README.md#hard-code-outcome-and-final-inventory).
+Recovering previously discarded hard Python tasks raised development Python by three solves in the first seed and one in the second against the 81.64% parent. The second seed missed the two-solve replication criterion. The selected checkpoint, two official evaluations, and storage and compute totals are recorded in the [experiment closeout](experiments/repair/README.md#hard-code-outcome-and-final-inventory).
