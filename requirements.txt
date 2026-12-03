@@ -1,4 +1,4 @@
-# Pinned top-level dependencies (Python 3.11). Install with: python -m pip install -r requirements.txt
+# Top-level pins for Python 3.11. Run uv lock after changing these, then uv sync --locked.
 tinker==0.39.0
 tinker-cookbook==0.6.1
 inspect-ai==0.3.170

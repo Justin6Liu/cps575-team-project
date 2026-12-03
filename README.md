@@ -12,30 +12,29 @@ New to Tinker? Start with [`tinker_tutorial.ipynb`](tinker_tutorial.ipynb), a ha
 
 ## Setup and workflow
 
-Run the commands below from the directory containing this handout and its `evaluation/` folder. In this repository, that directory is `student_handout/`.
+Run these commands from the root of the worktree containing `evaluation/` and `finetune/`. The team training workflow is in [FINETUNE.md](FINETUNE.md).
 
 ### 1. Set up the environment
 
 ```bash
-python3.11 -m venv .venv
-source .venv/bin/activate
-
-python -m pip install -r requirements.txt
-
-export TINKER_API_KEY="your-api-key-here"
+uv sync --locked
+uv run --locked python -m nltk.downloader -e -d .venv/nltk_data punkt_tab
+cp -n .env.example .env && chmod 600 .env
 ```
 
-Keep the virtual environment activated when running evaluations: the MBPP scorer executes generated code with the `python` on your `PATH`.
+The lockfile installs the Python 3.11 environment. The tokenizer download lets IFEval score sentence-count instructions. Edit the Git-ignored `.env` in this worktree and set `TINKER_API_KEY` to your team's key. You can also set `HF_TOKEN` if you want authenticated Hugging Face downloads. Training, teacher sampling, and evaluation all use Tinker. [Tinker authentication](https://tinker-docs.thinkingmachines.ai/tinker/quickstart/#authentication)
+
+Use `uv run --env-file .env` for commands that need credentials. It also puts the worktree's Python on the path for the MBPP scorer.
 
 ### 2. Check evaluation and toy training
 
 ```bash
 # Quick evaluation check; not a final submission.
-python -m evaluation.eval_all \
+uv run --env-file .env python -m evaluation.eval_all \
     --base_models Qwen/Qwen3.5-9B-Base --limit 5
 
 # Minimal training example on toy data; saves and publishes a checkpoint.
-python -m evaluation.train_and_publish
+uv run --env-file .env python -m evaluation.train_and_publish
 ```
 
 The training example writes checkpoint information to `evaluation/checkpoint_info.json`. Use its checkpoint path and matching base model when evaluating. Replace the toy data and implement your actual training approach before producing your final model. See the [suggested training datasets](PROJECT.md#training-data-and-rules) and [CPS 575 component](PROJECT.md#the-cps-575-component).
@@ -44,7 +43,7 @@ The training example writes checkpoint information to `evaluation/checkpoint_inf
 
 ```bash
 # Omit --limit to evaluate all samples.
-python -m evaluation.eval_all \
+uv run --env-file .env python -m evaluation.eval_all \
     --checkpoint_path "tinker://your-final-checkpoint" \
     --base_model Qwen/Qwen3.5-9B-Base \
     --temperature 0.0 --top_p 1.0 \
@@ -94,7 +93,7 @@ The final evaluation command writes `evaluation/submission.json`. Make sure the 
 You can also run individual tasks from the handout directory:
 
 ```bash
-python -m evaluation.eval_ifeval --limit 5
-python -m evaluation.eval_math --limit 5
-python -m evaluation.eval_code --limit 5
+uv run --env-file .env python -m evaluation.eval_ifeval --limit 5
+uv run --env-file .env python -m evaluation.eval_math --limit 5
+uv run --env-file .env python -m evaluation.eval_code --limit 5
 ```

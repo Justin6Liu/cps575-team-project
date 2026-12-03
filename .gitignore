@@ -28,3 +28,8 @@ evaluation/baseline_results.json
 
 # Team fine-tuning artifacts
 /runs/
+
+# Local API credentials
+.env
+.env.*
+!.env.example

@@ -1,17 +1,15 @@
 # Multi-task SFT and offline math distillation
 
-Run these commands from the repository root with the `cps575` environment active and
-`TINKER_API_KEY` set in your shell. See `README.md` for the course evaluator and
-`PROJECT.md` for grading and submission requirements.
+Run these commands from the worktree root after completing the [uv and API key setup](README.md#1-set-up-the-environment). The grading and submission requirements are in [PROJECT.md](PROJECT.md).
 
 ## Prepare data
 
 Start with a small real-data pilot:
 
 ```bash
-python -m finetune.prepare_data --output-dir runs/pilot/data \
+uv run --env-file .env python -m finetune.prepare_data --output-dir runs/pilot/data \
   --instruction 40 --math 30 --code 30 --reserve 30 &&
-python -m finetune.train --data-dir runs/pilot/data \
+uv run --env-file .env python -m finetune.train --data-dir runs/pilot/data \
   --output-dir runs/pilot/sft --name pilot-sft --dry-run
 ```
 
@@ -43,7 +41,7 @@ separate output directory. For the baseline, omit the step cap to train one
 shuffled epoch by default. Use `--publish` for the course comparison checkpoint.
 
 ```bash
-python -m finetune.train --data-dir runs/pilot/data \
+uv run --env-file .env python -m finetune.train --data-dir runs/pilot/data \
   --output-dir runs/pilot/sft --name pilot-sft --publish
 ```
 
@@ -61,11 +59,11 @@ then generate more with the same settings when the pilot looks good. Increase th
 reserved data count when preparing a larger run.
 
 ```bash
-python -m finetune.generate_teacher --data-dir runs/pilot/data \
+uv run --env-file .env python -m finetune.generate_teacher --data-dir runs/pilot/data \
   --output-dir runs/pilot/teacher --teacher-model "${TEACHER_MODEL:?Set TEACHER_MODEL}" \
   --limit 30
 
-python -m finetune.train --data-dir runs/pilot/data \
+uv run --env-file .env python -m finetune.train --data-dir runs/pilot/data \
   --output-dir runs/pilot/distillation --name pilot-distillation \
   --resume-from runs/pilot/sft/checkpoint_info.json \
   --teacher-dir runs/pilot/teacher --publish
@@ -93,15 +91,15 @@ wiring checks, use `--limit 5` and separate output filenames.
 
 ```bash
 RUN=runs/pilot
-SFT_CHECKPOINT=$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["checkpoint_path"])' "$RUN/sft/checkpoint_info.json")
-EXT_CHECKPOINT=$(python -c 'import json, sys; print(json.load(open(sys.argv[1]))["checkpoint_path"])' "$RUN/distillation/checkpoint_info.json")
+SFT_CHECKPOINT=$(uv run python -c 'import json, sys; print(json.load(open(sys.argv[1]))["checkpoint_path"])' "$RUN/sft/checkpoint_info.json")
+EXT_CHECKPOINT=$(uv run python -c 'import json, sys; print(json.load(open(sys.argv[1]))["checkpoint_path"])' "$RUN/distillation/checkpoint_info.json")
 
-python -m evaluation.eval_all --checkpoint_path "$SFT_CHECKPOINT" \
+uv run --env-file .env python -m evaluation.eval_all --checkpoint_path "$SFT_CHECKPOINT" \
   --output_path "$RUN/sft_results.json"
-python -m evaluation.eval_all --checkpoint_path "$EXT_CHECKPOINT" \
+uv run --env-file .env python -m evaluation.eval_all --checkpoint_path "$EXT_CHECKPOINT" \
   --output_path "$RUN/extension_results.json"
 
-python -m finetune.verify_eval --sft-results "$RUN/sft_results.json" \
+uv run --env-file .env python -m finetune.verify_eval --sft-results "$RUN/sft_results.json" \
   --extension-results "$RUN/extension_results.json" \
   --sft-run "$RUN/sft/checkpoint_info.json" \
   --extension-run "$RUN/distillation/checkpoint_info.json"
