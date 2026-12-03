@@ -121,12 +121,17 @@ def tested_code(text, tests):
     )
 
 
-def target(row, response):
-    answer = strip_thinking(response).strip()
-    if not answer:
+def verified_answer(row, answer):
+    if not answer or (
+        "target_word_limit" in row and len(answer.split()) > row["target_word_limit"]
+    ):
         return None
     if row["task"] == "instruction":
-        return answer if meets_format(row["format"], answer) else None
+        return (
+            answer
+            if meets_format(row["format"], answer) and row.get("forbid_mark", "\0") not in answer
+            else None
+        )
     if row["task"] == "code":
         return tested_code(answer, row["tests"])
     lines = answer.splitlines()
@@ -142,6 +147,19 @@ def target(row, response):
     except (ValueError, ArithmeticError, TypeError, TimeoutError):
         correct = False
     return answer if correct else None
+
+
+def target(row, response):
+    text = strip_thinking(response).strip()
+    if not row.get("brief_plan"):
+        return verified_answer(row, text)
+    parts = re.fullmatch(r"PLAN[ \t]*\n(.*?)\nFINAL[ \t]*\n(.+)", text, flags=re.DOTALL)
+    if not parts or not 1 <= len(parts[1].split()) <= 65:
+        return None
+    answer = verified_answer(row, parts[2].strip())
+    if answer is None:
+        return None
+    return f"<think>{parts[1].strip()}</think>\n\n{answer}"
 
 
 def run(args):

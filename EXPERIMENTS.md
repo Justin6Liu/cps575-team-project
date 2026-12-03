@@ -157,3 +157,76 @@ uv run --locked --env-file .env python -m experiments.distill_multitask \
 The math-focused teacher returned 421 accepted solutions out of 480. Reconstruct the exact data without another teacher call by decompressing experiments/math_teacher/new_teacher_targets.jsonl.gz, appending runs/math_teacher/pool/support.jsonl, and copying experiments/math_teacher/data_manifest.json as manifest.json in the same directory. This sequence was checked against the training file's SHA-256.
 
 Of the 59 rejected recovery answers, 55 hit the generation cap and four failed answer verification. The accepted responses had a median of 733 output tokens. Generation consumed 56,698 prefill tokens and 459,835 sampled tokens, about $3.54 before storage. Tokenization retained 420 math examples and all 224 instruction/Python replay examples, including 342,213 supervised math tokens. [Tinker pricing](https://thinkingmachines.ai/tinker/pricing/)
+
+The first three-task 397B student, starting from scale2, scored 78.70% IFEval, 63.20% MATH-500 and 74.71% MBPP (mean 72.20%). The [full result](experiments/large_teacher/from_scale2_results.json) recovered five points of math relative to its immediate parent. It stayed below the previous 78.82% best mean. This is why we kept a separate experiment starting directly from the stronger weights.
+
+The math-focused stage starts from the direct 397B student. This parent preserves the branch that bypassed the short competition-solution stage. The training and evaluation commands were:
+
+```sh
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/math_teacher/data --output-dir runs/math_teacher/student --name math-recovery-397b \
+  --warm-start runs/large_teacher/direct/checkpoint_info.json --learning-rate 0.00004 \
+  --batch-size 16 --seed 2077
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/math_teacher/student
+```
+
+### On-policy 397B teacher feedback
+
+Start a separate branch directly from the 78.82% scale1 distilled model. Following the Tinker Cookbook on-policy distillation objective, sample the student's own answers to eight training prompts per task per update at temperature 1. The teacher then scores the same output tokens using its native chat prompt. We verified that the 9B and 397B tokenizers assign identical IDs to all 248,077 vocabulary entries, and tested alignment on a 24-token training response before training. The first content token and student-specific end delimiter receive no feedback because the two chat templates have different boundaries.
+
+The advantage for each remaining generated token is the teacher log-probability minus the sampled student's log-probability, clipped to the range from -5 to 5. Use Tinker's importance_sampling loss with a fresh student snapshot each step. This gives the student feedback on alternatives it actually produces. The prompts come from the screened large-teacher training mixture. Per-step token counts and the mean sampled log-probability gap are saved in steps.jsonl.
+
+```sh
+uv run --locked --env-file .env python -u -m experiments.on_policy_teacher \
+  --parent runs/scale1/distill --data runs/large_teacher/data --output runs/on_policy/student \
+  --name opd-397b --steps 20 --per-task 8 --learning-rate 0.00006 --seed 1304
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/on_policy/student
+```
+
+Under the identical 397B-target recipe, the direct student scored 77.37% IFEval, 61.60% MATH-500 and 74.71% MBPP (mean 71.23%). Its [result JSON](experiments/large_teacher/direct_results.json) confirms that bypassing the competition-SFT parent did not rescue this mixture. Its mean was 0.97 points below the student trained from scale2. Although several code scores rounded to 74.71%, the direct student flipped 20 MBPP outcomes compared with scale1 distillation.
+
+A separate short adaptation tests 12 updates on the verified math mixture directly from scale1 distillation, with the same data seed and batch size as the longer recovery stage. It also uses a lower learning rate. This is a small alternative training recipe, not a controlled estimate of the effect of training length alone.
+
+```sh
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/math_teacher/data --output-dir runs/math_teacher/short --name short-397b-math \
+  --warm-start runs/scale1/distill/checkpoint_info.json --max-steps 12 \
+  --learning-rate 0.00003 --batch-size 16 --seed 2077
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/math_teacher/short
+```
+
+The full math-focused student became the best checkpoint at this point. It scored 81.79% IFEval, 84.00% MATH-500 (420/500) and 75.49% MBPP (194/257), averaging 80.42%. Among 80 math misses, 60 reached all 4,096 generated tokens without a scored answer line. The other 20 produced incorrect final answers. Median generation length was 953 tokens. [Full math-recovery results](experiments/math_teacher/results.json)
+
+### Teach shorter mathematics and plans for code and formatting
+
+Two follow-up data recipes address different measured limitations. Each uses fresh 397B teacher outputs. The course renderer, generation limits, and benchmark scoring remain fixed across all runs.
+
+- **Concise math.** Select 288 training problems and their answer-verified worked references from the math-focused pool. Show the reference only to the teacher and request a complete solution of at most 140 words. Check both the output length and answer equivalence. Retain 32 longer math solutions, 64 instruction responses and 64 Python functions as replay.
+- **Plan then answer.** Use 480 new training-source Python tasks and 256 new No Robots training prompts with independently checkable formatting constraints. Exclude exact and embedded benchmark prompts and code tasks sharing two benchmark assertions. Every third coding prompt includes an unrelated verified training example. Ask the teacher to provide an explicit public plan of up to 65 words followed by its answer. Keep the plan only when the final answer passes the source tests or format checks. Store the plan inside the course-supported think tags so that the final answer is graded separately. Add 256 verified math solutions as replay. The training exemplar, teacher prompts, and held-back asserts all come from training data.
+
+```sh
+uv run --locked python -m experiments.prepare_concise_math \
+  --pool runs/math_teacher/pool --data runs/math_teacher/data --output runs/concise/pool
+uv run --locked --env-file .env python -m experiments.distill_multitask \
+  --pool runs/concise/pool --output runs/concise/data --concurrency 48
+uv run --locked python -m experiments.prepare_plans --pool runs/large_teacher/pool \
+  --teacher runs/large_teacher/data --math runs/math_teacher/data --scale1 runs/scale1/data \
+  --scale2 runs/scale2/data --output runs/plans/pool
+uv run --locked --env-file .env python -m experiments.distill_multitask \
+  --pool runs/plans/pool --output runs/plans/data --limit 48 --concurrency 24
+uv run --locked --env-file .env python -m experiments.distill_multitask \
+  --pool runs/plans/pool --output runs/plans/data --concurrency 48
+```
+
+The 397B teacher produced 259 verified, length-limited math solutions (about $0.91), and 337 verified Python plus 170 verified instruction plans (about $1.52). For each variant, the exact new teacher rows are archived as new_teacher_targets.jsonl.gz alongside data_manifest.json under experiments/concise or experiments/plans. Append the corresponding regenerated pool/support.jsonl to the decompressed file to reconstruct sft.jsonl. Both file hashes were verified. The compact math and plan experiments start separately from the 80.42% recovery checkpoint.
+
+```sh
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/concise/data --output-dir runs/concise/student --name concise-math-397b \
+  --warm-start runs/math_teacher/student/checkpoint_info.json --learning-rate 0.00002 \
+  --batch-size 16 --seed 840
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/plans/data --output-dir runs/plans/student --name plan-then-answer-397b \
+  --warm-start runs/math_teacher/student/checkpoint_info.json --learning-rate 0.00003 \
+  --batch-size 16 --seed 4147
+```

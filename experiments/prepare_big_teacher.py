@@ -35,6 +35,52 @@ FORMATS = {
 }
 
 
+def code_candidates(revision, seed, seen_ids):
+    # The decoded source contains executable asserts as strings. Require provider pass
+    # statuses and keep at least two tests private from the teacher.
+    stream = load_dataset(
+        CODE,
+        split="train",
+        revision=revision,
+        streaming=True,
+        columns=[
+            "id",
+            "input",
+            "output",
+            "unit_tests",
+            "tests_execution_status",
+            "average_test_score",
+        ],
+        filters=ds.field("average_test_score").cast(pa.float64()) == 1.0,
+    ).shuffle(seed=seed, buffer_size=256)
+    for row in stream:
+        ident = "opencode:" + str(row["id"])
+        original = row["input"].strip()
+        if ident in seen_ids or not 30 <= len(original) <= 4500:
+            continue
+        code = python_solution(row["output"])
+        if not code or not function_signature(code):
+            continue
+        try:
+            tests = json.loads(row["unit_tests"])
+            status = json.loads(row["tests_execution_status"])
+            if (
+                not isinstance(tests, list)
+                or not 4 <= len(tests) == len(status)
+                or set(status) != {"pass"}
+            ):
+                continue
+            tests = list(dict.fromkeys(t.strip() for t in tests))
+            if len(tests) < 4 or any(len(t) > 750 or not t.startswith("assert ") for t in tests):
+                continue
+            for test in tests:
+                if not all(isinstance(node, ast.Assert) for node in ast.parse(test).body):
+                    raise ValueError
+        except (ValueError, TypeError, AttributeError, SyntaxError):
+            continue
+        yield ident, original, code, tests
+
+
 def prepare(args):
     previous = []
     for directory in (args.scale1, args.scale2):
@@ -106,49 +152,8 @@ def prepare(args):
         if len(support) == 1024:
             break
 
-    # The decoded source contains executable asserts as strings. Require provider pass
-    # statuses and keep at least two tests private from the teacher.
-    stream = load_dataset(
-        CODE,
-        split="train",
-        revision=revisions[CODE],
-        streaming=True,
-        columns=[
-            "id",
-            "input",
-            "output",
-            "unit_tests",
-            "tests_execution_status",
-            "average_test_score",
-        ],
-        filters=ds.field("average_test_score").cast(pa.float64()) == 1.0,
-    ).shuffle(seed=1303, buffer_size=256)
     used_code = 0
-    for row in stream:
-        ident = "opencode:" + str(row["id"])
-        original = row["input"].strip()
-        if ident in seen_ids or not 30 <= len(original) <= 4500:
-            continue
-        code = python_solution(row["output"])
-        if not code or not function_signature(code):
-            continue
-        try:
-            tests = json.loads(row["unit_tests"])
-            status = json.loads(row["tests_execution_status"])
-            if (
-                not isinstance(tests, list)
-                or not 4 <= len(tests) == len(status)
-                or set(status) != {"pass"}
-            ):
-                continue
-            tests = list(dict.fromkeys(t.strip() for t in tests))
-            if len(tests) < 4 or any(len(t) > 750 or not t.startswith("assert ") for t in tests):
-                continue
-            for test in tests:
-                if not all(isinstance(node, ast.Assert) for node in ast.parse(test).body):
-                    raise ValueError
-        except (ValueError, TypeError, AttributeError, SyntaxError):
-            continue
+    for ident, original, code, tests in code_candidates(revisions[CODE], 1303, seen_ids):
         if not eligible(original):
             continue
         rng.shuffle(tests)
