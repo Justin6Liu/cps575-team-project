@@ -1,0 +1,18 @@
+{
+  "action": "retained privately without expiry",
+  "checkpoint_path": "tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/sampler_weights/finish-math-27183",
+  "archive_sha256": "3c8858353b7f868e791da1e184b669ab844142e7b1de9e6ffc77f16722084c66",
+  "scores": {
+    "ifeval": 0.8325138410528509,
+    "math500": 0.85,
+    "mbpp": 0.7665369649805448
+  },
+  "mean": 0.8163502686777986,
+  "comparison_mean": 0.8143466274672603,
+  "reviewed_paths": [
+    "tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/sampler_weights/finish-math-27183",
+    "tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/weights/finish-math-27183"
+  ],
+  "account_checkpoint_count": 12,
+  "account_checkpoint_bytes": 9081529756
+}

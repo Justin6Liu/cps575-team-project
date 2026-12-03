@@ -1,0 +1,29 @@
+{
+  "revisions": {
+    "allenai/tulu-3-sft-mixture": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+    "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "nvidia/OpenCodeInstruct": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d",
+    "google/IFEval": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "HuggingFaceH4/MATH-500": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "google-research-datasets/mbpp": "4bb6404fdc6cacfda99d4ac4205087b89d32030c",
+    "DigitalLearningGmbH/MATH-lighteval": "0530c78699ea5e8eb5530600900e1f328b48acad",
+    "HuggingFaceH4/no_robots": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+    "allenai/IF_sft_data_verified": "82aa64d36baf42e28c06cc263969c6cb130c48db"
+  },
+  "parent": "tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/sampler_weights/finish-math-27183",
+  "source": "archived 397B solutions plus a fresh teacher audit",
+  "tested": 34,
+  "accepted_by_previous_student_difficulty": {
+    "zero of three": 14,
+    "2 of three": 6,
+    "1 of three": 4
+  },
+  "counts": {
+    "code": 24,
+    "math": 24,
+    "instruction": 24
+  },
+  "files": {
+    "sft.jsonl": "0bb63a2dd09db8e374bde0cf512565a2d992466c1c92f150f3444a09ba2d5b9d"
+  }
+}

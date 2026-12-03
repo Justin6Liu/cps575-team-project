@@ -1,0 +1,9 @@
+{
+  "checkpoint": "tinker://7bb1b55b-9398-5d32-8670-249399e6d270:train:0/sampler_weights/content-format-27184",
+  "action": "retired after development evaluation",
+  "paths": [
+    "tinker://7bb1b55b-9398-5d32-8670-249399e6d270:train:0/sampler_weights/content-format-27184",
+    "tinker://7bb1b55b-9398-5d32-8670-249399e6d270:train:0/weights/content-format-27184"
+  ],
+  "development_sha256": "cac8ef52aec07268dc737de5603e302b1b4a94445ad4c956a101f6f9172792cc"
+}
