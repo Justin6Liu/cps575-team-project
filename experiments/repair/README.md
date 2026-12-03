@@ -65,3 +65,9 @@ The Python arms use the archived python-control and python-repair directories an
 ```sh
 uv run --locked --env-file .env python -m experiments.compose_constraints probe runs/constraints/student
 ```
+
+## Hard Python targets missing from the first comparison
+
+The matched Python experiment required a previously passing student solution. This discarded difficult tasks with no such control. Start a follow-up from the new 81.64% math candidate. Recover existing source-tested 397B implementations on training prompts with zero of three passing completions, or mixed outcomes and no exposure in the current ancestry. Exclude the frozen development families. Use a separate pass of the same teacher to screen the written requirements, source assertions and code for contradictions. This judge can share the generator's errors. The student receives only the original prompt and verified code. Mix one math and one instruction replay for each accepted Python example.
+
+Use one complete pass at learning rate 0.000015, batch size eight and seed 27183. Replicate with 27184 if Python gains at least two solves over its 81.64% parent, the equal-task development mean rises, and neither other task loses more than two solves. If the effect replicates under these criteria, run the original seed on the course benchmarks.
