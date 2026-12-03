@@ -1,0 +1,43 @@
+{
+  "seed": 575,
+  "shuffle_buffer": 64,
+  "revisions": {
+    "allenai/tulu-3-sft-mixture": "b14afda60f1bbebe55d5d2fa1e4df5042f97f8be",
+    "openai/gsm8k": "740312add88f781978c0658806c59bc2815b9866",
+    "nvidia/OpenCodeInstruct": "8f3ba5bafe4d6e8db46082cf7ae6741bc370604d",
+    "google/IFEval": "966cd89545d6b6acfd7638bc708b98261ca58e84",
+    "HuggingFaceH4/MATH-500": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+    "google-research-datasets/mbpp": "4bb6404fdc6cacfda99d4ac4205087b89d32030c"
+  },
+  "counts": {
+    "instruction": 600,
+    "math": 350,
+    "code": 550,
+    "distillation_pool": 180
+  },
+  "tulu_subsets": {
+    "ai2-adapt-dev/personahub_ifdata_manual_seed_v3_29980": 600
+  },
+  "code_stream_filter": {
+    "average_test_score": 1.0
+  },
+  "screening": "normalized exact, line, and embedded benchmark prompt comparison",
+  "unique_benchmark_prompts": 2245,
+  "selection": {
+    "math": {
+      "scanned": 530
+    },
+    "instruction": {
+      "scanned": 840537,
+      "filtered": 839937
+    },
+    "code": {
+      "scanned": 615,
+      "filtered": 65
+    }
+  },
+  "files": {
+    "sft.jsonl": "2778f020c7981450cae0b7c716700d1fbebc49bf88d94c78c11e1b65ac4b4996",
+    "distill_pool.jsonl": "9892e343e92541da505211d7c3c9a9ee7cfca300eff1a6ee7f0f3e5bc8ce1b8a"
+  }
+}

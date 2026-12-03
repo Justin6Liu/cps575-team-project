@@ -16,9 +16,13 @@ import logging
 import os
 
 import tinker
-from inspect_ai import eval_async
+from datasets import load_dataset
+from inspect_ai import Task, eval_async, task
+from inspect_ai.dataset import MemoryDataset
 from inspect_ai.log import read_eval_log
 from inspect_ai.model import GenerateConfig, Model
+from inspect_ai.solver import generate
+from inspect_evals.ifeval.ifeval import DATASET_PATH, instruction_following, record_to_sample
 
 from evaluation.renderer_utils import AnswerOnlyTinkerAPI, resolve_renderer_name
 
@@ -26,7 +30,19 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 EVAL_DIR = os.path.dirname(os.path.abspath(__file__))
-TASK = "inspect_evals/ifeval"
+IFEVAL_REVISION = "966cd89545d6b6acfd7638bc708b98261ca58e84"
+
+
+@task
+def ifeval():
+    # Dataset.to_list() returns raw Arrow strings for JSON fields in datasets 4.8.
+    # Row iteration decodes the constraint dictionaries expected by the stock scorer.
+    rows = load_dataset(DATASET_PATH, split="train", revision=IFEVAL_REVISION)
+    samples = [record_to_sample(row) for row in rows]
+    return Task(
+        dataset=MemoryDataset(samples, name=DATASET_PATH),
+        solver=[generate()], scorer=instruction_following(), version="1.0.1",
+    )
 
 
 async def run(args):
@@ -56,7 +72,7 @@ async def run(args):
 
     log_dir = args.log_dir or os.path.join(EVAL_DIR, "inspect-logs")
     results = await eval_async(
-        tasks=[TASK],
+        tasks=[ifeval()],
         model=[model],
         limit=args.limit,
         debug_errors=True,

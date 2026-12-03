@@ -109,13 +109,14 @@ def train(args):
         client = service.create_training_client_from_state(baseline["state_path"]).result()
         rank = baseline["training"]["lora_rank"]
     else:
-        client = service.create_lora_training_client(base_model=MODEL, rank=args.rank).result()
+        client = service.create_lora_training_client(base_model=MODEL, rank=args.rank, seed=args.seed).result()
         rank = args.rank
     adam = tinker.AdamParams(learning_rate=args.learning_rate, beta1=0.9, beta2=0.95, eps=1e-8)
     rng = random.Random(args.seed)
     order = list(range(len(datums)))
     steps, seen_examples = 0, set()
     training_exposures = Counter()
+    training_tokens = 0
     for _ in range(args.epochs):
         rng.shuffle(order)
         for start in range(0, len(order), args.batch_size):
@@ -134,6 +135,7 @@ def train(args):
                 raise RuntimeError(f"Non-finite training loss at step {steps + 1}")
             client.optim_step(adam).result()
             steps += 1
+            training_tokens += sum(datum.model_input.length for datum in batch)
             seen_examples.update(kept[index]["id"] for index in indexes)
             training_exposures.update(kept[index]["task"] for index in indexes)
             if steps == 1 or steps % 10 == 0 or steps == args.max_steps:
@@ -150,7 +152,7 @@ def train(args):
         "published": False, "sft_sha256": sft_sha, "teacher": teacher,
         "trained_example_ids": sorted(seen_examples),
         "counts": counts, "dropped": dropped, "assistant_target_tokens": token_counts,
-        "training_example_exposures": training_exposures,
+        "training_example_exposures": training_exposures, "training_input_tokens": training_tokens,
         "training": {
             "steps": steps, "epochs_requested": args.epochs, "max_steps": args.max_steps,
             "batch_size": args.batch_size, "learning_rate": args.learning_rate,

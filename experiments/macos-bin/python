@@ -1,0 +1,22 @@
+#!/bin/sh
+# Inspect's MBPP scorer invokes "python -c" from a per-sample temporary directory.
+set -eu
+case "${1:-}" in -c) ;; *) exit 2 ;; esac
+runtime=${MBPP_PYTHON_ROOT:?Set this to the uv interpreter base prefix}
+sample_dir=$(pwd -P)
+temp_root=$(cd "${TMPDIR:-/tmp}" && pwd -P)
+case "$sample_dir" in "$temp_root"/*) ;; *) exit 2 ;; esac
+exec /usr/bin/env -i PATH=/usr/bin:/bin TMPDIR="$sample_dir" /usr/bin/sandbox-exec \
+  -D RUNTIME="$runtime" -D SAMPLE="$sample_dir" -p '
+(version 1)
+(deny default)
+(import "dyld-support.sb")
+(allow file-map-executable (subpath (param "RUNTIME")) (subpath "/usr/lib") (subpath "/System/Library"))
+(allow process-exec (subpath (param "RUNTIME")))
+(allow sysctl-read)
+(allow file-read-metadata)
+(allow file-read* (subpath (param "RUNTIME")) (subpath "/System/Library")
+                  (subpath "/usr/lib") (subpath "/usr/share")
+                  (literal "/dev/null") (literal "/dev/urandom"))
+(allow file-read* file-write* (subpath (param "SAMPLE")))
+' "$runtime/bin/python3.11" -I -B -S "$@"
