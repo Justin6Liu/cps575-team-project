@@ -30,6 +30,7 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Verified student completions](experiments/rejection/results.json) | 82.64 | 85.40 | 76.26 | 81.43 |
 | [Reference-guided 397B teacher](experiments/reference/results.json) | 79.07 | 83.60 | 77.04 | 79.90 |
 | [Verified preference pairs](experiments/preference/results.json) | 79.99 | 83.20 | 77.04 | 80.08 |
+| [Larger verified mixture](experiments/verified_mix/results.json) | 80.69 | 84.00 | 74.71 | 79.80 |
 
 ## December 3, 2026
 
@@ -396,3 +397,7 @@ Regenerating responses on the 201 mixed-outcome training prompts yielded 163 com
 The two private candidates following the cleanup use 24-hour expiry during evaluation. Once a full result has been committed, experiments.retain_candidate compares its three-task mean to the current private best. An improvement keeps its sampler and resumable state private with no expiry. An unsuccessful run releases its two expiring artifacts. The helper verifies the exact committed evaluation, sampler ownership and visibility, then writes the outcome and live inventory to retention.json alongside the archived evaluation. [Preference experiment](experiments/preference) · [Larger verified mixture](experiments/verified_mix)
 
 The preference student completed 21 updates and scored 79.99% IFEval, 83.20% MATH-500 and 77.04% MBPP for a mean of 80.08%. Its complete result was committed before its two private checkpoints were removed. After those removals the active inventory contained eight checkpoints using 6.05 GB. [Archived evaluation](experiments/preference/results.json) · [Verified retention decision](experiments/preference/retention.json)
+
+The larger verified student processed 3,427,314 input tokens in 149 updates, approximately $5.01 in training. It scored 80.69% IFEval, 84.00% MATH-500 (420/500) and 74.71% MBPP (192/257), averaging 79.80%. Against its 81.43% parent, each task regressed. Increasing this mixture to 4,754 usable examples at the chosen learning rate did not improve the mean. The private 81.43% candidate remains 3.57 percentage points below 85%. The 81.37% upload remains pinned to commit c74dc3b.
+
+Both private artifacts from the larger run were removed after the full result was committed. Across this batch, 30 stale checkpoint artifacts were retired. The final live inventory contained eight artifacts totaling 6,054,353,180 bytes. The 81.37% sampler was the sole public artifact and had no expiry. [Complete larger-run result](experiments/verified_mix/results.json) · [Verified storage decision](experiments/verified_mix/retention.json)
