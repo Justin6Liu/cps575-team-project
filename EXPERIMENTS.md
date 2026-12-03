@@ -28,6 +28,7 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [397B worked math, 20 updates](experiments/math_teacher/twenty_results.json) | 78.98 | 81.20 | 75.49 | 78.55 |
 | [Group-centered outcome rewards](experiments/reward/results.json) | 80.53 | 82.60 | 75.88 | 79.67 |
 | [Verified student completions](experiments/rejection/results.json) | 82.64 | 85.40 | 76.26 | 81.43 |
+| [Reference-guided 397B teacher](experiments/reference/results.json) | 79.07 | 83.60 | 77.04 | 79.90 |
 
 ## December 3, 2026
 
@@ -384,3 +385,5 @@ uv run --locked --env-file .env python -m finetune.train --data-dir runs/verifie
   --batch-size 32 --seed 7329 --max-length 3072 --checkpoint-ttl-hours 24
 uv run --locked --env-file .env python -m experiments.evaluate_run runs/verified_mix/student
 ```
+
+The larger mixture contains 2,469 instruction, 1,559 Python and 743 math examples. At the 3,072-token cap, 17 long instruction examples were omitted, leaving 4,754 usable training rows and 149 batches. The 397B reference-guided run completed its full evaluation at 79.90%. Its code result of 198/257 was three problems below the pinned checkpoint. The outcome-reward run averaged 79.67%. Both run artifacts qualify for removal after archiving. [Larger mixture source counts and checksum](experiments/verified_mix/data_manifest.json)
