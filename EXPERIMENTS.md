@@ -29,6 +29,7 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Group-centered outcome rewards](experiments/reward/results.json) | 80.53 | 82.60 | 75.88 | 79.67 |
 | [Verified student completions](experiments/rejection/results.json) | 82.64 | 85.40 | 76.26 | 81.43 |
 | [Reference-guided 397B teacher](experiments/reference/results.json) | 79.07 | 83.60 | 77.04 | 79.90 |
+| [Verified preference pairs](experiments/preference/results.json) | 79.99 | 83.20 | 77.04 | 80.08 |
 
 ## December 3, 2026
 
@@ -393,3 +394,5 @@ A second cleanup removed the four private artifacts for the reward and reference
 Regenerating responses on the 201 mixed-outcome training prompts yielded 163 completed verified pairs, comprising 62 instruction, 51 code and 50 math cases. The median absolute difference between chosen and rejected response lengths was 37 tokens. Sampling the cohort cost approximately $0.24 from 109,212 input and 254,246 output tokens. To reuse the selected pairs, decompress the first archive into runs/preference/student/pairs.jsonl and the second into runs/rejection/distinct/selections.jsonl. The preparation commands above recreate the source pools and run settings. [Preference pair tokens](experiments/preference/pairs.jsonl.gz) · [Original selection audit](experiments/rejection/selections.jsonl.gz)
 
 The two private candidates following the cleanup use 24-hour expiry during evaluation. Once a full result has been committed, experiments.retain_candidate compares its three-task mean to the current private best. An improvement keeps its sampler and resumable state private with no expiry. An unsuccessful run releases its two expiring artifacts. The helper verifies the exact committed evaluation, sampler ownership and visibility, then writes the outcome and live inventory to retention.json alongside the archived evaluation. [Preference experiment](experiments/preference) · [Larger verified mixture](experiments/verified_mix)
+
+The preference student completed 21 updates and scored 79.99% IFEval, 83.20% MATH-500 and 77.04% MBPP for a mean of 80.08%. Its complete result was committed before its two private checkpoints were removed. After those removals the active inventory contained eight checkpoints using 6.05 GB. [Archived evaluation](experiments/preference/results.json) · [Verified retention decision](experiments/preference/retention.json)
