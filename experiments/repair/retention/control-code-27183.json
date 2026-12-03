@@ -1,0 +1,9 @@
+{
+  "checkpoint": "tinker://cb7c23e0-7c20-59a2-9e67-f954140588a9:train:0/sampler_weights/control-code-27183",
+  "action": "retired after development evaluation",
+  "paths": [
+    "tinker://cb7c23e0-7c20-59a2-9e67-f954140588a9:train:0/sampler_weights/control-code-27183",
+    "tinker://cb7c23e0-7c20-59a2-9e67-f954140588a9:train:0/weights/control-code-27183"
+  ],
+  "development_sha256": "ea6f84214a09c5fa9e69c200acf17ad89d47185421a7483ae58fcda185ea648a"
+}

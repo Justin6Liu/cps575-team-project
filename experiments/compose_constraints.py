@@ -185,4 +185,3 @@ if __name__ == "__main__":
         probe(args.directory)
     else:
         parser.error("probe requires a run directory")
-

@@ -1,6 +1,6 @@
 # Performance experiment log
 
-For the diagnosis of the 81.43% checkpoint and the next proposed experiment, see the [performance review](PERFORMANCE_REVIEW.md).
+The [performance review](PERFORMANCE_REVIEW.md) diagnoses the 81.43% checkpoint. The [follow-up experiments](experiments/repair/README.md) test its three training proposals and record development results, source decisions and reproduction commands.
 
 ## Upload-ready checkpoint
 

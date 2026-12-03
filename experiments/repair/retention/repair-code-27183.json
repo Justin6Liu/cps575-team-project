@@ -1,0 +1,9 @@
+{
+  "checkpoint": "tinker://3645bc3d-8fe6-50b7-be2f-6356df86bef9:train:0/sampler_weights/repair-code-27183",
+  "action": "retired after development evaluation",
+  "paths": [
+    "tinker://3645bc3d-8fe6-50b7-be2f-6356df86bef9:train:0/sampler_weights/repair-code-27183",
+    "tinker://3645bc3d-8fe6-50b7-be2f-6356df86bef9:train:0/weights/repair-code-27183"
+  ],
+  "development_sha256": "e926954b1a84a5f8ad86a108d21b4ddb34c500d04d42d666cb14e2de4673e5bf"
+}

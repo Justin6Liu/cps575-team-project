@@ -31,3 +31,37 @@ The student starts from the published 81.43% incumbent. Train one pass on 128 tr
 The 81.43% incumbent solved 105/128 Python, 35/48 math and 31/48 instruction development prompts. Its 81.37% parent solved 106, 40 and 22 respectively. The Python control solved 107, 39 and 27. The repair student solved 104, 37 and 30. Eight of the 18 source-tested repairs survived the specification review. The two arms each trained on those eight problems and the same 32 replay examples. The repair variant lost three Python solves to its control.
 
 The incumbent exhausted 4,096 tokens without a final answer on 33 of 288 screened math training problems. Retry the 23 truncated teacher solutions with a 2,200-token cap and one concise method. The teacher produced 29 verified targets in total. Two exceeded the student's 2,048-token training length, leaving 27 math examples and 58 replay examples for 11 updates. The first seed solved 105 Python, 36 math and 34 instruction problems on development. Math cap hits increased from eight to nine. The targeted two-solve math criterion was missed. An exploratory repeat tests whether the overall gain recurs with a different shuffle. The repeat advances the first seed to a single full evaluation if it also improves the incumbent's development mean and loses at most two on any task.
+
+## Reproduction
+
+Run these commands in the performance worktree after restoring the earlier training pools using the project experiment log. The split manifest, verified targets and per-item development scores are archived in this directory. Data preparation uses the pinned training-source revisions recorded in each manifest. Put the Tinker key in the local, ignored .env file.
+
+```sh
+uv run --locked python -m experiments.repair_code split
+uv run --locked --env-file .env python -m experiments.repair_code draws
+uv run --locked --env-file .env python -m experiments.repair_code repairs
+uv run --locked --env-file .env python -m experiments.guided_repair
+cp experiments/repair/spec_review.json runs/repair/spec_review.json
+uv run --locked python -m experiments.repair_code build --source-guided
+uv run --locked --env-file .env python -m experiments.finish_math
+uv run --locked python -m experiments.compose_constraints prepare
+```
+
+To train on the byte-identical data without regenerating model targets, populate a data directory from any of the four archived mixtures. For example, run the following for the math student.
+
+```sh
+mkdir -p runs/finish_math/data
+gzip -dc experiments/repair/math/sft.jsonl.gz > runs/finish_math/data/sft.jsonl
+cp experiments/repair/math/manifest.json runs/finish_math/data/manifest.json
+uv run --locked --env-file .env python -m finetune.train \
+  --data-dir runs/finish_math/data --output-dir runs/finish_math/reproduction \
+  --name finish-math-reproduction --warm-start runs/rejection/student/checkpoint_info.json \
+  --batch-size 8 --learning-rate 0.000015 --seed 27183 --checkpoint-ttl-hours 24
+uv run --locked --env-file .env python -m experiments.repair_code dev runs/finish_math/reproduction
+```
+
+The Python arms use the archived python-control and python-repair directories and the 81.37% parent. The instruction experiment uses the instruction archive, the settings in its experiment description, and the 81.43% parent. Use the same development command for every sampler. To reproduce the extra instruction probe, restore content_probe.jsonl.gz to runs/constraints/probe.jsonl and the instruction manifest to runs/constraints/data/manifest.json, then run the command below.
+
+```sh
+uv run --locked --env-file .env python -m experiments.compose_constraints probe runs/constraints/student
+```
