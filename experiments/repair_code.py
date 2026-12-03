@@ -20,7 +20,6 @@ from finetune.data import (
     MODEL, RENDERER, file_sha256, pair, prepared_rows, prompt_key, read_jsonl,
     validate_source, write_json, write_jsonl,
 )
-from finetune.prepare_data import python_solution
 
 ROOT = Path("runs/repair")
 REFERENCE = Path("runs/reference/pool")
