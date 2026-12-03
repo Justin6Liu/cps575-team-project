@@ -127,3 +127,33 @@ uv run --locked --env-file .env python -m experiments.evaluate_run runs/large_te
 ```
 
 After the 2,048-token input limit, the student retained 1,232 instruction examples, 880 Python examples and 416 math examples. The filter dropped 43 long instruction responses and one long math response. The retained data supplied 586,767 instruction, 147,946 Python and 180,823 math assistant tokens, over 106 optimizer updates.
+
+The scale2 checkpoint scored 79.41% IFEval, 58.20% MATH-500 and 74.71% MBPP, averaging 70.77%. Its full results are [here](experiments/scale2/results.json). In the 500 math samples, the number of wrong extracted answers rose from 82 (scale1 distill) to 180. Missing answer lines rose from 12 to 29, and median generated length fell from 402 to 139.5 tokens. This comparison documents the regression. Several training choices changed together, so it does not identify a single cause.
+
+We also start the same 397B-target training from the stronger scale1 distilled weights. This isolates the effect of choosing between these two parent checkpoints for the same student training recipe. The two runs share data, target hashes, replay, data order, fresh optimizer, learning rate, rank and batch size.
+
+```sh
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/large_teacher/data --output-dir runs/large_teacher/direct \
+  --name direct-397b-multitask --warm-start runs/scale1/distill/checkpoint_info.json \
+  --learning-rate 0.00005 --batch-size 24 --seed 1303
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/large_teacher/direct
+```
+
+Only the final selected sampler is authorized for publication. A read-only Tinker lookup confirmed the new scale1 SFT and distillation comparison samplers are private and have no expiry. The course asks for published supporting checkpoints for the separate CPS 575 comparison submission. Their owners can decide on that separately.
+
+### Prepare a math-focused 397B-teacher continuation
+
+The scale2 math regression justified preparing a short alternative stage. Reserve 320 screened competition training problems outside the first 192 teacher prompts and 160 GSM8K training problems outside the original scale1 SFT and reserved pools. The teacher receives an additional request for a checkable worked solution. The student sees the underlying problem and answer-format instruction. Use 112 verified instruction and 112 verified Python targets from the three-task teacher as replay. All 480 new answers go through the same final-answer verification, with a 2,048-token cap. The dataset hashes are in [the pool manifest](experiments/math_teacher/pool_manifest.json).
+
+```sh
+uv run --locked python -m experiments.prepare_math_teacher \
+  --scale1 runs/scale1/data --scale2 runs/scale2/data --previous-teacher runs/large_teacher/pool \
+  --teacher-data runs/large_teacher/data --output runs/math_teacher/pool
+uv run --locked --env-file .env python -m experiments.distill_multitask \
+  --pool runs/math_teacher/pool --output runs/math_teacher/data --concurrency 48
+```
+
+The math-focused teacher returned 421 accepted solutions out of 480. Reconstruct the exact data without another teacher call by decompressing experiments/math_teacher/new_teacher_targets.jsonl.gz, appending runs/math_teacher/pool/support.jsonl, and copying experiments/math_teacher/data_manifest.json as manifest.json in the same directory. This sequence was checked against the training file's SHA-256.
+
+Of the 59 rejected recovery answers, 55 hit the generation cap and four failed answer verification. The accepted responses had a median of 733 output tokens. Generation consumed 56,698 prefill tokens and 459,835 sampled tokens, about $3.54 before storage. Tokenization retained 420 math examples and all 224 instruction/Python replay examples, including 342,213 supervised math tokens. [Tinker pricing](https://thinkingmachines.ai/tinker/pricing/)

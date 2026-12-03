@@ -171,7 +171,7 @@ def run(args):
             jobs = []
             for row in pending[start : start + args.concurrency]:
                 prompt = renderer.build_generation_prompt(
-                    [{"role": "user", "content": row["prompt"]}]
+                    [{"role": "user", "content": row.get("teacher_prompt", row["prompt"])}]
                 )
                 params = tinker.SamplingParams(
                     max_tokens=CAPS[row["task"]], temperature=0, stop=renderer.get_stop_sequences()
