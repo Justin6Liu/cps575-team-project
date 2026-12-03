@@ -58,7 +58,7 @@ uv run --locked --env-file .env python -m experiments.evaluate_run runs/scale1/d
 
 The larger SFT baseline finished at 79.78% IFEval, 69.20% MATH-500 and 74.32% MBPP (mean 74.43%). Its 94 updates processed 504,482 input tokens, approximately $0.74 in training. This baseline remains available for the matched distillation comparison.
 
-To test whether harder worked solutions and explicit function signatures help, prepare a second mixture. The source for competition math is DigitalLearningGmbH/MATH-lighteval, revision 0530c78699ea5e8eb5530600900e1f328b48acad, train split only. Select 128 examples from each of seven subjects. Require a text-only problem and a boxed reference answer, then append that answer on its own line. Screen against the released benchmarks and the full competition-math test split, including a five-token overlap test that normalizes numeric constants. Screening rejected four exact or embedded and 108 near matches. All training solutions come from the training split.
+To test whether harder worked solutions and explicit function signatures help, prepare a second mixture. The source for competition math is DigitalLearningGmbH/MATH-lighteval, revision 0530c78699ea5e8eb5530600900e1f328b48acad, train split only. Select 128 examples from each of seven subjects. Exclude Asymptote diagrams and require a boxed reference answer, then append that answer on its own line. Screen against the released benchmarks and the full competition-math test split, including a five-token overlap test that normalizes numeric constants. Screening rejected four exact or embedded and 108 near matches. All training solutions come from the training split.
 
 The Python subset requires a syntactically valid solution with one public function and standard-library imports. Half of its prompts include the reference function's signature. The new pool also contributes 600 instruction examples. The input limit removed two instruction records, leaving 2,094 examples. Source revisions, hashes and subject counts are recorded in [the scale2 manifests](experiments/scale2).
 
@@ -83,3 +83,47 @@ uv run --locked --env-file .env python -m experiments.evaluate_run runs/scale2/c
 ```
 
 Scale1 compute is approximately $2.16, including $0.74 SFT training, $0.33 teacher generation, $0.11 distillation training and $0.98 across the two full evaluations. These estimates use measured token counts and uncached prefill rates, exclude storage, and round the three-sample preflight and two-prompt retry to less than one cent. [Tinker pricing](https://thinkingmachines.ai/tinker/pricing/)
+
+### Distill three skills from a 397B teacher
+
+The earlier 35B teacher supplied only GSM8K targets. This experiment uses Qwen/Qwen3.5-397B-A17B as a teacher across all three tasks. It retains the required 9B base for the student. The teacher runs on Tinker with the qwen3_5_disable_thinking renderer and temperature zero. The student always uses role_colon. The per-response caps are 900 tokens for instructions, 1,200 for Python, and 2,048 for math.
+
+| Skill | Training prompts shown to teacher | Acceptance check |
+|---|---:|---|
+| Instruction following | 256 single-turn Brainstorm or Open QA prompts from the No Robots training split with one of eight added output formats | Check the requested structure, casing, word range or other explicit constraints. This checks formatting only. |
+| Python | 256 new OpenCodeInstruct training prompts with two visible example assertions each | Run the teacher function against all supplied training-source assertions in the isolated Python interpreter. At least two additional assertions are withheld from the teacher. |
+| Math | 192 previously screened competition training prompts from scale2 | Require a worked response and an ANSWER line that matches the reference exactly or via math_verify. |
+
+The accompanying supervised mixture contains 1,024 examples from AllenAI's verified instruction training set, 640 additional test-conditioned Python examples with a provider score of 1, and 256 original competition training solutions. The instruction examples come from PersonaHub, PersonaMath or No Robots source IDs. All new prompts undergo benchmark-overlap screening. The pinned source revisions and hashes are in [the pool manifest](experiments/large_teacher/pool_manifest.json). [AllenAI verified instruction data](https://huggingface.co/datasets/allenai/IF_sft_data_verified)
+
+```sh
+uv run --locked python -m experiments.prepare_big_teacher \
+  --scale1 runs/scale1/data --scale2 runs/scale2/data --output runs/large_teacher/pool
+uv run --locked --env-file .env python -m experiments.distill_multitask \
+  --pool runs/large_teacher/pool --output runs/large_teacher/data --limit 48 --concurrency 24
+uv run --locked --env-file .env python -m experiments.distill_multitask \
+  --pool runs/large_teacher/pool --output runs/large_teacher/data --concurrency 48
+```
+
+The 48-prompt pilot accepted 47 targets, including 20 Python functions that passed the withheld checks, 16 constrained responses and 11 math solutions. The larger job reuses the cached pilot responses. Inspect attempts.jsonl in the output directory for individual prompts' IDs, teacher responses, acceptance outcomes and usage. Rechecking the training code on a Mac uses the same isolated runner as MBPP.
+
+The full teacher job accepted 652 of 704 responses, with 251/256 instruction, 240/256 Python and 161/192 math. It used 104,270 input and 256,303 output tokens, approximately $2.09 at uncached rates. The accepted synthetic targets are archived separately from the public source data. After preparing the pool, these commands reproduce the exact student corpus without a teacher call. The corpus SHA-256 is cd522783d3bbdccbce70155db338b584cfc9ce0854ea9b6c717ff86f34cdafcb. [Tinker pricing](https://thinkingmachines.ai/tinker/pricing/)
+
+```sh
+mkdir -p runs/large_teacher/replay
+gzip -dc experiments/large_teacher/teacher_targets.jsonl.gz > runs/large_teacher/replay/sft.jsonl
+cat runs/large_teacher/pool/support.jsonl >> runs/large_teacher/replay/sft.jsonl
+cp experiments/large_teacher/data_manifest.json runs/large_teacher/replay/manifest.json
+```
+
+To reproduce the run, use runs/large_teacher/data from generation or replace it with runs/large_teacher/replay in the command below. Student training validates the file hash before tokenization. The checkpoint starts from scale2 with a fresh optimizer.
+
+```sh
+uv run --locked --env-file .env python -u -m finetune.train \
+  --data-dir runs/large_teacher/data --output-dir runs/large_teacher/student \
+  --name distilled-397b-multitask --warm-start runs/scale2/continuation/checkpoint_info.json \
+  --learning-rate 0.00005 --batch-size 24 --seed 1303
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/large_teacher/student
+```
+
+After the 2,048-token input limit, the student retained 1,232 instruction examples, 880 Python examples and 416 math examples. The filter dropped 43 long instruction responses and one long math response. The retained data supplied 586,767 instruction, 147,946 Python and 180,823 math assistant tokens, over 106 optimizer updates.

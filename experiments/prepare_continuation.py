@@ -39,8 +39,13 @@ def function_signature(target):
             imports.add((node.module or "").split(".")[0])
     if imports - sys.stdlib_module_names:
         return None
-    funcs = [n for n in tree.body if isinstance(n, ast.FunctionDef)
-             and not n.name.startswith(("_", "test")) and n.name != "main"]
+    funcs = [
+        n
+        for n in tree.body
+        if isinstance(n, ast.FunctionDef)
+        and not n.name.startswith(("_", "test"))
+        and n.name != "main"
+    ]
     if len(funcs) != 1 or funcs[0].decorator_list:
         return None
     return f"{funcs[0].name}({ast.unparse(funcs[0].args)})"
@@ -54,7 +59,9 @@ def main():
     args = parser.parse_args()
     manifest = json.loads((args.pool / "manifest.json").read_text())
     blocked = load_benchmark_prompts(manifest["revisions"])
-    previous = prepared_rows(args.previous, "sft.jsonl") + prepared_rows(args.previous, "distill_pool.jsonl")
+    previous = prepared_rows(args.previous, "sft.jsonl") + prepared_rows(
+        args.previous, "distill_pool.jsonl"
+    )
     seen = {prompt_key(row["messages"][0]["content"]) for row in previous}
     counts = Counter()
     rows = []
@@ -91,7 +98,11 @@ def main():
     excluded = Counter()
     for i in order:
         item = train[i]
-        question, solution, subject = item["problem"].strip(), item["solution"].strip(), item["type"]
+        question, solution, subject = (
+            item["problem"].strip(),
+            item["solution"].strip(),
+            item["type"],
+        )
         if subjects[subject] >= 128:
             continue
         key = prompt_key(question)
@@ -111,10 +122,20 @@ def main():
         if not answer or "\n" in answer:
             continue
         seen.add(key)
-        rows.append(dict(id=f"competition-train:{i}", task="math", dataset=COMPETITION,
-                         split="train", subject=subject, level=item["level"],
-                         messages=pair(question + "\n\nShow your reasoning and finish with a separate ANSWER: line.",
-                                       solution + "\n\nANSWER: " + answer)))
+        rows.append(
+            {
+                "id": f"competition-train:{i}",
+                "task": "math",
+                "dataset": COMPETITION,
+                "split": "train",
+                "subject": subject,
+                "level": item["level"],
+                "messages": pair(
+                    question + "\n\nShow your reasoning and finish with a separate ANSWER: line.",
+                    solution + "\n\nANSWER: " + answer,
+                ),
+            }
+        )
         counts["math"] += 1
         subjects[subject] += 1
         if counts["math"] == 896:
@@ -123,11 +144,18 @@ def main():
         raise ValueError(f"Insufficient eligible training rows: {counts}")
     path = args.output_dir / "sft.jsonl"
     write_jsonl(path, rows)
-    write_json(args.output_dir / "manifest.json", {
-        "revisions": {**manifest["revisions"], COMPETITION: REVISION}, "counts": counts,
-        "math_subjects": subjects, "math_exclusions": excluded, "seed": 951,
-        "pool_sha256": manifest["files"]["sft.jsonl"], "files": {path.name: file_sha256(path)},
-    })
+    write_json(
+        args.output_dir / "manifest.json",
+        {
+            "revisions": {**manifest["revisions"], COMPETITION: REVISION},
+            "counts": counts,
+            "math_subjects": subjects,
+            "math_exclusions": excluded,
+            "seed": 951,
+            "pool_sha256": manifest["files"]["sft.jsonl"],
+            "files": {path.name: file_sha256(path)},
+        },
+    )
     print(dict(counts), dict(excluded), flush=True)
 
 

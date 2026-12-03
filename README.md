@@ -12,7 +12,7 @@ New to Tinker? Start with [`tinker_tutorial.ipynb`](tinker_tutorial.ipynb), a ha
 
 ## Setup and workflow
 
-Run these commands from the root of the worktree containing `evaluation/` and `finetune/`. The team training workflow is in [FINETUNE.md](FINETUNE.md).
+Run these commands from the root of the worktree containing `evaluation/` and `finetune/`. The team training workflow is in [FINETUNE.md](FINETUNE.md). Follow the performance experiments, checkpoint comparisons and exact commands in [EXPERIMENTS.md](EXPERIMENTS.md).
 
 ### 1. Set up the environment
 

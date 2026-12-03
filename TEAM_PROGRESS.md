@@ -1,6 +1,6 @@
 # CPS 575 team handoff
 
-**Milestone: ready for the first autograder submission once the distilled checkpoint is published.**
+**Pilot handoff (historical).** Gradescope accepted the pilot submission on December 3. See [the performance experiment log](EXPERIMENTS.md) for subsequent runs and the current candidate.
 
 The SFT baseline and Option A distillation are trained. Both completed the full public evaluations with matching settings and sample IDs. The distilled checkpoint is the current candidate for submission. Checkpoint publication and Gradescope submission are pending.
 

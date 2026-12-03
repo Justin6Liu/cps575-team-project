@@ -15,6 +15,10 @@ SOURCES = {
     "math": "openai/gsm8k",
     "code": "nvidia/OpenCodeInstruct",
 }
+ADDITIONAL_TRAINING_SOURCES = {
+    "math": {"DigitalLearningGmbH/MATH-lighteval"},
+    "instruction": {"HuggingFaceH4/no_robots", "allenai/IF_sft_data_verified"},
+}
 MATH_INSTRUCTION = "Show your work briefly and put the final number on its own line as ANSWER: <number>."
 NUMBER = re.compile(r"[+-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+|/[0-9]+)?")
 ANSWER_LINE = re.compile(r"(?im)^\s*ANSWER:[ \t]*([^\r\n]+)[ \t]*$")
@@ -95,9 +99,9 @@ def prepared_rows(directory, filename):
 
 
 def validate_source(row):
-    known_source = row["dataset"] == SOURCES.get(row["task"]) and row["task"] in SOURCES
-    competition_math = row["task"] == "math" and row["dataset"] == "DigitalLearningGmbH/MATH-lighteval"
-    if row["split"] != "train" or not (known_source or competition_math):
+    task = row["task"]
+    allowed = {SOURCES[task], *ADDITIONAL_TRAINING_SOURCES.get(task, ())} if task in SOURCES else set()
+    if row["split"] != "train" or row["dataset"] not in allowed:
         raise ValueError(f"Unexpected training data provenance for {row['id']}")
 
 
