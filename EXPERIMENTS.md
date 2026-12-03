@@ -387,3 +387,5 @@ uv run --locked --env-file .env python -m experiments.evaluate_run runs/verified
 ```
 
 The larger mixture contains 2,469 instruction, 1,559 Python and 743 math examples. At the 3,072-token cap, 17 long instruction examples were omitted, leaving 4,754 usable training rows and 149 batches. The 397B reference-guided run completed its full evaluation at 79.90%. Its code result of 198/257 was three problems below the pinned checkpoint. The outcome-reward run averaged 79.67%. Both run artifacts qualify for removal after archiving. [Larger mixture source counts and checksum](experiments/verified_mix/data_manifest.json)
+
+A second cleanup removed the four private artifacts for the reward and reference-guided runs once both evaluations were committed. The account then listed eight retained checkpoints totaling 6.05 GB. Across both cleanups 26 artifacts released 19.68 GB. The retained pairs belong to the SFT baseline, the 35B distillation comparison, the pinned 81.37% submission and the private 81.43% candidate. The running preference and larger-mixture students had yet to save their final weights.

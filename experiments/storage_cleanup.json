@@ -164,5 +164,45 @@
     ],
     "submission_verified_public": true,
     "submission_expires_at": null
+  },
+  {
+    "date": "2026-12-03",
+    "checkpoints_before": 12,
+    "bytes_before": 9081529756,
+    "checkpoints_after": 8,
+    "bytes_after": 6054353180,
+    "released_bytes": 3027176576,
+    "artifacts": [
+      {
+        "run": "reward/distinct",
+        "type": "sampler",
+        "path": "tinker://9ecfdfa4-019c-5d00-a3fe-206911e1f405:train:0/sampler_weights/verified-outcomes",
+        "bytes": 378458059,
+        "score_archive": "experiments/reward/results.json"
+      },
+      {
+        "run": "reward/distinct",
+        "type": "training",
+        "path": "tinker://9ecfdfa4-019c-5d00-a3fe-206911e1f405:train:0/weights/verified-outcomes",
+        "bytes": 1135130229,
+        "score_archive": "experiments/reward/results.json"
+      },
+      {
+        "run": "reference/student",
+        "type": "sampler",
+        "path": "tinker://4571dde2-0aab-54dd-ba5e-925a4633fd82:train:0/sampler_weights/reference-guided-28",
+        "bytes": 378458059,
+        "score_archive": "experiments/reference/results.json"
+      },
+      {
+        "run": "reference/student",
+        "type": "training",
+        "path": "tinker://4571dde2-0aab-54dd-ba5e-925a4633fd82:train:0/weights/reference-guided-28",
+        "bytes": 1135130229,
+        "score_archive": "experiments/reference/results.json"
+      }
+    ],
+    "submission_verified_public": true,
+    "submission_expires_at": null
   }
 ]
