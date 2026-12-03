@@ -1,0 +1,336 @@
+{
+  "sampler": "tinker://d801a464-e448-515a-9c83-4fe1d5a60619:train:0/sampler_weights/content-format-27183",
+  "total": 54,
+  "scores": {
+    "format": 54,
+    "extracted_content": 43,
+    "both": 43
+  },
+  "items": [
+    {
+      "id": "robots:e7c3b04c6ea46ed598b668c4462edf66c9037595685cb5b5b46549ad2c6f3158:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:e7c3b04c6ea46ed598b668c4462edf66c9037595685cb5b5b46549ad2c6f3158:v2",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:e7c3b04c6ea46ed598b668c4462edf66c9037595685cb5b5b46549ad2c6f3158:v3",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:13b35795b4c5ca76dccf4b7365cc377a7c470ad0f7bb1d955758e8b523fd8b36:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:13b35795b4c5ca76dccf4b7365cc377a7c470ad0f7bb1d955758e8b523fd8b36:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:13b35795b4c5ca76dccf4b7365cc377a7c470ad0f7bb1d955758e8b523fd8b36:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:c2d9a9f33c96e6ad771b9930dd492090db24ba713e622ea587e4301ef5238027:v1",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:c2d9a9f33c96e6ad771b9930dd492090db24ba713e622ea587e4301ef5238027:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:c2d9a9f33c96e6ad771b9930dd492090db24ba713e622ea587e4301ef5238027:v3",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:c5387a30fec5f4cb7d58b337c8de96cab8e659d439c12fb81f3a8f730a801262:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:c5387a30fec5f4cb7d58b337c8de96cab8e659d439c12fb81f3a8f730a801262:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:c5387a30fec5f4cb7d58b337c8de96cab8e659d439c12fb81f3a8f730a801262:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:c943ee196ec32866ef40012bddbf7530036f5b524d69080fed5f71ad857d6c9c:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:c943ee196ec32866ef40012bddbf7530036f5b524d69080fed5f71ad857d6c9c:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:c943ee196ec32866ef40012bddbf7530036f5b524d69080fed5f71ad857d6c9c:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:681995a9d6db90bea0c868d641804e167fb84df35664d045f0a77bd0543adf65:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:681995a9d6db90bea0c868d641804e167fb84df35664d045f0a77bd0543adf65:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:681995a9d6db90bea0c868d641804e167fb84df35664d045f0a77bd0543adf65:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:99fb4b1cfaf73c458479466ed5458e51a3c452e820b6e228d4d5e7a7197df68d:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:99fb4b1cfaf73c458479466ed5458e51a3c452e820b6e228d4d5e7a7197df68d:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:99fb4b1cfaf73c458479466ed5458e51a3c452e820b6e228d4d5e7a7197df68d:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:131df7477802c9f3e8e59301d55a1e9aa14920b482989ea8c7e9e952a0aae35e:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:131df7477802c9f3e8e59301d55a1e9aa14920b482989ea8c7e9e952a0aae35e:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:131df7477802c9f3e8e59301d55a1e9aa14920b482989ea8c7e9e952a0aae35e:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:8f572c242939f92cb264c4b138518aea75deb146f0ec24b1260512ce91ef6e37:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:8f572c242939f92cb264c4b138518aea75deb146f0ec24b1260512ce91ef6e37:v2",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:8f572c242939f92cb264c4b138518aea75deb146f0ec24b1260512ce91ef6e37:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:3948aa103aa9a55882c46b0417a86e957c18958a5cc3ebb33b725d7c649c5ac3:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:3948aa103aa9a55882c46b0417a86e957c18958a5cc3ebb33b725d7c649c5ac3:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:3948aa103aa9a55882c46b0417a86e957c18958a5cc3ebb33b725d7c649c5ac3:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:907fb995db8e712505c8366a67c5ab49052d5d53ca78c6e9b10e67c072bb29ef:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:907fb995db8e712505c8366a67c5ab49052d5d53ca78c6e9b10e67c072bb29ef:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:907fb995db8e712505c8366a67c5ab49052d5d53ca78c6e9b10e67c072bb29ef:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:2de0a5358f8d6f2181a19c6c95aa29dd98247ba19d2a8bc5f494d11209ddadf6:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:2de0a5358f8d6f2181a19c6c95aa29dd98247ba19d2a8bc5f494d11209ddadf6:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:2de0a5358f8d6f2181a19c6c95aa29dd98247ba19d2a8bc5f494d11209ddadf6:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:99145f508fb780f54ced72ed4e141d0fc1cf8df5241a16f3af0d095a4ad1a111:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:99145f508fb780f54ced72ed4e141d0fc1cf8df5241a16f3af0d095a4ad1a111:v2",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:99145f508fb780f54ced72ed4e141d0fc1cf8df5241a16f3af0d095a4ad1a111:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:d27117693bb552ae389cd9a05af1eb70d7ed1f14c3232381214e8c588b5a51a0:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:d27117693bb552ae389cd9a05af1eb70d7ed1f14c3232381214e8c588b5a51a0:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:d27117693bb552ae389cd9a05af1eb70d7ed1f14c3232381214e8c588b5a51a0:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:333382abca8ca8d017d636e0a6a1819dea602eef31c48369e9cfb465b41db278:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:333382abca8ca8d017d636e0a6a1819dea602eef31c48369e9cfb465b41db278:v2",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:333382abca8ca8d017d636e0a6a1819dea602eef31c48369e9cfb465b41db278:v3",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:3c1838997e97371bccc058a92ed6b8c9e3d07d7a285ff95789b60e11c03bb4d1:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:3c1838997e97371bccc058a92ed6b8c9e3d07d7a285ff95789b60e11c03bb4d1:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:3c1838997e97371bccc058a92ed6b8c9e3d07d7a285ff95789b60e11c03bb4d1:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:8791d2806c4f25fa5fb43ffcfe9d26028d1dba35dec34f25c9bda88c5981d817:v1",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:8791d2806c4f25fa5fb43ffcfe9d26028d1dba35dec34f25c9bda88c5981d817:v2",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:8791d2806c4f25fa5fb43ffcfe9d26028d1dba35dec34f25c9bda88c5981d817:v3",
+      "format": true,
+      "extracted_content": true,
+      "both": true
+    },
+    {
+      "id": "robots:c7f1eab2f4db92a87bab2a3aaf988ac8cbc273b8d711ad8e174ebab50fe2b768:v1",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:c7f1eab2f4db92a87bab2a3aaf988ac8cbc273b8d711ad8e174ebab50fe2b768:v2",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    },
+    {
+      "id": "robots:c7f1eab2f4db92a87bab2a3aaf988ac8cbc273b8d711ad8e174ebab50fe2b768:v3",
+      "format": true,
+      "extracted_content": false,
+      "both": false
+    }
+  ],
+  "probe_sha256": "e6ff47a468ecd5cccde87f54020af5036189d064c128d100e1cc41f4274943b4"
+}
