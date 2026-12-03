@@ -47,6 +47,15 @@ def main():
                     "answer. Do not mention the drafts. End with ANSWER: on a separate line.")
         jobs.append((r["id"], question, 1400, 0, SEED))
     teachers = sample_jobs(jobs, OUTPUT / "teacher.jsonl", TEACHER, teacher=True)
+    retry_jobs = [
+        (ident, prompt + "\nUse one method and around 150 to 250 words. Begin at the decisive step. "
+         "Omit restatements and section headings.", 2200, temperature, seed)
+        for (ident, prompt, _, temperature, seed), s in zip(jobs, teachers, strict=True)
+        if s["stop"] == "length"
+    ]
+    retries = sample_jobs(retry_jobs, OUTPUT / "teacher_retry.jsonl", TEACHER, teacher=True)
+    by_id = {r["id"]: r for r in retries}
+    teachers = [by_id.get(r["id"], r) for r in teachers]
     rows = []
     for (r, _), answer in zip(hard, teachers, strict=True):
         target = verified_answer(r, answer["text"]) if answer["stop"] != "length" else None
