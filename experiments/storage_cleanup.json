@@ -1,0 +1,168 @@
+[
+  {
+    "date": "2026-12-03",
+    "checkpoints_before": 34,
+    "bytes_before": 25731001008,
+    "checkpoints_after": 12,
+    "bytes_after": 9081529756,
+    "released_bytes": 16649471252,
+    "artifacts": [
+      {
+        "run": "scale2/continuation",
+        "type": "sampler",
+        "path": "tinker://2ac6a7e4-d69d-53f0-a89a-cac521570c6b:train:0/sampler_weights/scale2-multitask",
+        "bytes": 378458059,
+        "score_archive": "experiments/scale2/results.json"
+      },
+      {
+        "run": "scale2/continuation",
+        "type": "training",
+        "path": "tinker://2ac6a7e4-d69d-53f0-a89a-cac521570c6b:train:0/weights/scale2-multitask",
+        "bytes": 1135130229,
+        "score_archive": "experiments/scale2/results.json"
+      },
+      {
+        "run": "large_teacher/student",
+        "type": "sampler",
+        "path": "tinker://1609b46e-4e25-5782-a4dd-b1d1cee4ee54:train:0/sampler_weights/distilled-397b-multitask",
+        "bytes": 378458073,
+        "score_archive": "experiments/large_teacher/from_scale2_results.json"
+      },
+      {
+        "run": "large_teacher/student",
+        "type": "training",
+        "path": "tinker://1609b46e-4e25-5782-a4dd-b1d1cee4ee54:train:0/weights/distilled-397b-multitask",
+        "bytes": 1135130229,
+        "score_archive": "experiments/large_teacher/from_scale2_results.json"
+      },
+      {
+        "run": "large_teacher/direct",
+        "type": "sampler",
+        "path": "tinker://8f1472cc-56be-545a-9a0b-d3b56eb53986:train:0/sampler_weights/direct-397b-multitask",
+        "bytes": 378458059,
+        "score_archive": "experiments/large_teacher/direct_results.json"
+      },
+      {
+        "run": "large_teacher/direct",
+        "type": "training",
+        "path": "tinker://8f1472cc-56be-545a-9a0b-d3b56eb53986:train:0/weights/direct-397b-multitask",
+        "bytes": 1135130229,
+        "score_archive": "experiments/large_teacher/direct_results.json"
+      },
+      {
+        "run": "math_teacher/student",
+        "type": "sampler",
+        "path": "tinker://df226f8e-1fa2-5468-8d03-42c5888d3dff:train:0/sampler_weights/math-recovery-397b",
+        "bytes": 378458059,
+        "score_archive": "experiments/math_teacher/results.json"
+      },
+      {
+        "run": "math_teacher/student",
+        "type": "training",
+        "path": "tinker://df226f8e-1fa2-5468-8d03-42c5888d3dff:train:0/weights/math-recovery-397b",
+        "bytes": 1135130229,
+        "score_archive": "experiments/math_teacher/results.json"
+      },
+      {
+        "run": "math_teacher/twenty",
+        "type": "sampler",
+        "path": "tinker://0bb6733b-ad4b-58a8-9dc4-d4755bdc69bd:train:0/sampler_weights/worked-math-20",
+        "bytes": 378458073,
+        "score_archive": "experiments/math_teacher/twenty_results.json"
+      },
+      {
+        "run": "math_teacher/twenty",
+        "type": "training",
+        "path": "tinker://0bb6733b-ad4b-58a8-9dc4-d4755bdc69bd:train:0/weights/worked-math-20",
+        "bytes": 1135130229,
+        "score_archive": "experiments/math_teacher/twenty_results.json"
+      },
+      {
+        "run": "on_policy/student",
+        "type": "sampler",
+        "path": "tinker://e104104d-0cb0-50e1-8830-acdd1fc7d7d7:train:0/sampler_weights/opd-397b",
+        "bytes": 378458059,
+        "score_archive": "experiments/on_policy/results.json"
+      },
+      {
+        "run": "on_policy/student",
+        "type": "training",
+        "path": "tinker://e104104d-0cb0-50e1-8830-acdd1fc7d7d7:train:0/weights/opd-397b",
+        "bytes": 1135130229,
+        "score_archive": "experiments/on_policy/results.json"
+      },
+      {
+        "run": "concise/student",
+        "type": "sampler",
+        "path": "tinker://bf859867-6dac-5365-acf4-305f4565412d:train:0/sampler_weights/concise-math-397b",
+        "bytes": 378458073,
+        "score_archive": "experiments/concise/results.json"
+      },
+      {
+        "run": "concise/student",
+        "type": "training",
+        "path": "tinker://bf859867-6dac-5365-acf4-305f4565412d:train:0/weights/concise-math-397b",
+        "bytes": 1135130229,
+        "score_archive": "experiments/concise/results.json"
+      },
+      {
+        "run": "concise/short-parent",
+        "type": "sampler",
+        "path": "tinker://82dcc58d-afa4-5102-8ac7-c6040e96af36:train:0/sampler_weights/compact-397b-short-parent",
+        "bytes": 378458073,
+        "score_archive": "experiments/concise/short_parent_results.json"
+      },
+      {
+        "run": "concise/short-parent",
+        "type": "training",
+        "path": "tinker://82dcc58d-afa4-5102-8ac7-c6040e96af36:train:0/weights/compact-397b-short-parent",
+        "bytes": 1135130229,
+        "score_archive": "experiments/concise/short_parent_results.json"
+      },
+      {
+        "run": "plans/student",
+        "type": "sampler",
+        "path": "tinker://e4b63f71-8c79-5223-acbe-2b22bd3041e0:train:0/sampler_weights/plan-then-answer-397b",
+        "bytes": 378458073,
+        "score_archive": "experiments/plans/results.json"
+      },
+      {
+        "run": "plans/student",
+        "type": "training",
+        "path": "tinker://e4b63f71-8c79-5223-acbe-2b22bd3041e0:train:0/weights/plan-then-answer-397b",
+        "bytes": 1135130229,
+        "score_archive": "experiments/plans/results.json"
+      },
+      {
+        "run": "plans/balanced",
+        "type": "sampler",
+        "path": "tinker://b44a642d-3d53-55f6-a97f-e6103da1a2e8:train:0/sampler_weights/balanced-plan-397b",
+        "bytes": 378458073,
+        "score_archive": "experiments/plans/balanced_results.json"
+      },
+      {
+        "run": "plans/balanced",
+        "type": "training",
+        "path": "tinker://b44a642d-3d53-55f6-a97f-e6103da1a2e8:train:0/weights/balanced-plan-397b",
+        "bytes": 1135130229,
+        "score_archive": "experiments/plans/balanced_results.json"
+      },
+      {
+        "run": "joint/student",
+        "type": "sampler",
+        "path": "tinker://beecfd71-87b1-57ae-afe2-b64716528509:train:0/sampler_weights/joint-short-397b",
+        "bytes": 378458059,
+        "score_archive": "experiments/joint/results.json"
+      },
+      {
+        "run": "joint/student",
+        "type": "training",
+        "path": "tinker://beecfd71-87b1-57ae-afe2-b64716528509:train:0/weights/joint-short-397b",
+        "bytes": 1135130229,
+        "score_archive": "experiments/joint/results.json"
+      }
+    ],
+    "submission_verified_public": true,
+    "submission_expires_at": null
+  }
+]

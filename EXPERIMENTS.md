@@ -349,3 +349,22 @@ uv run --locked --env-file .env python -m finetune.train --data-dir runs/referen
   --learning-rate 0.000025 --seed 17291
 uv run --locked --env-file .env python -m experiments.evaluate_run runs/reference/student
 ```
+
+The teacher produced 322 verified math solutions and 214 tested Python solutions. The file also contains the 384 publisher-verified instruction targets. The training length filter excluded 15 long instruction conversations. The 28 updates saw 158 math, 107 Python and 183 instruction examples. Generating the references cost about $2.41 and training cost about $0.49 at uncached rates before the final evaluation. [Exact training mixture](experiments/reference/sft.jsonl.gz) · [Data manifest](experiments/reference/data_manifest.json)
+
+### Checkpoint storage
+
+The account listed 32 artifacts at the initial inventory. One active training run saved two more artifacts before cleanup began. The first cleanup removed 11 private sampler and training-state pairs, freeing 16,649,471,252 bytes. Every removed run had a committed full evaluation and scored below the pinned submission. The service then listed 12 artifacts totaling 9,081,529,756 bytes. The published submission was present with no expiry after deletion. The matched SFT and distillation comparison, the new private candidate, and ongoing evaluations were retained. Tinker's aggregate usage endpoint can lag by one to two hours, so these are sums from the live checkpoint list. Historical JSON files still identify their original sampler for provenance. The removal ledger lists which weights would require rerunning the recorded recipe. [Removal ledger](experiments/storage_cleanup.json)
+
+### Preference learning on independently checked answers
+
+The verified student-completion run gave 82.64% IFEval, 85.40% MATH-500 and 76.26% MBPP. Its mean of 81.43% exceeded the pinned result by 0.06 percentage points. This is a small public-set difference, with five fewer Python tasks and two fewer math tasks solved. The 81.43% checkpoint is private. Selecting a successor requires weighing the three task results and the unseen course benchmarks.
+
+To test whether the student can learn from its own mistakes, regenerate three responses on each of the 201 training prompts that had mixed outcomes. Retain a correct and an incorrect completed response, choosing the pair closest in length if several qualify. Both responses share the same user prompt. Exclude truncated responses from both sides. Use the frozen 81.37% parent for the reference probabilities, and apply the Tinker Cookbook's DPO loss only to the generated tokens. The training run uses a single pass, eight pairs per batch, beta 0.1 and learning rate 0.000008.
+
+```sh
+uv run --locked --env-file .env python -m experiments.verified_preferences \
+  --parent runs/math_teacher/short --selections runs/rejection/distinct \
+  --plans runs/plans/pool --math runs/math_teacher/pool --output runs/preference/student
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/preference/student
+```
