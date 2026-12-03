@@ -25,6 +25,8 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Verified plans, equal task loss](experiments/plans/balanced_results.json) | 79.78 | 79.00 | 75.49 | 78.09 |
 | [Concise math from 12-update parent](experiments/concise/short_parent_results.json) | 81.77 | 82.60 | 75.49 | 79.95 |
 | [Joint short continuation](experiments/joint/results.json) | 73.51 | 82.60 | 76.26 | 77.46 |
+| [397B worked math, 20 updates](experiments/math_teacher/twenty_results.json) | 78.98 | 81.20 | 75.49 | 78.55 |
+| [Verified student completions](experiments/rejection/results.json) | 82.64 | 85.40 | 76.26 | 81.43 |
 
 ## December 3, 2026
 
