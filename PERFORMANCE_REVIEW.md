@@ -31,3 +31,7 @@ Even picking the highest observed score for each task across those 21 checkpoint
 3. **Make the comparison interpretable.** Start both arms from the 81.37% parent. Keep the prompt pool, math and instruction replay, optimizer settings, update budget and decoding settings matched. Compare the existing shortest-passing recipe with counterexample-guided correction. Record Python accuracy on unseen training-source problem families, per-task scores, target tokens and teacher cost. Replicate a promising gain with a second seed and check that math and instruction results hold up before promoting a candidate.
 
 The three steps above are proposals. The archived public evaluation outputs used for this review can be found locally under `runs/rejection/student/eval-*/` and `runs/math_teacher/short/eval-*/`. The following links point to the committed results that remain available in a fresh checkout. [Published student](experiments/rejection/results.json) · [Worked-math parent](experiments/math_teacher/short_results.json)
+
+## Follow-up results
+
+The math recovery experiment produced an 81.64% private candidate. The instruction experiment replicated its gains on the development tasks and scored 80.72% on the full benchmarks. The paired Python repair comparison lost three code solves to its control on development. Subsequent run notes and source decisions are in the [follow-up experiment log](experiments/repair/README.md).

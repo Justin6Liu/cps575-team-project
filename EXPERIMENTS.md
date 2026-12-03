@@ -8,6 +8,8 @@ The selected 81.43% sampler is now public on Tinker. After publication, Tinker c
 
 [submission.json](submission.json) is pinned to the 81.37% checkpoint selected for upload. Tinker confirmed public access and no expiry. The file is byte-for-byte identical to the validated full evaluation from the 12-update math run. SHA-256 is 6a5b34d75c65c11604501418f8fe05ee095a4f11041ec3d56d07a4b2eea5a1c8. Further experiments target a mean of 85% and record their results separately.
 
+The latest fully evaluated private candidate scored **81.64%**. Its Tinker sampler and resumable state are retained without expiry. The [81.64% JSON](submissions/private-81.64/submission.json) is committed at 5fbb45e. Gradescope needs that sampler to be published before this file can be used.
+
 ## Full public evaluations
 
 The mean gives each benchmark equal weight. All scores are percentages. Each linked JSON contains the evaluated sampler path, full settings and per-sample scores.
@@ -35,6 +37,8 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Reference-guided 397B teacher](experiments/reference/results.json) | 79.07 | 83.60 | 77.04 | 79.90 |
 | [Verified preference pairs](experiments/preference/results.json) | 79.99 | 83.20 | 77.04 | 80.08 |
 | [Larger verified mixture](experiments/verified_mix/results.json) | 80.69 | 84.00 | 74.71 | 79.80 |
+| [Teacher recovery on capped math](experiments/repair/math/results.json) | 83.25 | 85.00 | 76.65 | 81.64 |
+| [Human answers with composed constraints](experiments/repair/instruction/results.json) | 80.49 | 85.00 | 76.65 | 80.72 |
 
 ## December 3, 2026
 

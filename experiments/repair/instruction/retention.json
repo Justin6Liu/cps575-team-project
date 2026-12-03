@@ -1,0 +1,18 @@
+{
+  "action": "retired private candidate",
+  "checkpoint_path": "tinker://d801a464-e448-515a-9c83-4fe1d5a60619:train:0/sampler_weights/content-format-27183",
+  "archive_sha256": "1b368dd81aab06ebc945c0bbcb690192f7cbb8a87734ff7f155f98f53bad5e5b",
+  "scores": {
+    "ifeval": 0.8049492014521469,
+    "math500": 0.85,
+    "mbpp": 0.7665369649805448
+  },
+  "mean": 0.8071620554775639,
+  "comparison_mean": 0.8163502686777986,
+  "reviewed_paths": [
+    "tinker://d801a464-e448-515a-9c83-4fe1d5a60619:train:0/sampler_weights/content-format-27183",
+    "tinker://d801a464-e448-515a-9c83-4fe1d5a60619:train:0/weights/content-format-27183"
+  ],
+  "account_checkpoint_count": 12,
+  "account_checkpoint_bytes": 9081529770
+}
