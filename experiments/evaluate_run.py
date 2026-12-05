@@ -17,9 +17,11 @@ from finetune.verify_eval import BENCHMARKS, scores
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path, help="Training directory containing checkpoint_info.json")
+    parser.add_argument("--best-on-dev", action="store_true", help="Evaluate the development-selected sampler")
     args = parser.parse_args()
     run = args.run.resolve()
-    checkpoint = json.loads((run / "checkpoint_info.json").read_text())["checkpoint_path"]
+    metadata = "best_checkpoint.json" if args.best_on_dev else "checkpoint_info.json"
+    checkpoint = json.loads((run / metadata).read_text())["checkpoint_path"]
     root = Path(__file__).resolve().parents[1]
     env = os.environ.copy()
     if sys.platform == "darwin":
@@ -58,7 +60,7 @@ def main():
             sample.error or not sample.scores for sample in log.samples
         ):
             raise ValueError(f"Incomplete or errored samples in {item.name}")
-    destination = run / "full_eval.json"
+    destination = run / ("best_full_eval.json" if args.best_on_dev else "full_eval.json")
     candidate.replace(destination)
     print(f"{destination}: {measured}; mean {mean(measured.values()):.4%}")
 

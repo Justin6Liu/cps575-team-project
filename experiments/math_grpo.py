@@ -113,7 +113,7 @@ async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
     async def grade(row, reply):
         message, _ = renderer.parse_response(reply.tokens)
         text = strip_thinking(renderers.get_text_content(message))
-        if task == "code":
+        if row.get("task", task) == "code":
             answer = python_solution(text)
             correct, partial = await asyncio.to_thread(code_reward, answer, row["tests"], partial_weight)
             return Rollout(reply, correct, bool(answer), partial)
@@ -124,7 +124,7 @@ async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
 
     groups = []
     for row, prompt, replies in jobs:
-        group = (await asyncio.gather(*(grade(row, reply) for reply in replies)) if task == "code"
+        group = (await asyncio.gather(*(grade(row, reply) for reply in replies)) if row.get("task", task) == "code"
                  else [await grade(row, reply) for reply in replies])
         groups.append((row["id"], prompt, group))
     return groups
@@ -229,6 +229,17 @@ def grpo_loss(logprobs, targets, clip_eps, kl_beta):
 
 
 def development_score(rows, sampler, renderer, args, task):
+    if task == "mixed":
+        scores = {}
+        for domain in ("math", "code"):
+            subset = [r for r in rows if r.get("task", "math") == domain]
+            scores[domain] = development_score(subset, sampler, renderer, args, domain)
+        # Integer numerator of the equally weighted mean, shared denominator across steps.
+        m, c = scores["math"], scores["code"]
+        numerator = m["correct"] * c["draws"] + c["correct"] * m["draws"]
+        return {"tasks": scores, "macro_accuracy": numerator / (2 * m["draws"] * c["draws"]),
+                "rank_score": numerator, "correct": m["correct"] + c["correct"],
+                "length_without_answer": m["length_without_answer"] + c["length_without_answer"]}
     rng = random.Random(args.seed)
     totals = Counter()
     for start in range(0, len(rows), args.batch_size):
@@ -241,7 +252,7 @@ def development_score(rows, sampler, renderer, args, task):
 
 
 def checkpoint_rank(candidate):
-    return candidate["correct"], -candidate["length_without_answer"], -candidate["step"]
+    return candidate.get("rank_score", candidate["correct"]), -candidate["length_without_answer"], -candidate["step"]
 
 
 def main():
@@ -257,6 +268,8 @@ def main():
     parser.add_argument("--eval-every", type=positive_int,
                         help="Evaluate the frozen dev set every N updates and retain its best checkpoint")
     parser.add_argument("--code-data", type=Path, help="Use verified Python train/dev cohorts instead of math")
+    parser.add_argument("--full-pool", action="store_true", help="Use the whole training pool, including probe rows")
+    parser.add_argument("--mixed", action="store_true", help="Shuffle math and code together for binary GRPO")
     parser.add_argument("--probe-count", type=positive_int, default=32)
     parser.add_argument("--train-count", type=positive_int, default=96)
     parser.add_argument("--batch-size", type=positive_int, default=8)
@@ -297,6 +310,25 @@ def main():
     state_path = args.state or archive["reviewed_paths"][1]
     task = "code" if args.code_data else "math"
     train, dev, sha = code_cohorts(args.code_data) if args.code_data else cohorts(args.seed)
+    if args.full_pool:
+        if args.continue_from or args.mode == "probe":
+            parser.error("--full-pool requires a fresh training run, plan, or development evaluation")
+        if not args.code_data:
+            # Reproduce the historical pilot followed by its disjoint continuation.
+            offset, end = args.probe_count, args.probe_count + args.train_count
+            train = train[offset:end] + train[:offset] + train[end:]
+        if args.mixed:
+            if not args.code_data or args.code_partial_weight or args.truncation_penalty:
+                parser.error("Mixed training requires code data and binary rewards")
+            math_train, math_dev, math_hash = cohorts(args.seed)
+            train = math_train + train
+            random.Random(args.seed).shuffle(train)
+            dev = math_dev + dev
+            sha = hashlib.sha256((math_hash + sha).encode()).hexdigest()
+            task = "mixed"
+        args.probe_count, args.train_count = 0, len(train)
+    elif args.mixed:
+        parser.error("--mixed requires --full-pool")
     if args.eval_every and not dev:
         parser.error("--eval-every requires a nonempty development cohort")
     total = args.probe_count + args.train_count
