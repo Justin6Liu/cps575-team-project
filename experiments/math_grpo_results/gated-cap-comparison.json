@@ -1,0 +1,53 @@
+{
+  "binary_checkpoint": "tinker://3e769757-f105-52d9-b8a6-490f0d9109eb:train:0/sampler_weights/student",
+  "penalty_checkpoint": "tinker://780679d2-d33e-5e97-8e85-8736ef61395b:train:0/sampler_weights/student-penalty",
+  "penalty_magnitude": 0.1,
+  "training": {
+    "draws": 768,
+    "groups": 96,
+    "updates": 24,
+    "mixed_groups": 51,
+    "penalized": 35,
+    "length_without_answer": 45,
+    "output_tokens": 686933
+  },
+  "dev": {
+    "binary": {
+      "draws": 48,
+      "correct": 39,
+      "length_without_answer": 5
+    },
+    "penalty": {
+      "draws": 48,
+      "correct": 41,
+      "length_without_answer": 5
+    }
+  },
+  "public": {
+    "ifeval": {
+      "samples": 541,
+      "binary": 0.820736202165809,
+      "penalty": 0.8241083658027367
+    },
+    "math500": {
+      "samples": 500,
+      "binary": 0.84,
+      "penalty": 0.86,
+      "newly_correct": 26,
+      "newly_incorrect": 16,
+      "binary_cap_without_answer": 45,
+      "penalty_cap_without_answer": 41
+    },
+    "mbpp": {
+      "samples": 257,
+      "binary": 0.77431906614786,
+      "penalty": 0.7587548638132295,
+      "newly_correct": 0,
+      "newly_incorrect": 4
+    },
+    "mean": {
+      "binary": 0.8116850894378896,
+      "penalty": 0.814287743205322
+    }
+  }
+}

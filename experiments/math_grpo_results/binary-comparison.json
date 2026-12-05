@@ -1,0 +1,58 @@
+{
+  "dev": {
+    "0": {
+      "draws": 48,
+      "correct": 36,
+      "length_without_answer": 9
+    },
+    "24": {
+      "draws": 48,
+      "correct": 39,
+      "length_without_answer": 5
+    },
+    "40": {
+      "draws": 48,
+      "correct": 38,
+      "length_without_answer": 7
+    },
+    "56": {
+      "draws": 48,
+      "correct": 35,
+      "length_without_answer": 9
+    },
+    "62": {
+      "draws": 48,
+      "correct": 38,
+      "length_without_answer": 6
+    }
+  },
+  "public": {
+    "0": {
+      "ifeval": 0.8325138410528509,
+      "math500": 0.85,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8163502686777986,
+      "math_correct": 425,
+      "sampler": "tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/sampler_weights/finish-math-27183",
+      "math_capped_without_answer": 46
+    },
+    "24": {
+      "ifeval": 0.820736202165809,
+      "math500": 0.84,
+      "mbpp": 0.77431906614786,
+      "mean": 0.8116850894378896,
+      "math_correct": 420,
+      "sampler": "tinker://3e769757-f105-52d9-b8a6-490f0d9109eb:train:0/sampler_weights/student",
+      "math_capped_without_answer": 45
+    },
+    "62": {
+      "ifeval": 0.8150784363267242,
+      "math500": 0.842,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8091688172969755,
+      "math_correct": 421,
+      "sampler": "tinker://831f04b7-8aad-53e3-b4a1-08f8762ca730:train:0/sampler_weights/student-full",
+      "math_capped_without_answer": 48
+    }
+  }
+}

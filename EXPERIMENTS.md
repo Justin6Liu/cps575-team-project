@@ -37,6 +37,84 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Larger verified mixture](experiments/verified_mix/results.json) | 80.69 | 84.00 | 74.71 | 79.80 |
 | [Teacher recovery on capped math](experiments/repair/math/results.json) | 83.25 | 85.00 | 76.65 | 81.64 |
 | [Human answers with composed constraints](experiments/repair/instruction/results.json) | 80.49 | 85.00 | 76.65 | 80.72 |
+| [Math GRPO, binary reward, 96 prompts](experiments/math_grpo_results/binary-96.json) | 82.07 | 84.00 | 77.43 | 81.17 |
+| [Math GRPO, binary reward, 249 prompts](experiments/math_grpo_results/binary-249.json) | 81.51 | 84.20 | 77.04 | 80.92 |
+| [Math GRPO, gated truncation penalty, 96 prompts](experiments/math_grpo_results/gated-cap-96.json) | 82.41 | 86.00 | 75.88 | 81.43 |
+| [Code GRPO after the math truncation penalty run](experiments/code_grpo_results/code-48.json) | 81.34 | 84.00 | 76.26 | 80.54 |
+
+## December 4, 2026: Math-only GRPO
+
+Both binary-reward results start from `finish-math-27183` (81.64%). The GRPO
+objective uses group-standardized rewards, probability ratio clipping at 0.2,
+and a 0.04 KL penalty to the frozen starting sampler. The binary reward is 1
+for a correct extracted `ANSWER:` and 0 otherwise. Each batch uses eight
+questions and eight samples per question at temperature 1.0, with a 4,096-token
+cap. Two updates reuse each sampled batch at learning rate `1e-5`.
+
+The screened archive supplied 249 eligible questions from the original
+MATH-lighteval training split and 48 separate development questions. MATH-500
+was reserved for public evaluation. The initial 32-question probe obtained 16
+groups with both correct and incorrect answers. The first training run sampled
+96 separate questions, found 55 mixed groups, and completed 24 updates. The
+continuation restored the optimizer and sampled the other 153 questions,
+including the sampling-only probe questions. It found 65 mixed groups and
+made 38 more updates. The final one-question batch had constant rewards.
+
+| Step | Development correct (of 48) | Development cap without answer | Public MATH-500 correct | Public cap without answer |
+|---:|---:|---:|---:|---:|
+| 0 | 36 | 9 | 425/500 | 46 |
+| 24 | 39 | 5 | 420/500 | 45 |
+| 40 | 38 | 7 | — | — |
+| 56 | 35 | 9 | — | — |
+| 62 | 38 | 6 | 421/500 | 48 |
+
+The early development gain did not transfer to MATH-500. The 249-question run
+combined more topic coverage with more optimizer updates, so the comparison
+cannot isolate either change. The original 81.64% checkpoint remains the
+submission candidate. [Comparison JSON](experiments/math_grpo_results/binary-comparison.json) · [Run commands](FINETUNE.md#math-only-grpo-pilot)
+
+### Matched truncation penalty
+
+The penalty run repeated the 96-question run from the original 81.64%
+checkpoint, using the same prompt order, seed, rollout budget, and optimizer
+settings. The reward is
+`-0.1` only when a reply hits the generation cap without an extractable answer
+and at least one reply in the same group is correct. Correct answers still get
+`1` and other failures get `0`. All-failure groups retain equal rewards, so
+ending early with a wrong answer cannot earn a positive group-relative
+advantage in such a group.
+
+The run completed 24 updates and penalized 35 of 45 capped replies without an
+answer across 768 rollouts. On the fixed development set, correct answers rose
+from 39/48 with binary rewards to 41/48 with the penalty. Both had five capped
+replies without an answer. On MATH-500, the penalty run gained 26 previously
+missed problems and lost 16 previously correct ones, moving from 420/500 to
+430/500. The number of capped replies without an answer fell from 45 to 41.
+IFEval rose from 82.07% to 82.41%, while MBPP fell from 199/257 to 195/257.
+The final mean of 81.43% is 0.26 points above the matched binary run and
+0.21 points below the original 81.64% checkpoint. This is one seed.
+[Matched comparison](experiments/math_grpo_results/gated-cap-comparison.json)
+
+```sh
+uv run --locked --env-file .env python -m experiments.math_grpo train \
+  --truncation-penalty 0.1 --save-every 8 --output runs/math_grpo/student-penalty
+```
+
+### Code GRPO after the math penalty run
+
+The code run starts from the math penalty checkpoint at 86.00% MATH-500. It
+uses OpenCodeInstruct training rows with verified source assertions and
+screens overlaps with the public benchmarks. The student sees two examples
+and gets 1 for passing all source assertions in the isolated runner, or 0
+otherwise. The 16-question probe yielded 14 mixed-reward groups. Training on
+48 other questions yielded 31 mixed groups and 12 optimizer updates. The 32
+development questions are held out by problem and function family.
+
+Code accuracy improved from 20/32 to 22/32 on development and from 195/257 to
+196/257 on MBPP. MATH-500 fell from 430/500 to 420/500 and IFEval from 82.41%
+to 81.34%. The mean fell from 81.43% to 80.54%. This run provides a test-based
+training signal for code, with limited public code improvement and regression
+on the two other tasks. [Paired results](experiments/code_grpo_results/comparison.json) · [Run commands](FINETUNE.md#code-only-grpo-pilot)
 
 ## December 3, 2026
 
