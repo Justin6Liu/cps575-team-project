@@ -10,6 +10,17 @@ from inspect_evals.math.utils import extract_answer, is_equiv, is_equiv_sympy, n
 from math_verify import parse, verify
 
 
+async def math_equivalence(answer: str, expected: str) -> tuple[bool, bool]:
+    try:
+        mv = bool(verify(parse(f"${expected}$"), parse(f"${answer}$")))
+    except Exception:
+        mv = False
+    correct = (mv or await is_equiv(answer, expected)
+               or await is_equiv_sympy(await normalize_final_answer(answer),
+                                       await normalize_final_answer(expected)))
+    return correct, mv
+
+
 @scorer(metrics=[accuracy(), stderr()])
 def math_answer_match():
     """Score the last 'ANSWER:' line against the target with three equivalence checks."""
@@ -17,13 +28,7 @@ def math_answer_match():
         answer = extract_answer(state.output.completion)
         if not answer:
             return Score(value=INCORRECT, answer="", explanation="no ANSWER line")
-        try:
-            mv = bool(verify(parse(f"${target.text}$"), parse(f"${answer}$")))
-        except Exception:
-            mv = False
-        correct = (mv or await is_equiv(answer, target.text)
-                   or await is_equiv_sympy(await normalize_final_answer(answer),
-                                           await normalize_final_answer(target.text)))
+        correct, mv = await math_equivalence(answer, target.text)
         return Score(value=CORRECT if correct else INCORRECT, answer=answer,
                      metadata={"math_verify": mv})
     return score

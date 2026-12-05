@@ -111,3 +111,87 @@ Use the run metadata, data manifest, and teacher manifest to reproduce the run
 and report the configuration. Track actual Tinker spend separately. The training
 loop reuses patterns from `evaluation/train_and_publish.py` and Tinker Cookbook's
 `conversation_to_datum`. Evaluation uses the supplied course scripts.
+
+## Math-only GRPO pilot
+
+The pilot starts from `finish-math-27183` and uses its sampler as the fixed KL
+reference. The script reconstructs the screened math training questions and 48
+frozen math development questions from the archived reference targets. Their
+final answers were verified when those targets were generated. Probe, training
+and development IDs are disjoint. The reward uses the course scorer's answer
+equivalence checks with a binary reward and no separate length penalty.
+
+```sh
+uv run --locked python -m experiments.math_grpo plan
+uv run --locked --env-file .env python -m experiments.math_grpo probe \
+  --output runs/math_grpo/probe
+uv run --locked --env-file .env python -m experiments.math_grpo train \
+  --output runs/math_grpo/student
+```
+
+`plan` is offline. `probe` samples 256 completions over 32 questions and reports
+mixed-reward groups, correct answers, truncations and token counts, with a
+ceiling of 1,048,576 sampled completion tokens. Examine `probe/summary.json` to
+decide whether to train. The training stage uses a separate 96 questions and at
+most 3,145,728 sampled completion tokens. Reference scoring and optimizer passes
+add processing beyond the sampled completion counts. Each run logs per-batch
+stats in `steps.jsonl`. Use a fresh output directory for each invocation.
+
+The public sampler is enough for `probe` and `dev`. `train` also needs read
+access to the corresponding `weights/finish-math-27183` checkpoint. Use a
+Tinker project key that has that access, or set `TINKER_WEIGHTS_ACCESS_TOKEN`
+in the ignored `.env` if the checkpoint owner supplies a token. If using a copy
+with a new path, pass the matching `--state` and `--sampler` explicitly.
+Experimental checkpoints are saved privately for 24 hours.
+
+```sh
+uv run --locked --env-file .env python -m experiments.math_grpo dev \
+  --output runs/math_grpo/dev-parent
+uv run --locked --env-file .env python -m experiments.math_grpo dev \
+  --sampler "$(.venv/bin/python -c 'import json; print(json.load(open("runs/math_grpo/student/checkpoint_info.json"))["checkpoint_path"])')" \
+  --output runs/math_grpo/dev-student
+uv run --locked --env-file .env python -m experiments.evaluate_run runs/math_grpo/student
+```
+
+Compare the two math development summaries first. The full course evaluation
+also checks IFEval and MBPP for regressions against the initial checkpoint.
+
+To finish covering the eligible math pool, resume from the first pilot with its
+optimizer state and keep the original checkpoint as the KL reference. This
+samples only prompts absent from the pilot's training run, including prompts
+previously used in the sampling-only probe. The 48 development questions remain
+held out. Intermediate samplers and the final checkpoint expire after 24 hours.
+
+```sh
+uv run --locked python -m experiments.math_grpo plan \
+  --continue-from runs/math_grpo/student
+uv run --locked --env-file .env python -m experiments.math_grpo train \
+  --continue-from runs/math_grpo/student --save-every 16 \
+  --output runs/math_grpo/student-full
+```
+
+## Code-only GRPO pilot
+
+Prepare the pinned OpenCodeInstruct training rows with the isolated macOS
+runner. The preparation command checks every source reference against its
+assertions, screens benchmark overlap, and splits code families before use.
+The first 16 training rows are used for the sampling-only probe, the next 48
+for updates, and the separate 32 development rows for evaluation.
+
+```sh
+uv run --locked --env-file .env python -m experiments.prepare_code_grpo \
+  --output runs/code_grpo/data
+uv run --locked --env-file .env python -m experiments.math_grpo probe \
+  --sampler "$PARENT_SAMPLER" --code-data runs/code_grpo/data \
+  --probe-count 16 --train-count 48 --output runs/code_grpo/probe
+uv run --locked --env-file .env python -m experiments.math_grpo train \
+  --sampler "$PARENT_SAMPLER" --state "$PARENT_STATE" \
+  --code-data runs/code_grpo/data --probe-count 16 --train-count 48 \
+  --output runs/code_grpo/student
+```
+
+Use the matching sampler and state paths from `student-penalty/checkpoint_info.json`
+for the math penalty model. The prompt shows two sample assertions. The reward
+is 1 when the extracted function passes every source assertion in the isolated
+runner and 0 otherwise. Compare the same `--code-data` development set in `dev`
+mode and use `experiments.evaluate_run` for the three course benchmarks.
