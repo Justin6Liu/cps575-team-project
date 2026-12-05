@@ -1,0 +1,108 @@
+{
+  "checkpoints": {
+    "binary": "tinker://831f04b7-8aad-53e3-b4a1-08f8762ca730:train:0/sampler_weights/student-full",
+    "penalty": "tinker://4bc6a121-09ed-5239-873f-ab4eb728ee94:train:0/sampler_weights/student-penalty-full"
+  },
+  "matched_training": {
+    "prompts": 249,
+    "updates": 62
+  },
+  "penalty_continuation": {
+    "groups": 153,
+    "mixed_groups": 60,
+    "informative_groups": 60,
+    "partial_credit": 0,
+    "draws": 1224,
+    "correct": 988,
+    "length": 100,
+    "length_without_answer": 100,
+    "penalized": 53,
+    "input_tokens": 91840,
+    "output_tokens": 1192370,
+    "reference_input_tokens": 1256194,
+    "training_input_tokens": 2509956,
+    "updates": 62,
+    "updates_this_run": 38
+  },
+  "public": {
+    "ifeval": {
+      "binary": 0.8150784363267242,
+      "penalty": 0.8044621604010692,
+      "samples": 541
+    },
+    "math500": {
+      "binary": 0.842,
+      "penalty": 0.856,
+      "samples": 500,
+      "newly_correct": 26,
+      "newly_incorrect": 19,
+      "binary_correct": 421,
+      "penalty_correct": 428,
+      "binary_cap_without_answer": 48,
+      "penalty_cap_without_answer": 47
+    },
+    "mbpp": {
+      "binary": 0.7704280155642024,
+      "penalty": 0.7626459143968871,
+      "samples": 257,
+      "newly_correct": 0,
+      "newly_incorrect": 2,
+      "binary_correct": 198,
+      "penalty_correct": 196
+    },
+    "mean": {
+      "binary": 0.8091688172969755,
+      "penalty": 0.8077026915993187
+    }
+  },
+  "dev": {
+    "24": {
+      "binary": {
+        "draws": 48,
+        "correct": 39,
+        "length_without_answer": 5
+      },
+      "penalty": {
+        "draws": 48,
+        "correct": 41,
+        "length_without_answer": 5
+      }
+    },
+    "40": {
+      "binary": {
+        "draws": 48,
+        "correct": 38,
+        "length_without_answer": 7
+      },
+      "penalty": {
+        "draws": 48,
+        "correct": 38,
+        "length_without_answer": 7
+      }
+    },
+    "56": {
+      "binary": {
+        "draws": 48,
+        "correct": 35,
+        "length_without_answer": 9
+      },
+      "penalty": {
+        "draws": 48,
+        "correct": 38,
+        "length_without_answer": 5
+      }
+    },
+    "62": {
+      "binary": {
+        "draws": 48,
+        "correct": 38,
+        "length_without_answer": 6
+      },
+      "penalty": {
+        "draws": 48,
+        "correct": 40,
+        "length_without_answer": 5
+      }
+    }
+  }
+}

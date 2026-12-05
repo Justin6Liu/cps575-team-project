@@ -40,6 +40,7 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Math GRPO, binary reward, 96 prompts](experiments/math_grpo_results/binary-96.json) | 82.07 | 84.00 | 77.43 | 81.17 |
 | [Math GRPO, binary reward, 249 prompts](experiments/math_grpo_results/binary-249.json) | 81.51 | 84.20 | 77.04 | 80.92 |
 | [Math GRPO, gated truncation penalty, 96 prompts](experiments/math_grpo_results/gated-cap-96.json) | 82.41 | 86.00 | 75.88 | 81.43 |
+| [Math GRPO, gated truncation penalty, 249 prompts](experiments/math_grpo_results/gated-cap-249.json) | 80.45 | 85.60 | 76.26 | 80.77 |
 | [Code GRPO after the math truncation penalty run](experiments/code_grpo_results/code-48.json) | 81.34 | 84.00 | 76.26 | 80.54 |
 | [Code GRPO with partial test rewards](experiments/code_grpo_results/partial-48.json) | 81.58 | 85.00 | 75.10 | 80.56 |
 
@@ -100,6 +101,28 @@ The final mean of 81.43% is 0.26 points above the matched binary run and
 uv run --locked --env-file .env python -m experiments.math_grpo train \
   --truncation-penalty 0.1 --save-every 8 --output runs/math_grpo/student-penalty
 ```
+
+The matched 249-question penalty arm resumed the 24-step penalty pilot with
+its optimizer state and the original frozen reference. It used the same 153
+remaining prompts, prompt order, seed, rollout settings, and per-batch update
+counts as the binary continuation. Both arms finished at step 62. The last
+one-question batch gave constant rewards in both arms.
+
+| Development checkpoint | Binary correct / cap without answer | Penalty correct / cap without answer |
+|---:|---:|---:|
+| 24 | 39 / 5 | 41 / 5 |
+| 40 | 38 / 7 | 38 / 7 |
+| 56 | 35 / 9 | 38 / 5 |
+| 62 | 38 / 6 | 40 / 5 |
+
+On MATH-500 the penalty gained 26 previously missed items and lost 19
+previously solved items, moving from 421/500 to 428/500. Capped replies without
+an answer fell from 48 to 47. IFEval fell from 81.51% to 80.45% and MBPP fell
+from 198/257 to 196/257. The public mean fell from 80.92% to 80.77%. The math
+gain over binary rewards persisted at 249 prompts, while the 96-prompt penalty
+checkpoint still scored higher on math (430/500) and capped replies (41).
+These are comparisons at one seed.
+[Full-pool matched comparison](experiments/math_grpo_results/gated-cap-249-comparison.json)
 
 ### Code GRPO after the math penalty run
 
