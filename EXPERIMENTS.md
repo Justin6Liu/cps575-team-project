@@ -72,6 +72,19 @@ selected model's three public scores in `best_full_eval.json` under
 [Training and evaluation commands](experiments/run_matched_grpo.sh) ·
 [Expanded pool manifest](experiments/grpo_matched_results/data-manifest.json)
 
+All five runs completed. Public scores below use the checkpoint selected on development data.
+
+| Run | Selected / final step | Best dev correct | IFEval | MATH-500 | MBPP | Mean |
+|---|---:|---|---:|---:|---:|---:|
+| Shared parent | 0 | Math 36/48, code 20/32 | 83.25 | 85.00 | 76.65 | 81.64 |
+| [Math binary](experiments/grpo_matched_results/math-binary.json) | 48 / 62 | 42/48 | 83.49 | 84.40 | 76.26 | 81.39 |
+| [Math penalty](experiments/grpo_matched_results/math-penalty.json) | 36 / 62 | 42/48 | 79.22 | 85.60 | 75.88 | 80.23 |
+| [Code binary](experiments/grpo_matched_results/code-binary.json) | 24 / 48 | 22/32 | 82.39 | 83.40 | 77.43 | 81.08 |
+| [Code partial](experiments/grpo_matched_results/code-partial.json) | 20 / 48 | 22/32 | 81.34 | 84.00 | 76.65 | 80.67 |
+| [Mixed binary](experiments/grpo_matched_results/mixed-binary.json) | 52 / 112 | Math 43/48, code 24/32 | 82.00 | 86.00 | 76.65 | 81.55 |
+
+The mixed run gained five public math solves and matched the parent's MBPP count. Its IFEval score fell 1.25 percentage points. Code binary gained two MBPP solves over the parent. These comparisons use one seed. [Development histories and selected weights](experiments/grpo_matched_results/development.json)
+
 ## December 4, 2026: Math-only GRPO
 
 Both binary-reward results start from `finish-math-27183` (81.64%). The GRPO
