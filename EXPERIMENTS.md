@@ -44,6 +44,34 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Code GRPO after the math truncation penalty run](experiments/code_grpo_results/code-48.json) | 81.34 | 84.00 | 76.26 | 80.54 |
 | [Code GRPO with partial test rewards](experiments/code_grpo_results/partial-48.json) | 81.58 | 85.00 | 75.10 | 80.56 |
 
+## December 5, 2026: Matched single-task and mixed GRPO
+
+All five arms start independently from `finish-math-27183` (81.64% public mean).
+The math arms use the historical 96 + 153 prompt order in one run. The code
+pool adds 128 verified OpenCodeInstruct tasks to the pilot's 64, shuffles all
+192 with seed 27185, and preserves the original 32 development rows. Both code
+arms scored 20/32 at step zero. The mixed arm globally shuffles 249 math and
+192 code prompts with the same seed.
+
+| Run | Reward | Development selection |
+|---|---|---|
+| math-binary | Correct answer | Math, 48 problems |
+| math-penalty | Correct answer plus gated 0.1 truncation penalty | Math, 48 problems |
+| code-binary | Pass all tests | Python, 32 problems |
+| code-partial | Pass all tests or 0.2 times the passing fraction | Python, 32 problems |
+| mixed-binary | Binary reward for each task | Equal-weight mean of math and Python accuracy |
+
+Each batch samples eight responses per question for up to eight questions,
+with two updates per informative batch. Selection includes step zero and
+every second update. Ties favor fewer capped responses without an answer,
+then the earlier step. Each run records the selected weights in
+`best_checkpoint.json`, the latest weights in `checkpoint_info.json`, and the
+selected model's three public scores in `best_full_eval.json` under
+`runs/grpo_matched/<run>/`. Runs have different update budgets across tasks.
+
+[Training and evaluation commands](experiments/run_matched_grpo.sh) ·
+[Expanded pool manifest](experiments/grpo_matched_results/data-manifest.json)
+
 ## December 4, 2026: Math-only GRPO
 
 Both binary-reward results start from `finish-math-27183` (81.64%). The GRPO
