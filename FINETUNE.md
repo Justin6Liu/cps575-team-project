@@ -170,6 +170,18 @@ uv run --locked --env-file .env python -m experiments.math_grpo train \
   --output runs/math_grpo/student-full
 ```
 
+For the matched 249-question truncation-penalty arm, resume its 24-step pilot
+and keep the same penalty. This takes the same remaining prompts in the same
+order as the binary continuation. The update schedule skips batches with
+constant rewards, so the total number of actual updates may differ. Step 62
+is saved if reached before the final batch for a same-update comparison.
+
+```sh
+uv run --locked --env-file .env python -m experiments.math_grpo train \
+  --continue-from runs/math_grpo/student-penalty --truncation-penalty 0.1 \
+  --save-every 16 --save-at-step 62 --output runs/math_grpo/student-penalty-full
+```
+
 ## Code-only GRPO pilot
 
 Prepare the pinned OpenCodeInstruct training rows with the isolated macOS

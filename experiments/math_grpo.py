@@ -236,6 +236,8 @@ def main():
     parser.add_argument("--state", help="Override starting training state paired with --sampler")
     parser.add_argument("--continue-from", type=Path, help="Prior GRPO run directory; train on all remaining prompts")
     parser.add_argument("--save-every", type=positive_int, help="Save an intermediate sampler every N updates")
+    parser.add_argument("--save-at-step", type=positive_int, action="append", default=[],
+                        help="Save an intermediate sampler at this cumulative update number at a batch boundary")
     parser.add_argument("--code-data", type=Path, help="Use verified Python train/dev cohorts instead of math")
     parser.add_argument("--probe-count", type=positive_int, default=32)
     parser.add_argument("--train-count", type=positive_int, default=96)
@@ -310,6 +312,9 @@ def main():
         settings.update(sampler=sampler_path, state=state_path, previous_steps=previous_steps,
                         previous_prompt_ids=sorted(seen), train_count=len(rows["train"]),
                         max_train_output_tokens=len(rows["train"]) * args.group_size * args.max_tokens)
+    if any(step <= previous_steps or (step - previous_steps) % args.updates_per_batch
+           for step in args.save_at_step):
+        parser.error("--save-at-step must be a future update on a batch boundary")
     if args.mode == "plan":
         print(json.dumps(settings, indent=2))
         return
@@ -365,8 +370,8 @@ def main():
                 client.optim_step(adam).result()
                 metrics.append(result.metrics)
                 updates += 1
-            if (args.save_every and (updates - previous_steps) % args.save_every == 0
-                    and start + args.batch_size < len(selected)):
+            scheduled = args.save_every and (updates - previous_steps) % args.save_every == 0
+            if (scheduled or updates in args.save_at_step) and start + args.batch_size < len(selected):
                 sampler = client.save_weights_for_sampler(
                     name=f"{args.output.name}-step-{updates}", ttl_seconds=86400,
                 ).result().path
