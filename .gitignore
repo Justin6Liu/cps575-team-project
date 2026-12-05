@@ -33,3 +33,7 @@ evaluation/baseline_results.json
 .env
 .env.*
 !.env.example
+
+fig
+note
+tools
