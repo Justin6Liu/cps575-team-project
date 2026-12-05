@@ -41,6 +41,7 @@ The mean gives each benchmark equal weight. All scores are percentages. Each lin
 | [Math GRPO, binary reward, 249 prompts](experiments/math_grpo_results/binary-249.json) | 81.51 | 84.20 | 77.04 | 80.92 |
 | [Math GRPO, gated truncation penalty, 96 prompts](experiments/math_grpo_results/gated-cap-96.json) | 82.41 | 86.00 | 75.88 | 81.43 |
 | [Code GRPO after the math truncation penalty run](experiments/code_grpo_results/code-48.json) | 81.34 | 84.00 | 76.26 | 80.54 |
+| [Code GRPO with partial test rewards](experiments/code_grpo_results/partial-48.json) | 81.58 | 85.00 | 75.10 | 80.56 |
 
 ## December 4, 2026: Math-only GRPO
 
@@ -115,6 +116,22 @@ Code accuracy improved from 20/32 to 22/32 on development and from 195/257 to
 to 81.34%. The mean fell from 81.43% to 80.54%. This run provides a test-based
 training signal for code, with limited public code improvement and regression
 on the two other tasks. [Paired results](experiments/code_grpo_results/comparison.json) · [Run commands](FINETUNE.md#code-only-grpo-pilot)
+
+### Matched partial credit for code tests
+
+The partial-credit run uses the same math penalty checkpoint, 48 prompts in
+the same order, seed, generation settings, and 12 updates as the binary code
+run. Full-suite passes earn 1. Other valid Python responses earn 0.2 times the
+fraction of source assertions passed in independent checks with the isolated
+runner. Across 384 sampled responses, 99 earned partial credit. There were 34
+groups with distinct rewards, including one without a full-suite pass.
+
+Python development accuracy rose from 22/32 to 25/32 against the binary run
+(the common parent scored 20/32). MBPP fell from 196/257 to 193/257. The
+partial-credit run retained 425/500 math solves, compared with 420 for binary
+and 430 for the parent. Its 80.56% mean was close to binary's 80.54% and below
+the parent's 81.43%. This is one seed, and the gain on Python development did
+not transfer to MBPP. [Matched comparison](experiments/code_grpo_results/partial-comparison.json)
 
 ## December 3, 2026
 
