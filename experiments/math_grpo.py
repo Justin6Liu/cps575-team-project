@@ -21,7 +21,8 @@ from tinker_cookbook.tokenizer_utils import get_tokenizer
 
 from evaluation.math_scorer import math_equivalence
 from evaluation.renderer_utils import strip_thinking
-from experiments.distill_multitask import passed_code_tests, tested_code
+from experiments.distill_multitask import passed_code_tests, tested_code, verified_answer
+from experiments.instruction_grpo import reward as instruction_reward
 from experiments.prepare_continuation import shingles
 from experiments.rejection_sample import independent_samples
 from finetune.data import (MODEL, RENDERER, file_sha256, positive_int, prepared_rows, prompt_key,
@@ -98,6 +99,8 @@ class Rollout(NamedTuple):
     correct: bool
     has_answer: bool
     partial_reward: float = 0.0
+    math_task: bool = True
+    content_ok: bool | None = None
 
 
 def code_reward(answer, tests, partial_weight):
@@ -113,10 +116,16 @@ async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
     async def grade(row, reply):
         message, _ = renderer.parse_response(reply.tokens)
         text = strip_thinking(renderers.get_text_content(message))
+        if row.get("task", task) == "instruction":
+            if "gold" in row:
+                correct, partial, content_ok = instruction_reward(row, text, row["partial_weight"])
+            else:
+                correct, partial, content_ok = bool(verified_answer(row, text)), 0., None
+            return Rollout(reply, correct, bool(text), partial, False, content_ok)
         if row.get("task", task) == "code":
             answer = python_solution(text)
             correct, partial = await asyncio.to_thread(code_reward, answer, row["tests"], partial_weight)
-            return Rollout(reply, correct, bool(answer), partial)
+            return Rollout(reply, correct, bool(answer), partial, False)
         else:
             answer = extract_answer(text)
             correct = bool(answer) and (await math_equivalence(answer, row["answer"]))[0]
@@ -131,13 +140,14 @@ async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
 
 
 def sample_batch(rows, sampler, renderer, rng, max_tokens, group_size, temperature, task="math",
-                 partial_weight=0.0):
+                 partial_weight=0.0, instruction_rng=None):
     pending = []
     for row in rows:
         prompt = renderer.build_generation_prompt([{"role": "user", "content": row["prompt"]}])
+        draw_rng = instruction_rng if instruction_rng is not None and row.get("task") == "instruction" else rng
         params = tinker.SamplingParams(
-            temperature=temperature, top_p=1.0, max_tokens=max_tokens,
-            stop=renderer.get_stop_sequences(), seed=rng.randrange(2**30),
+            temperature=temperature, top_p=1.0, max_tokens=min(1024,max_tokens) if row.get("task") == "instruction" else max_tokens,
+            stop=renderer.get_stop_sequences(), seed=draw_rng.randrange(2**30),
         )
         pending.append((row, prompt, independent_samples(sampler, prompt, params, group_size)))
     jobs = [(row, prompt, [future.result().sequences[0] for future in futures])
@@ -149,7 +159,7 @@ def outcome_rewards(group, truncation_penalty):
     has_success = any(r.correct for r in group)
     return np.asarray([
         1.0 if r.correct else (
-            -truncation_penalty if has_success and r.reply.stop_reason == "length" and not r.has_answer
+            -truncation_penalty if r.math_task and has_success and r.reply.stop_reason == "length" and not r.has_answer
             else r.partial_reward
         )
         for r in group
@@ -163,12 +173,17 @@ def summarize(groups, truncation_penalty=0.0):
     for _, prompt, group in groups:
         rewards = outcome_rewards(group, truncation_penalty)
         stats["mixed_groups"] += len({r.correct for r in group}) > 1
+        if not any(r.correct for r in group) and np.ptp(rewards) > 0:
+            stats["extra_informative_all_failed"] += 1
         stats["informative_groups"] += int(np.ptp(rewards) > 0)
         stats["penalized"] += int(np.count_nonzero(rewards < 0))
         stats["partial_credit"] += sum(r.partial_reward > 0 for r in group)
         stats["draws"] += len(group)
         stats["input_tokens"] += len(group) * prompt.length
-        for reply, correct, has_answer, _ in group:
+        for rollout in group:
+            reply, correct, has_answer = rollout.reply, rollout.correct, rollout.has_answer
+            if rollout.content_ok is not None:
+                stats["content_correct"] += rollout.content_ok
             stats["correct"] += correct
             stats["length"] += reply.stop_reason == "length"
             stats["length_without_answer"] += reply.stop_reason == "length" and not has_answer
@@ -231,15 +246,15 @@ def grpo_loss(logprobs, targets, clip_eps, kl_beta):
 def development_score(rows, sampler, renderer, args, task):
     if task == "mixed":
         scores = {}
-        for domain in ("math", "code"):
+        for domain in sorted({r.get("task", "math") for r in rows}):
             subset = [r for r in rows if r.get("task", "math") == domain]
             scores[domain] = development_score(subset, sampler, renderer, args, domain)
         # Integer numerator of the equally weighted mean, shared denominator across steps.
-        m, c = scores["math"], scores["code"]
-        numerator = m["correct"] * c["draws"] + c["correct"] * m["draws"]
-        return {"tasks": scores, "macro_accuracy": numerator / (2 * m["draws"] * c["draws"]),
-                "rank_score": numerator, "correct": m["correct"] + c["correct"],
-                "length_without_answer": m["length_without_answer"] + c["length_without_answer"]}
+        denominator = math.lcm(*(v["draws"] for v in scores.values()))
+        numerator = sum(v["correct"] * (denominator // v["draws"]) for v in scores.values())
+        return {"tasks": scores, "macro_accuracy": numerator / (len(scores) * denominator),
+                "rank_score": numerator, "correct": sum(v["correct"] for v in scores.values()),
+                "length_without_answer": sum(v["length_without_answer"] for v in scores.values())}
     rng = random.Random(args.seed)
     totals = Counter()
     for start in range(0, len(rows), args.batch_size):
@@ -284,7 +299,16 @@ def main():
                         help="Penalty magnitude for capped replies without an answer in groups with a success")
     parser.add_argument("--code-partial-weight", type=float, default=0.0,
                         help="Partial credit multiplier for code that fails the full test suite")
+    parser.add_argument("--instruction-data", type=Path)
+    parser.add_argument("--instruction-partial", action="store_true")
+    parser.add_argument("--instruction-dev-only", action="store_true", help="Three-domain selection for the math/code control")
     args = parser.parse_args()
+    if (args.instruction_partial or args.instruction_dev_only) and not args.instruction_data:
+        parser.error("Instruction options require --instruction-data")
+    if args.instruction_data and (args.continue_from or (args.code_data and not args.mixed)):
+        parser.error("Use standalone instruction training or a fresh mixed run")
+    if args.instruction_dev_only and not args.mixed:
+        parser.error("Development-only instruction scoring requires mixed training")
     if args.group_size < 2 or not 0 < args.clip_eps < 1 or not 0 < args.kl_beta < math.inf:
         parser.error("GRPO requires a group of at least two and positive clipping and KL settings")
     if not 0 < args.learning_rate < math.inf:
@@ -299,7 +323,7 @@ def main():
         parser.error("Override --state and --sampler together so KL uses the matching checkpoint")
     if args.continue_from and (args.mode not in ("train", "plan") or args.state or args.sampler):
         parser.error("--continue-from uses the prior run's settings and state")
-    if args.code_data and (args.continue_from or args.truncation_penalty):
+    if args.code_data and (args.continue_from or (args.truncation_penalty and not (args.mixed and args.instruction_data))):
         parser.error("The code pilot uses fresh training with unit-test rewards")
     if args.eval_every and (args.mode not in ("train", "plan") or args.eval_every % args.updates_per_batch):
         parser.error("--eval-every is for training and must be a multiple of --updates-per-batch")
@@ -318,7 +342,7 @@ def main():
             offset, end = args.probe_count, args.probe_count + args.train_count
             train = train[offset:end] + train[:offset] + train[end:]
         if args.mixed:
-            if not args.code_data or args.code_partial_weight or args.truncation_penalty:
+            if not args.code_data or args.code_partial_weight or (args.truncation_penalty and not args.instruction_data):
                 parser.error("Mixed training requires code data and binary rewards")
             math_train, math_dev, math_hash = cohorts(args.seed)
             train = math_train + train
@@ -329,6 +353,23 @@ def main():
         args.probe_count, args.train_count = 0, len(train)
     elif args.mixed:
         parser.error("--mixed requires --full-pool")
+    extra_rows = []
+    if args.instruction_data:
+        icohort = prepared_rows(args.instruction_data, "probe.jsonl" if args.mode == "probe" else "train.jsonl")
+        idev = prepared_rows(args.instruction_data, "dev.jsonl")
+        for r in icohort + idev:
+            validate_source(r)
+        for r in icohort:
+            r["partial_weight"] = 0.2 if args.instruction_partial else 0.
+        ihash = file_sha256(args.instruction_data / "manifest.json")
+        if args.mixed:
+            extra_rows = [] if args.instruction_dev_only else icohort
+            dev += idev
+            sha = hashlib.sha256((sha + ihash).encode()).hexdigest()
+        else:
+            task, train, dev, sha = "instruction", icohort, idev, ihash
+            args.probe_count = len(train) if args.mode == "probe" else 0
+            args.train_count = len(train) - args.probe_count
     if args.eval_every and not dev:
         parser.error("--eval-every requires a nonempty development cohort")
     total = args.probe_count + args.train_count
@@ -350,6 +391,16 @@ def main():
         "max_probe_output_tokens": args.probe_count * args.group_size * args.max_tokens,
         "max_train_output_tokens": args.train_count * args.group_size * args.max_tokens,
     }
+    if args.instruction_data:
+        settings.update(instruction_data=str(args.instruction_data), instruction_partial=args.instruction_partial,
+                        extra_instruction_prompts=len(extra_rows), instruction_token_cap=1024)
+        if args.mixed:
+            settings["train_count"] += len(extra_rows)
+            settings["eligible_training_prompts"] += len(extra_rows)
+            settings["max_train_output_tokens"] += len(extra_rows) * args.group_size * min(1024,args.max_tokens)
+        else:
+            settings["max_train_output_tokens"] = args.train_count * args.group_size * min(1024,args.max_tokens)
+            settings["max_probe_output_tokens"] = args.probe_count * args.group_size * min(1024,args.max_tokens)
     rows = {"probe": train[:args.probe_count], "train": train[args.probe_count:total], "dev": dev}
     previous_steps = 0
     if args.continue_from:
@@ -378,6 +429,10 @@ def main():
     selected = rows[args.mode]
     if args.output.exists():
         parser.error(f"Output directory already exists: {args.output}")
+    batches = [selected[i:i+args.batch_size] for i in range(0,len(selected),args.batch_size)]
+    if extra_rows and args.mode == "train":
+        for j, batch in enumerate(batches):
+            batch.extend(extra_rows[j*len(extra_rows)//len(batches):(j+1)*len(extra_rows)//len(batches)])
     service = tinker.ServiceClient()
     initial_sampler = service.create_sampling_client(model_path=sampler_path).result()
     if initial_sampler.get_base_model() != MODEL:
@@ -401,7 +456,7 @@ def main():
     for _ in settings.get("previous_prompt_ids", []):
         rng.randrange(2**30)
     args.output.mkdir(parents=True)
-    write_json(args.output / "settings.json", {**settings, "prompt_ids": [r["id"] for r in selected]})
+    write_json(args.output / "settings.json", {**settings, "prompt_ids": [r["id"] for batch in batches for r in batch]})
     totals, updates, trained_ids = Counter(), previous_steps, []
     outcomes = []
     snapshots = []
@@ -426,12 +481,14 @@ def main():
         baseline = (initial_sampler if not args.continue_from else
                     service.create_sampling_client(model_path=starting_sampler_path).result())
         evaluate_checkpoint(baseline, (state_path, starting_sampler_path))
-    for start in range(0, len(selected), args.batch_size):
+    instruction_rng = random.Random(args.seed + 1) if extra_rows else None
+    for batch_index, batch_rows in enumerate(batches):
+        start = batch_index * args.batch_size
         sampler = client.save_weights_and_get_sampling_client().result() if client else initial_sampler
-        batch = sample_batch(selected[start:start + args.batch_size], sampler, renderer, rng,
+        batch = sample_batch(batch_rows, sampler, renderer, rng,
                              args.max_tokens, 1 if args.mode == "dev" else args.group_size,
                              settings["temperature"], task,
-                             args.code_partial_weight if args.mode != "dev" else 0.0)
+                             args.code_partial_weight if args.mode != "dev" else 0.0, instruction_rng)
         penalty = args.truncation_penalty if client else 0.0
         stats = summarize(batch, penalty)
         metrics = []
@@ -461,7 +518,7 @@ def main():
         with (args.output / "steps.jsonl").open("a") as log:
             log.write(json.dumps(report) + "\n")
         if args.mode == "dev":
-            for ident, _, [(reply, correct, has_answer, _)] in batch:
+            for ident, _, [(reply, correct, has_answer, _, _, _)] in batch:
                 outcomes.append({"id": ident, "correct": correct, "scorable_answer": has_answer,
                                  "stop_reason": reply.stop_reason, "tokens": len(reply.tokens)})
         print(json.dumps(report), flush=True)
