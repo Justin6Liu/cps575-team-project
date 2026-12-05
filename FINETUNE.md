@@ -195,3 +195,11 @@ for the math penalty model. The prompt shows two sample assertions. The reward
 is 1 when the extracted function passes every source assertion in the isolated
 runner and 0 otherwise. Compare the same `--code-data` development set in `dev`
 mode and use `experiments.evaluate_run` for the three course benchmarks.
+
+For the matched partial-credit run, repeat `train` from the same parent and
+add `--code-partial-weight 0.2`, with a separate output directory. Full-suite
+passes still earn 1. For failures, rerun each source assertion with a fresh
+function namespace inside the isolated runner and multiply the passing
+fraction by 0.2. This can provide relative rewards among responses that all
+fail the full suite. Development and public evaluation still require every
+test to pass.

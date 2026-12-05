@@ -10,6 +10,7 @@ import os
 import random
 from collections import Counter
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 import tinker
@@ -20,7 +21,7 @@ from tinker_cookbook.tokenizer_utils import get_tokenizer
 
 from evaluation.math_scorer import math_equivalence
 from evaluation.renderer_utils import strip_thinking
-from experiments.distill_multitask import tested_code
+from experiments.distill_multitask import passed_code_tests, tested_code
 from experiments.prepare_continuation import shingles
 from experiments.rejection_sample import independent_samples
 from finetune.data import (MODEL, RENDERER, file_sha256, positive_int, prepared_rows, prompt_key,
@@ -92,17 +93,34 @@ def code_cohorts(directory):
     return train, dev, file_sha256(directory / "manifest.json")
 
 
-async def grade_rollouts(jobs, renderer, task="math"):
+class Rollout(NamedTuple):
+    reply: tinker.SampledSequence
+    correct: bool
+    has_answer: bool
+    partial_reward: float = 0.0
+
+
+def code_reward(answer, tests, partial_weight):
+    if not answer:
+        return False, 0.0
+    if tested_code(answer, tests):
+        return True, 0.0
+    return False, (partial_weight * passed_code_tests(answer, tests) / len(tests)
+                   if partial_weight else 0.0)
+
+
+async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
     async def grade(row, reply):
         message, _ = renderer.parse_response(reply.tokens)
         text = strip_thinking(renderers.get_text_content(message))
         if task == "code":
             answer = python_solution(text)
-            correct = bool(answer and await asyncio.to_thread(tested_code, answer, row["tests"]))
+            correct, partial = await asyncio.to_thread(code_reward, answer, row["tests"], partial_weight)
+            return Rollout(reply, correct, bool(answer), partial)
         else:
             answer = extract_answer(text)
             correct = bool(answer) and (await math_equivalence(answer, row["answer"]))[0]
-        return reply, correct, bool(answer)
+        return Rollout(reply, correct, bool(answer))
 
     groups = []
     for row, prompt, replies in jobs:
@@ -112,7 +130,8 @@ async def grade_rollouts(jobs, renderer, task="math"):
     return groups
 
 
-def sample_batch(rows, sampler, renderer, rng, max_tokens, group_size, temperature, task="math"):
+def sample_batch(rows, sampler, renderer, rng, max_tokens, group_size, temperature, task="math",
+                 partial_weight=0.0):
     pending = []
     for row in rows:
         prompt = renderer.build_generation_prompt([{"role": "user", "content": row["prompt"]}])
@@ -123,28 +142,33 @@ def sample_batch(rows, sampler, renderer, rng, max_tokens, group_size, temperatu
         pending.append((row, prompt, independent_samples(sampler, prompt, params, group_size)))
     jobs = [(row, prompt, [future.result().sequences[0] for future in futures])
             for row, prompt, futures in pending]
-    return asyncio.run(grade_rollouts(jobs, renderer, task))
+    return asyncio.run(grade_rollouts(jobs, renderer, task, partial_weight))
 
 
 def outcome_rewards(group, truncation_penalty):
-    has_success = any(correct for _, correct, _ in group)
+    has_success = any(r.correct for r in group)
     return np.asarray([
-        1.0 if correct else (
-            -truncation_penalty if has_success and reply.stop_reason == "length" and not has_answer else 0.0
+        1.0 if r.correct else (
+            -truncation_penalty if has_success and r.reply.stop_reason == "length" and not r.has_answer
+            else r.partial_reward
         )
-        for reply, correct, has_answer in group
+        for r in group
     ])
 
 
 def summarize(groups, truncation_penalty=0.0):
-    stats = Counter(groups=len(groups), mixed_groups=0, draws=0, correct=0, length=0,
+    stats = Counter(groups=len(groups), mixed_groups=0, informative_groups=0, partial_credit=0,
+                    draws=0, correct=0, length=0,
                     length_without_answer=0, penalized=0, input_tokens=0, output_tokens=0)
     for _, prompt, group in groups:
-        stats["mixed_groups"] += len({correct for _, correct, _ in group}) > 1
-        stats["penalized"] += int(np.count_nonzero(outcome_rewards(group, truncation_penalty) < 0))
+        rewards = outcome_rewards(group, truncation_penalty)
+        stats["mixed_groups"] += len({r.correct for r in group}) > 1
+        stats["informative_groups"] += int(np.ptp(rewards) > 0)
+        stats["penalized"] += int(np.count_nonzero(rewards < 0))
+        stats["partial_credit"] += sum(r.partial_reward > 0 for r in group)
         stats["draws"] += len(group)
         stats["input_tokens"] += len(group) * prompt.length
-        for reply, correct, has_answer in group:
+        for reply, correct, has_answer, _ in group:
             stats["correct"] += correct
             stats["length"] += reply.stop_reason == "length"
             stats["length_without_answer"] += reply.stop_reason == "length" and not has_answer
@@ -157,9 +181,10 @@ def training_batch(groups, reference, truncation_penalty=0.0):
     reference_tokens = 0
     for _, prompt, group in groups:
         rewards = outcome_rewards(group, truncation_penalty)
-        std = rewards.std()
-        advantages = (rewards - rewards.mean()) / std if std else np.zeros_like(rewards)
-        for (reply, _, _), advantage in zip(group, advantages, strict=True):
+        advantages = ((rewards - rewards.mean()) / rewards.std() if np.ptp(rewards) > 0
+                      else np.zeros_like(rewards))
+        for rollout, advantage in zip(group, advantages, strict=True):
+            reply = rollout.reply
             size = len(reply.tokens)
             if not size or reply.logprobs is None or len(reply.logprobs) != size:
                 raise ValueError("Missing or misaligned rollout log probabilities")
@@ -224,6 +249,8 @@ def main():
     parser.add_argument("--kl-beta", type=float, default=0.04)
     parser.add_argument("--truncation-penalty", type=float, default=0.0,
                         help="Penalty magnitude for capped replies without an answer in groups with a success")
+    parser.add_argument("--code-partial-weight", type=float, default=0.0,
+                        help="Partial credit multiplier for code that fails the full test suite")
     args = parser.parse_args()
     if args.group_size < 2 or not 0 < args.clip_eps < 1 or not 0 < args.kl_beta < math.inf:
         parser.error("GRPO requires a group of at least two and positive clipping and KL settings")
@@ -231,6 +258,8 @@ def main():
         parser.error("Learning rate must be positive and finite")
     if not 0 <= args.truncation_penalty < 1:
         parser.error("Truncation penalty must be in [0, 1)")
+    if not 0 <= args.code_partial_weight < 1 or (args.code_partial_weight and not args.code_data):
+        parser.error("Partial credit must be in [0, 1) and requires --code-data")
     if args.mode != "plan" and not args.output:
         parser.error("--output is required for probe, train and dev")
     if args.mode == "train" and bool(args.state) != bool(args.sampler):
@@ -238,7 +267,7 @@ def main():
     if args.continue_from and (args.mode not in ("train", "plan") or args.state or args.sampler):
         parser.error("--continue-from uses the prior run's settings and state")
     if args.code_data and (args.continue_from or args.truncation_penalty):
-        parser.error("The code pilot uses fresh training with binary test rewards")
+        parser.error("The code pilot uses fresh training with unit-test rewards")
 
     archive = json.loads(PARENT.read_text())
     sampler_path = args.sampler or archive["checkpoint_path"]
@@ -258,6 +287,7 @@ def main():
         "group_size": args.group_size, "batch_size": args.batch_size, "kl_beta": args.kl_beta,
         "clip_eps": args.clip_eps, "learning_rate": args.learning_rate,
         "truncation_penalty": args.truncation_penalty,
+        "code_partial_weight": args.code_partial_weight,
         "updates_per_batch": args.updates_per_batch,
         "max_probe_output_tokens": args.probe_count * args.group_size * args.max_tokens,
         "max_train_output_tokens": args.train_count * args.group_size * args.max_tokens,
@@ -317,11 +347,12 @@ def main():
         sampler = client.save_weights_and_get_sampling_client().result() if client else initial_sampler
         batch = sample_batch(selected[start:start + args.batch_size], sampler, renderer, rng,
                              args.max_tokens, 1 if args.mode == "dev" else args.group_size,
-                             settings["temperature"], task)
+                             settings["temperature"], task,
+                             args.code_partial_weight if args.mode != "dev" else 0.0)
         penalty = args.truncation_penalty if client else 0.0
         stats = summarize(batch, penalty)
         metrics = []
-        if client and stats["mixed_groups"]:
+        if client and stats["informative_groups"]:
             datums, targets, stats["reference_input_tokens"] = training_batch(batch, initial_sampler, penalty)
             trained_ids.extend(ident for ident, _, _ in batch)
             stats["training_input_tokens"] = sum(d.model_input.length for d in datums) * args.updates_per_batch
@@ -347,7 +378,7 @@ def main():
         with (args.output / "steps.jsonl").open("a") as log:
             log.write(json.dumps(report) + "\n")
         if args.mode == "dev":
-            for ident, _, [(reply, correct, has_answer)] in batch:
+            for ident, _, [(reply, correct, has_answer, _)] in batch:
                 outcomes.append({"id": ident, "correct": correct, "scorable_answer": has_answer,
                                  "stop_reason": reply.stop_reason, "tokens": len(reply.tokens)})
         print(json.dumps(report), flush=True)

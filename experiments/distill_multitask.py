@@ -87,24 +87,14 @@ def meets_format(kind, answer):
     raise ValueError(f"Unknown format {kind}")
 
 
-def tested_code(text, tests):
-    code = python_solution(text)
-    if not code:
-        return None
+def _run_isolated_code(code, driver, *test_args):
     if sys.platform != "darwin":
         raise RuntimeError("Regenerating verified code targets requires the isolated macOS runner")
     executable = Path(__file__).parent / "macos-bin/python"
-    driver = (
-        "import sys\n"
-        "ns = {'__name__': 'candidate'}\n"
-        "exec(compile(sys.argv[1], '<solution>', 'exec'), ns)\n"
-        "exec(compile(sys.argv[2], '<tests>', 'exec'), ns)\n"
-        "print('ALL_TRAINING_TESTS_COMPLETED')"
-    )
     with tempfile.TemporaryDirectory() as directory:
         try:
-            result = subprocess.run(
-                [str(executable.resolve()), "-c", driver, code, "\n".join(tests)],
+            return subprocess.run(
+                [str(executable.resolve()), "-c", driver, code, *test_args],
                 cwd=directory,
                 env={"MBPP_PYTHON_ROOT": sys.base_prefix, "TMPDIR": tempfile.gettempdir()},
                 check=False,
@@ -113,12 +103,52 @@ def tested_code(text, tests):
             )
         except subprocess.TimeoutExpired:
             return None
+
+
+def tested_code(text, tests):
+    code = python_solution(text)
+    if not code:
+        return None
+    driver = (
+        "import sys\n"
+        "ns = {'__name__': 'candidate'}\n"
+        "exec(compile(sys.argv[1], '<solution>', 'exec'), ns)\n"
+        "exec(compile(sys.argv[2], '<tests>', 'exec'), ns)\n"
+        "print('ALL_TRAINING_TESTS_COMPLETED')"
+    )
+    result = _run_isolated_code(code, driver, "\n".join(tests))
     return (
         f"```python\n{code}\n```"
-        if result.returncode == 0
+        if result is not None and result.returncode == 0
         and result.stdout.splitlines()[-1:] == [b"ALL_TRAINING_TESTS_COMPLETED"]
         else None
     )
+
+
+def passed_code_tests(code, tests):
+    """Count independent source assertions for partial credit in the code pilot."""
+    driver = (
+        "import sys\n"
+        "solution = compile(sys.argv[1], '<solution>', 'exec')\n"
+        "passed = 0\n"
+        "for test in sys.argv[2:]:\n"
+        "    ns = {'__name__': 'candidate'}\n"
+        "    try:\n"
+        "        exec(solution, ns)\n"
+        "        exec(compile(test, '<test>', 'exec'), ns)\n"
+        "    except Exception:\n"
+        "        continue\n"
+        "    passed += 1\n"
+        "print('TRAINING_TESTS_PASSED', passed)"
+    )
+    result = _run_isolated_code(code, driver, *tests)
+    if result is None or result.returncode or not result.stdout.splitlines():
+        return 0
+    prefix, _, count = result.stdout.splitlines()[-1].partition(b" ")
+    if prefix != b"TRAINING_TESTS_PASSED" or not count.isdigit():
+        return 0
+    passed = int(count)
+    return passed if passed <= len(tests) else 0
 
 
 def verified_answer(row, answer):
