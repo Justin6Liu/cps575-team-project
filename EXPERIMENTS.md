@@ -23,6 +23,17 @@ Public evaluations use the best checkpoint on each run’s development set. Scor
 
 The mixed run gained five MATH-500 solves (425 to 430) and held MBPP at 197/257. IFEval fell from 83.25% to 82.00%, leaving the mean 0.08 percentage points below the parent using unrounded scores. Code-only binary training gained two MBPP solves. Each arm used one seed.
 
+### Instruction-only GRPO
+
+Both arms processed 192 prompts and reached 44 optimizer updates. Public scores use the strict development winner from each arm.
+
+| Reward | Selected step | Instruction dev (start / best / last, of 48) | IFEval | MATH-500 | MBPP | Mean |
+|---|---:|---|---:|---:|---:|---:|
+| [Binary](experiments/instruction_grpo_results/instruction-binary.json) | 18 | 34 / 41 / 34 | 81.74 | 85.20 | 76.26 | 81.07 |
+| [Partial](experiments/instruction_grpo_results/instruction-partial.json) | 12 | 34 / 40 / 37 | 82.70 | 84.60 | 75.88 | 81.06 |
+
+Binary won the prespecified development comparison by one prompt. Both public IFEval scores fell below the parent's 83.25%. Both three-task arms logged two updates before Tinker closed their clients at the free checkpoint storage limit. The three-domain-selected two-task control had not started at that point.
+
 ### Instruction-following diagnosis and next comparison
 
 On the same 541 IFEval prompts, the mixed checkpoint lost 25 strict passes and gained 15. Single-instruction prompts accounted for nine of the ten net losses (274 to 265 of 305). Multi-instruction prompts moved from 157 to 156 of 236. Loose prompt passes also fell, from 441 to 433. These paired counts locate the regression without identifying which instruction types caused it. [Parent evaluation](experiments/repair/math/results.json) · [Mixed evaluation](experiments/grpo_matched_results/mixed-binary.json)
