@@ -1,0 +1,28 @@
+{
+  "seed": 27185,
+  "revisions": {
+    "HuggingFaceH4/no_robots": "e6f9a4ac5c37faeb744ba9ecf0473184d7f8105b",
+    "allenai/IF_sft_data_verified": "82aa64d36baf42e28c06cc263969c6cb130c48db"
+  },
+  "categories": {
+    "Open QA": 24,
+    "Brainstorm": 24,
+    "Closed QA": 24,
+    "Extract": 24,
+    "Rewrite": 24,
+    "Generation": 24,
+    "Summarize": 24,
+    "Classify": 24
+  },
+  "depths": {
+    "1": 64,
+    "3": 64,
+    "2": 64
+  },
+  "native_verified_train": 11,
+  "files": {
+    "train.jsonl": "8b1f9df9abc6d46c5737ad2e1131384a1176a220eed1be462c4bb8072981f2d4",
+    "probe.jsonl": "06c35c098460e1e2b9109b11de14e13905169810a5f3e9d1a0478b9060c5a1ed",
+    "dev.jsonl": "26f863c616a830f18261a25e3eebe141c87eb6c28cd5cd1d9573a259298bdfd0"
+  }
+}

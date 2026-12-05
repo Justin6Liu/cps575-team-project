@@ -34,6 +34,12 @@ Both arms processed 192 prompts and reached 44 optimizer updates. Public scores 
 
 Binary won the prespecified development comparison by one prompt. Both public IFEval scores fell below the parent's 83.25%. Both three-task arms logged two updates before Tinker closed their clients at the free checkpoint storage limit. The three-domain-selected two-task control had not started at that point.
 
+### Natural instruction comparison
+
+The paired runs use 192 original No Robots requests, 24 each from open QA, closed QA, extraction, classification, brainstorming, summarization, rewriting and generation. Each request retains its human reference. Eleven training prompts reproduce a matched AllenAI verified version with fully recognized format constraints. For the other 181 prompts, the preparation script appends checkable requirements to the original request. There are 64 requests at each depth from one to three. Category and depth balancing are experimental choices. The 32 separate probe questions have 256 saved student responses. Both arms use the same frozen 48 development requests and select every two optimizer updates.
+
+The prepared content-grading option uses the project's frozen 397B teacher to assess the original request against the human reference, ignoring added presentation requirements. The format conditions use deterministic checks. Content-correct, fully compliant answers earn 1. The partial arm also awards 0.2 times the passing fraction for content-correct, incompletely formatted answers. Probe sampling is complete. Storage cleanup returned Tinker HTTP 403 (Project Manager role required). [Data manifest](experiments/natural_instruction_results/manifest.json) · [Paired runner](experiments/run_natural_instruction.py)
+
 ### Instruction-following diagnosis and next comparison
 
 On the same 541 IFEval prompts, the mixed checkpoint lost 25 strict passes and gained 15. Single-instruction prompts accounted for nine of the ten net losses (274 to 265 of 305). Multi-instruction prompts moved from 157 to 156 of 236. Loose prompt passes also fell, from 441 to 433. These paired counts locate the regression without identifying which instruction types caused it. [Parent evaluation](experiments/repair/math/results.json) · [Mixed evaluation](experiments/grpo_matched_results/mixed-binary.json)

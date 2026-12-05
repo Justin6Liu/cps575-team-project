@@ -117,7 +117,10 @@ async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
         message, _ = renderer.parse_response(reply.tokens)
         text = strip_thinking(renderers.get_text_content(message))
         if row.get("task", task) == "instruction":
-            if "gold" in row:
+            if "rules" in row and "reference" in row:
+                from experiments.natural_instruction_judge import grade as grade_natural
+                correct, partial, content_ok = await asyncio.to_thread(grade_natural, row, text)
+            elif "gold" in row:
                 correct, partial, content_ok = instruction_reward(row, text, row["partial_weight"])
             else:
                 correct, partial, content_ok = bool(verified_answer(row, text)), 0., None
@@ -133,7 +136,7 @@ async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
 
     groups = []
     for row, prompt, replies in jobs:
-        group = (await asyncio.gather(*(grade(row, reply) for reply in replies)) if row.get("task", task) == "code"
+        group = (await asyncio.gather(*(grade(row, reply) for reply in replies)) if row.get("task", task) == "code" or "rules" in row
                  else [await grade(row, reply) for reply in replies])
         groups.append((row["id"], prompt, group))
     return groups
