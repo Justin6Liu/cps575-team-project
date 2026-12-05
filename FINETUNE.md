@@ -215,3 +215,19 @@ function namespace inside the isolated runner and multiply the passing
 fraction by 0.2. This can provide relative rewards among responses that all
 fail the full suite. Development and public evaluation still require every
 test to pass.
+
+## Select the best GRPO checkpoint on development data
+
+Add `--eval-every 8` to a GRPO training command to evaluate the frozen math or
+Python development cohort at the start of the run, every eight updates, and
+after the final update. Evaluation uses one greedy response per question and
+the usual correctness scorer. Compare the number correct first, then prefer
+fewer capped responses without an answer. A tie keeps the earlier checkpoint.
+
+`best_checkpoint.json` points to the development winner's sampler and training
+state. `dev_history.json` records each comparison. `checkpoint_info.json`
+continues to point to the final model for resuming training, even when an
+earlier model wins. The starting checkpoint is eligible. Newly saved Tinker
+checkpoints use the existing 24-hour retention period. The development score
+measures the run's target task. Evaluate the chosen sampler on all three course
+benchmarks before treating it as a final submission candidate.

@@ -228,6 +228,22 @@ def grpo_loss(logprobs, targets, clip_eps, kl_beta):
                   "clip_fraction": torch.stack(clips).mean().item()}
 
 
+def development_score(rows, sampler, renderer, args, task):
+    rng = random.Random(args.seed)
+    totals = Counter()
+    for start in range(0, len(rows), args.batch_size):
+        batch = sample_batch(rows[start:start + args.batch_size], sampler, renderer, rng,
+                             args.max_tokens, 1, 0.0, task)
+        totals.update(summarize(batch))
+    if totals["draws"] != len(rows):
+        raise RuntimeError("Incomplete development evaluation")
+    return dict(totals)
+
+
+def checkpoint_rank(candidate):
+    return candidate["correct"], -candidate["length_without_answer"], -candidate["step"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("plan", "probe", "train", "dev"))
@@ -238,6 +254,8 @@ def main():
     parser.add_argument("--save-every", type=positive_int, help="Save an intermediate sampler every N updates")
     parser.add_argument("--save-at-step", type=positive_int, action="append", default=[],
                         help="Save an intermediate sampler at this cumulative update number at a batch boundary")
+    parser.add_argument("--eval-every", type=positive_int,
+                        help="Evaluate the frozen dev set every N updates and retain its best checkpoint")
     parser.add_argument("--code-data", type=Path, help="Use verified Python train/dev cohorts instead of math")
     parser.add_argument("--probe-count", type=positive_int, default=32)
     parser.add_argument("--train-count", type=positive_int, default=96)
@@ -270,12 +288,17 @@ def main():
         parser.error("--continue-from uses the prior run's settings and state")
     if args.code_data and (args.continue_from or args.truncation_penalty):
         parser.error("The code pilot uses fresh training with unit-test rewards")
+    if args.eval_every and (args.mode not in ("train", "plan") or args.eval_every % args.updates_per_batch):
+        parser.error("--eval-every is for training and must be a multiple of --updates-per-batch")
 
     archive = json.loads(PARENT.read_text())
     sampler_path = args.sampler or archive["checkpoint_path"]
+    starting_sampler_path = sampler_path
     state_path = args.state or archive["reviewed_paths"][1]
     task = "code" if args.code_data else "math"
     train, dev, sha = code_cohorts(args.code_data) if args.code_data else cohorts(args.seed)
+    if args.eval_every and not dev:
+        parser.error("--eval-every requires a nonempty development cohort")
     total = args.probe_count + args.train_count
     if total > len(train):
         parser.error(f"Requested {total} distinct training prompts but only {len(train)} available")
@@ -291,6 +314,7 @@ def main():
         "truncation_penalty": args.truncation_penalty,
         "code_partial_weight": args.code_partial_weight,
         "updates_per_batch": args.updates_per_batch,
+        "eval_every": args.eval_every,
         "max_probe_output_tokens": args.probe_count * args.group_size * args.max_tokens,
         "max_train_output_tokens": args.train_count * args.group_size * args.max_tokens,
     }
@@ -308,6 +332,7 @@ def main():
             parser.error("Prior prompt list leaves no valid new training cohort")
         rows["train"] = [row for row in train if row["id"] not in seen]
         sampler_path, state_path = earlier["sampler"], prior["state_path"]
+        starting_sampler_path = prior["checkpoint_path"]
         previous_steps = prior["training"]["steps"]
         settings.update(sampler=sampler_path, state=state_path, previous_steps=previous_steps,
                         previous_prompt_ids=sorted(seen), train_count=len(rows["train"]),
@@ -348,6 +373,27 @@ def main():
     totals, updates, trained_ids = Counter(), previous_steps, []
     outcomes = []
     snapshots = []
+    dev_history = []
+    best = None
+
+    def evaluate_checkpoint(sampler, existing_paths=None):
+        nonlocal best
+        candidate = {"step": updates, **development_score(dev, sampler, renderer, args, task)}
+        if best is None or checkpoint_rank(candidate) > checkpoint_rank(best):
+            if existing_paths is None:
+                tag = f"{args.output.name}-best-{updates}"
+                existing_paths = (client.save_state(name=tag, ttl_seconds=86400).result().path,
+                                  client.save_weights_for_sampler(name=tag, ttl_seconds=86400).result().path)
+            best = {**candidate, "state_path": existing_paths[0], "checkpoint_path": existing_paths[1]}
+            write_json(args.output / "best_checkpoint.json", best)
+        dev_history.append(candidate)
+        write_json(args.output / "dev_history.json", dev_history)
+        print(json.dumps({"development": candidate, "best_step": best["step"]}), flush=True)
+
+    if args.eval_every:
+        baseline = (initial_sampler if not args.continue_from else
+                    service.create_sampling_client(model_path=starting_sampler_path).result())
+        evaluate_checkpoint(baseline, (state_path, starting_sampler_path))
     for start in range(0, len(selected), args.batch_size):
         sampler = client.save_weights_and_get_sampling_client().result() if client else initial_sampler
         batch = sample_batch(selected[start:start + args.batch_size], sampler, renderer, rng,
@@ -387,14 +433,21 @@ def main():
                 outcomes.append({"id": ident, "correct": correct, "scorable_answer": has_answer,
                                  "stop_reason": reply.stop_reason, "tokens": len(reply.tokens)})
         print(json.dumps(report), flush=True)
+        if (args.eval_every and updates > dev_history[-1]["step"]
+                and ((updates - previous_steps) % args.eval_every == 0
+                     or start + args.batch_size >= len(selected))):
+            evaluate_checkpoint(client.save_weights_and_get_sampling_client().result())
     write_json(args.output / "summary.json", {**totals, "updates": updates,
                "updates_this_run": updates - previous_steps, "outcomes": outcomes})
     if client:
         if updates == previous_steps:
             raise SystemExit("No updates: the sampled groups did not contain mixed rewards")
         tag = args.output.name
-        state = client.save_state(name=tag, ttl_seconds=86400).result().path
-        sampler = client.save_weights_for_sampler(name=tag, ttl_seconds=86400).result().path
+        if best and best["step"] == updates:
+            state, sampler = best["state_path"], best["checkpoint_path"]
+        else:
+            state = client.save_state(name=tag, ttl_seconds=86400).result().path
+            sampler = client.save_weights_for_sampler(name=tag, ttl_seconds=86400).result().path
         write_json(args.output / "checkpoint_info.json", {
             "stage": f"{task}_grpo", "base_model": MODEL, "renderer_name": RENDERER,
             "state_path": state, "checkpoint_path": sampler, "resumed_from": state_path,
@@ -403,6 +456,7 @@ def main():
                          "optimizer_reset": not args.continue_from}, "trained_example_ids": trained_ids,
             "previous_prompt_ids": settings.get("previous_prompt_ids", []),
             "token_usage": totals,
+            **({"best_on_dev": best} if best else {}),
         })
         print("GRPO sampler:", sampler, flush=True)
 
