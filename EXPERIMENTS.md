@@ -24,6 +24,8 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 | [Math + code binary](experiments/grpo_matched_results/mixed-binary.json) | Parent | 249 + 192 | Dev best 52/112 | Math 43/48, code 24/32 | 82.00 | 86.00 | 76.65 | 81.55 |
 | [Three-task mix, best trained mean](experiments/full_mix_results/step-152.json) | Parent | 633 | 152/158 | — | 85.07 | 84.20 | 77.43 | 82.24 |
 | [Three-task mix, final](experiments/full_mix_results/step-158.json) | Parent | 633 | 158/158 | — | 82.75 | 83.00 | 77.82 | 81.19 |
+| [Weighted continuation, best mean](experiments/weighted_mix_results/step-12.json) | Mix 158 | 192 | 12/48 | — | 83.65 | 83.00 | 76.65 | 81.10 |
+| [Weighted continuation, final](experiments/weighted_mix_results/step-48.json) | Mix 158 | 192 | 48/48 | — | 82.39 | 83.60 | 76.65 | 80.88 |
 
 [Public score curves by training step](experiments/full_mix_results/public-metrics.png). The mean is plotted only at checkpoints evaluated on all three benchmarks.
 

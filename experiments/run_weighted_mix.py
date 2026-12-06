@@ -67,7 +67,7 @@ def main():
                training_usd=segment_cost(summary), evaluation_usd=sum(read(p)["cost_usd"]
                for p in (ROOT/"evaluated").glob("*/*.json"))))
     # Other pairs were created with a one-day TTL and expire automatically.
-    log = Path("experiments.md")
+    log = Path("EXPERIMENTS.md")
     doc = log.read_text()
     pos = doc.index("\n\n", doc.index("| Run and public evaluation"))
     lines = []

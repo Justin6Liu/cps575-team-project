@@ -1,0 +1,60 @@
+{
+  "best": {
+    "step": 12,
+    "sampler": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/sampler_weights/continuation-step-12",
+    "state": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/weights/continuation-step-12",
+    "ifeval": 0.8364605912312664,
+    "math500": 0.83,
+    "mbpp": 0.7665369649805448,
+    "mean": 0.810999185403937
+  },
+  "latest": {
+    "step": 48,
+    "state": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/weights/continuation",
+    "sampler": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/sampler_weights/continuation",
+    "ifeval": 0.8239460187857108,
+    "math500": 0.836,
+    "mbpp": 0.7665369649805448,
+    "mean": 0.8088276612554185
+  },
+  "history": [
+    {
+      "step": 12,
+      "sampler": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/sampler_weights/continuation-step-12",
+      "state": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/weights/continuation-step-12",
+      "ifeval": 0.8364605912312664,
+      "math500": 0.83,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.810999185403937
+    },
+    {
+      "step": 24,
+      "sampler": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/sampler_weights/continuation-step-24",
+      "state": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/weights/continuation-step-24",
+      "ifeval": 0.8309402385670022,
+      "math500": 0.828,
+      "mbpp": 0.7587548638132295,
+      "mean": 0.8058983674600771
+    },
+    {
+      "step": 36,
+      "sampler": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/sampler_weights/continuation-step-36",
+      "state": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/weights/continuation-step-36",
+      "ifeval": 0.8183381206310367,
+      "math500": 0.838,
+      "mbpp": 0.7626459143968871,
+      "mean": 0.8063280116759746
+    },
+    {
+      "step": 48,
+      "state": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/weights/continuation",
+      "sampler": "tinker://c5454852-fa10-5e24-894b-7d3bad83845a:train:0/sampler_weights/continuation",
+      "ifeval": 0.8239460187857108,
+      "math500": 0.836,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8088276612554185
+    }
+  ],
+  "training_usd": 5.84719285,
+  "evaluation_usd": 2.7312026370000004
+}
