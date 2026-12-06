@@ -10,7 +10,9 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 
 ## Current GRPO results
 
-Public evaluations use the best checkpoint on each run’s development set. Scores are percentages.
+The matched runs below select checkpoints on development accuracy. The natural-instruction comparison also evaluates the final trained weights. The earlier pilots report fixed training steps. Scores are percentages, and the mean gives each public benchmark equal weight.
+
+After each completed experiment, update this log and commit the result together with its evaluation artifact. Record the starting checkpoint, training source and prompt count, reward, selection rule, evaluated step, final step, and public scores. For a partially evaluated run, record which evaluations finished and add the remaining scores when available.
 
 | Run | Selected / final step | Best dev correct | IFEval | MATH-500 | MBPP | Mean |
 |---|---:|---|---:|---:|---:|---:|
@@ -25,7 +27,7 @@ The mixed run gained five MATH-500 solves (425 to 430) and held MBPP at 197/257.
 
 ### Instruction-only GRPO
 
-Both arms processed 192 prompts and reached 44 optimizer updates. Public scores use the strict development winner from each arm.
+Both arms trained on the same 192 word-operation prompts derived from No Robots passages and reached 44 optimizer updates. Public scores use the strict development winner from each arm.
 
 | Reward | Selected step | Instruction dev (start / best / last, of 48) | IFEval | MATH-500 | MBPP | Mean |
 |---|---:|---|---:|---:|---:|---:|
@@ -40,11 +42,21 @@ The paired runs use 192 original No Robots requests, 24 each from open QA, close
 
 The paired runs use deterministic format rewards. Passing all listed checks earns 1. Otherwise binary earns 0 and partial earns 0.2 times the fraction passed. The lowercase checker measures letter case; it does not independently identify the language. On the same 256 sampled responses, 199 passed all checks and 46 received partial credit. Both rewards had within-question variation on 15/32 questions. Partial credit distinguished different failures on two of these questions. A review of two format-passing responses per category found a quote-extraction answer that repeated the template without extracting any quotes, and a breaking-news rewrite that introduced unrelated events. These scores measure the added constraints. Each arm uses the original 48 development requests to select its sampler before the public evaluation. [Probe results](experiments/natural_instruction_results/rule-probe.json) · [Paired runner](experiments/run_natural_instruction.py)
 
-Both rule-only arms completed 48 updates. Development selection retained step zero (34/48) for both arms. Each final step scored 31/48. Both public evaluations reran the shared starting sampler and measured 83.18% IFEval, 85.00% MATH-500 and 76.65% MBPP (81.61% mean). At step 48, binary scored 83.12% IFEval, 85.20% MATH-500 and 76.26% MBPP (81.53% mean). Partial scored 83.06%, 83.40% and 75.49% (80.65% mean). The three public IFEval scores span 0.12 percentage points. Intermediate steps have development scores only. [Binary step 48](experiments/natural_instruction_results/binary-final_full_eval.json) · [Partial step 48](experiments/natural_instruction_results/partial-final_full_eval.json) [Binary history](experiments/natural_instruction_results/binary-dev_history.json) · [Partial history](experiments/natural_instruction_results/partial-dev_history.json)
+Both arms started from `finish-math-27183`, sampled eight answers per prompt, and completed 48 updates. Development selection retained step 0 in both runs. The two step-0 public evaluations loaded the same sampler. The step-48 evaluations loaded the binary and partial training outputs separately.
+
+| Publicly evaluated weights | Step | Instruction dev | IFEval | MATH-500 | MBPP | Mean |
+|---|---:|---:|---:|---:|---:|---:|
+| Shared parent ([binary rerun](experiments/natural_instruction_results/binary-best_full_eval.json), [partial rerun](experiments/natural_instruction_results/partial-best_full_eval.json)) | 0 | 34/48 | 83.18 | 85.00 | 76.65 | 81.61 |
+| [Binary final](experiments/natural_instruction_results/binary-final_full_eval.json) | 48 | 31/48 | 83.12 | 85.20 | 76.26 | 81.53 |
+| [Partial final](experiments/natural_instruction_results/partial-final_full_eval.json) | 48 | 31/48 | 83.06 | 83.40 | 75.49 | 80.65 |
+
+Relative to the step-0 rerun, final IFEval moved by −0.05 points for binary and −0.11 for partial, computed before rounding. Of the 192 training prompts, 67 binary groups and 68 partial groups had variation in rollout reward. Among checkpoints after step 0, binary reached at most 33/48 on development and partial reached 32/48. Public scores are available at steps 0 and 48 only. [Binary dev history](experiments/natural_instruction_results/binary-dev_history.json) · [Partial dev history](experiments/natural_instruction_results/partial-dev_history.json)
 
 ### Short Python training candidates
 
 Across 10,000 KodCode-Light-RL-10K train rows, 2,464 prompts were at most 250 characters long. Among these, 1,160 had explicit Magpie-prefill provenance and 962 had a single top-level function and at least four distinct assertions in supported tests. The screen checked benchmark prompt overlap, MBPP function names, assertion structures and prompt shingles, previous code train/dev families, and reference execution in the isolated runner. It retained 419 candidates with median prompt length 147 characters. The matched KodCode GRPO runs use all 419 rows in the same seeded order, two visible assertions per prompt and the frozen 32-question OpenCodeInstruct development set. Both start from finish-math-27183. The partial arm awards 0.2 times the passing fraction for incomplete solutions. Selection runs every two updates. [Run commands](experiments/run_kodcode_grpo.py) Similar algorithms can occur under different names or wording. [Candidate pool](experiments/kodcode_short/pool.jsonl.gz) · [Screening manifest](experiments/kodcode_short/manifest.json)
+
+The KodCode binary log records its step-0 OpenCodeInstruct development score of 20/32. The 419-prompt pool is prepared. No updated KodCode checkpoint has a recorded public evaluation. The proposed 192-prompt AllenAI multi-constraint instruction comparison also has no completed run as of December 5.
 
 
 ### Instruction-following diagnosis and next comparison
@@ -84,6 +96,19 @@ selected model's three public scores in `best_full_eval.json` under
 [Expanded pool manifest](experiments/grpo_matched_results/data-manifest.json)
 
 [Development histories and selected weights](experiments/grpo_matched_results/development.json) · [Earlier math pilots](experiments/math_grpo_results) · [Earlier code pilots](experiments/code_grpo_results)
+
+### Earlier GRPO pilots at fixed steps
+
+The math pilots started from `finish-math-27183`. For each reward, the 249-prompt result continues its 96-prompt run with 153 additional prompts. The code pilots started from the math penalty checkpoint at step 24 (81.43% mean). Each code arm trained on 48 of the 64 prepared OpenCodeInstruct prompts. Steps in the table are cumulative within each math run and counted from the code start for each code arm.
+
+| Training source and reward | Prompts trained | Evaluated step | IFEval | MATH-500 | MBPP | Mean |
+|---|---:|---:|---:|---:|---:|---:|
+| [Math binary](experiments/math_grpo_results/binary-96.json) | 96 | 24 | 82.07 | 84.00 | 77.43 | 81.17 |
+| [Math binary](experiments/math_grpo_results/binary-249.json) | 249 | 62 | 81.51 | 84.20 | 77.04 | 80.92 |
+| [Math gated truncation penalty](experiments/math_grpo_results/gated-cap-96.json) | 96 | 24 | 82.41 | 86.00 | 75.88 | 81.43 |
+| [Math gated truncation penalty](experiments/math_grpo_results/gated-cap-249.json) | 249 | 62 | 80.45 | 85.60 | 76.26 | 80.77 |
+| [Code binary](experiments/code_grpo_results/code-48.json) | 48 | 12 | 81.34 | 84.00 | 76.26 | 80.54 |
+| [Code partial](experiments/code_grpo_results/partial-48.json) | 48 | 12 | 81.58 | 85.00 | 75.10 | 80.56 |
 
 ## Earlier supervised, distillation and reward experiments
 
