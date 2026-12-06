@@ -33,6 +33,8 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 
 After the balanced run, screening additional training-source prompts yielded 332 math, 96 OpenCodeInstruct and 96 AllenAI instruction candidates outside the 288-prompt cohort. These are verified lower bounds. The local candidate files are in `runs/grpo_stock_after_balanced/`.
 
+[Successive balanced continuation curves](experiments/balanced_round2_results/public-metrics.png)
+
 [Balanced and math-weighted continuation curves](experiments/balanced_mix_results/public-metrics.png)
 
 [Public score curves by training step](experiments/full_mix_results/public-metrics.png). The mean is plotted only at checkpoints evaluated on all three benchmarks.
