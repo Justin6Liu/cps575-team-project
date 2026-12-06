@@ -117,7 +117,11 @@ async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
         message, _ = renderer.parse_response(reply.tokens)
         text = strip_thinking(renderers.get_text_content(message))
         if row.get("task", task) == "instruction":
-            if "rules" in row and "reference" in row:
+            if "instruction_ids" in row:
+                from experiments.constraint_grpo import reward
+                correct, partial = reward(row, text, bool(row["partial_weight"]))
+                content_ok = None
+            elif "rules" in row and "reference" in row:
                 from experiments.natural_instruction import rule_reward
                 correct, partial = rule_reward(row, text, row["partial_weight"])
                 content_ok = None
@@ -281,6 +285,8 @@ def main():
     parser.add_argument("--sampler", help="Override starting sampler or select a sampler for dev")
     parser.add_argument("--state", help="Override starting training state paired with --sampler")
     parser.add_argument("--continue-from", type=Path, help="Prior GRPO run directory; train on all remaining prompts")
+    parser.add_argument("--instruction-budget-usd", type=float,
+                        help="Stop before an instruction batch could exceed this training budget")
     parser.add_argument("--save-every", type=positive_int, help="Save an intermediate sampler every N updates")
     parser.add_argument("--save-at-step", type=positive_int, action="append", default=[],
                         help="Save an intermediate sampler at this cumulative update number at a batch boundary")
@@ -313,6 +319,10 @@ def main():
         parser.error("Use standalone instruction training or a fresh mixed run")
     if args.instruction_dev_only and not args.mixed:
         parser.error("Development-only instruction scoring requires mixed training")
+    if args.instruction_budget_usd is not None and (
+        args.mode != "train" or not args.instruction_data or args.mixed or args.instruction_budget_usd <= 0
+    ):
+        parser.error("An instruction training budget requires a positive cap and a standalone instruction run")
     if args.group_size < 2 or not 0 < args.clip_eps < 1 or not 0 < args.kl_beta < math.inf:
         parser.error("GRPO requires a group of at least two and positive clipping and KL settings")
     if not 0 < args.learning_rate < math.inf:
@@ -488,6 +498,18 @@ def main():
     instruction_rng = random.Random(args.seed + 1) if extra_rows else None
     for batch_index, batch_rows in enumerate(batches):
         start = batch_index * args.batch_size
+        if args.instruction_budget_usd is not None:
+            # Uncached 9B prices per million tokens, including sampling-client reference logprobs.
+            used = (0.30 * (totals["input_tokens"] + totals["reference_input_tokens"])
+                    + 0.807 * totals["output_tokens"] + 1.463 * totals["training_input_tokens"])
+            prompt_tokens = args.group_size * sum(renderer.build_generation_prompt(
+                [{"role": "user", "content": row["prompt"]}]).length for row in batch_rows)
+            generated = len(batch_rows) * args.group_size * min(1024, args.max_tokens)
+            maximum = (0.30 * prompt_tokens + 0.807 * generated
+                       + (prompt_tokens + generated) * (0.30 + args.updates_per_batch * 1.463))
+            if used + maximum > 1e6 * args.instruction_budget_usd:
+                print("Stopped at the instruction training budget", flush=True)
+                break
         sampler = client.save_weights_and_get_sampling_client().result() if client else initial_sampler
         batch = sample_batch(batch_rows, sampler, renderer, rng,
                              args.max_tokens, 1 if args.mode == "dev" else args.group_size,

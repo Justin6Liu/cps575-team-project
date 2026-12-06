@@ -1,0 +1,42 @@
+{
+  "dataset": "allenai/IF_multi_constraints_upto5",
+  "revision": "2e3a77407b7fce69f95b248d64a884e3ae1c2423",
+  "source_sha256": "edb8baed687cd85ce0602911f6c6cc8c8e657da69a7faba036082fa9618008ee",
+  "seed": 27185,
+  "depths": {
+    "2": 64,
+    "1": 108,
+    "3": 20
+  },
+  "families": [
+    "change_case:capital_word_frequency",
+    "change_case:english_capital",
+    "change_case:english_lowercase",
+    "combination:repeat_prompt",
+    "combination:two_responses",
+    "detectable_content:number_placeholders",
+    "detectable_content:postscript",
+    "detectable_format:constrained_response",
+    "detectable_format:json_format",
+    "detectable_format:multiple_sections",
+    "detectable_format:number_bullet_lists",
+    "detectable_format:number_highlighted_sections",
+    "detectable_format:title",
+    "keywords:existence",
+    "keywords:forbidden_words",
+    "keywords:frequency",
+    "keywords:letter_frequency",
+    "language:response_language",
+    "length_constraints:nth_paragraph_first_word",
+    "length_constraints:number_paragraphs",
+    "length_constraints:number_sentences",
+    "length_constraints:number_words",
+    "punctuation:no_comma",
+    "startend:end_checker",
+    "startend:quotation"
+  ],
+  "files": {
+    "train.jsonl": "af9fbda5dcae35674af0dfe73dd87cbc0a0bd669d60346b0750383faccee2e7e",
+    "dev.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

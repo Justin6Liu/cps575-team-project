@@ -18,7 +18,7 @@ SOURCES = {
 ADDITIONAL_TRAINING_SOURCES = {
     "code": {"KodCode/KodCode-Light-RL-10K"},
     "math": {"DigitalLearningGmbH/MATH-lighteval"},
-    "instruction": {"HuggingFaceH4/no_robots", "allenai/IF_sft_data_verified"},
+    "instruction": {"HuggingFaceH4/no_robots", "allenai/IF_sft_data_verified", "allenai/IF_multi_constraints_upto5"},
 }
 MATH_INSTRUCTION = "Show your work briefly and put the final number on its own line as ANSWER: <number>."
 NUMBER = re.compile(r"[+-]?(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]+|/[0-9]+)?")
