@@ -25,6 +25,8 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 | [Three-task mix, IFEval peak](experiments/full_mix_results/best-trained.json) | Parent | 633 | IFEval best trained 152/158 | — | 85.07 | 84.20 | 77.43 | 82.24 |
 | [Three-task mix, final](experiments/full_mix_results/step-158.json) | Parent | 633 | Final 158/158 | — | 82.75 | 83.00 | 77.82 | 81.19 |
 
+[Public score curves by training step](experiments/full_mix_results/public-metrics.png). The mean is plotted only at checkpoints evaluated on all three benchmarks.
+
 Scores are percentages. Each row links to the evaluation of those exact weights. A dash in a benchmark column means that benchmark was not evaluated at that step. In the instruction-only binary run, step 0 won on IFEval; the table gives the updated model's step-48 score and lists the shared parent once. The math, code and two-task comparisons used their development sets to select checkpoints. [Instruction selection history](experiments/constraint_grpo_results/binary-selection.json) · [Math and code selection histories](experiments/grpo_matched_results/development.json)
 
 ### Full three-task GRPO configuration
