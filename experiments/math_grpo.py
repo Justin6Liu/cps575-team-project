@@ -118,8 +118,9 @@ async def grade_rollouts(jobs, renderer, task="math", partial_weight=0.0):
         text = strip_thinking(renderers.get_text_content(message))
         if row.get("task", task) == "instruction":
             if "rules" in row and "reference" in row:
-                from experiments.natural_instruction_judge import grade as grade_natural
-                correct, partial, content_ok = await asyncio.to_thread(grade_natural, row, text)
+                from experiments.natural_instruction import rule_reward
+                correct, partial = rule_reward(row, text, row["partial_weight"])
+                content_ok = None
             elif "gold" in row:
                 correct, partial, content_ok = instruction_reward(row, text, row["partial_weight"])
             else:

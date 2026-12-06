@@ -1,0 +1,13 @@
+{
+  "dataset": "KodCode/KodCode-Light-RL-10K",
+  "revision": "dcf78a8bbba9a613b596ce993c4921a38687dfcc",
+  "split": "train",
+  "counts": {
+    "total": 10000,
+    "short": 2464,
+    "prefill": 1160,
+    "four_asserts": 962,
+    "kept": 419
+  },
+  "sha256": "e47d53729b66f3479526e061304a0c8926810dd4fa3682d63f7d2add7c2d07f9"
+}

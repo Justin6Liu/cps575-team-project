@@ -37,6 +37,12 @@ def checks(rules, text):
     return [bool(a) and flags[k] for k in rules]
 
 
+def rule_reward(row, text, weight):
+    flags = checks(row["rules"], text)
+    full = all(flags)
+    return full, (0.0 if full else weight * sum(flags) / len(flags))
+
+
 def suffix_rules(s):
     rules = []
     while s.strip():
