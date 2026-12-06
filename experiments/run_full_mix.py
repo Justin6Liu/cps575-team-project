@@ -83,7 +83,7 @@ def main():
         rows = f"| [Three-task mix, best trained]({OUT}/best-trained.json) | Parent | {summary['groups']} | IFEval best trained {winner}/{last} | — | {fields} |\n"
         if last != winner:
             rows += f"| [Three-task mix, final]({OUT}/final-ifeval.json) | Parent | {summary['groups']} | Final {last}/{last} | — | {100*final['ifeval']:.2f} | — | — | — |\n"
-        log.write_text(text.replace("| [AllenAI parent rerun]",rows+"| [AllenAI parent rerun]",1))
+        log.write_text(text.replace("| [Math + code binary]",rows+"| [Math + code binary]",1))
 
 
 if __name__ == "__main__":

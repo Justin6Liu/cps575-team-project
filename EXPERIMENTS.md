@@ -10,108 +10,30 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 
 ## Current GRPO results
 
-Parent denotes `finish-math-27183`. Prompt counts refer to the full training cohort for each run. Steps show the publicly evaluated checkpoint and the last training step. The math pilot continuations report cumulative prompts and steps across both stages. Dev is the number correct at the evaluated step. Public scores are percentages, and the mean weights the three benchmarks equally.
+**The three-task mix reached 82.24% mean at step 152**, up from 81.64% for the shared parent, `finish-math-27183`. On the same public benchmarks, IFEval rose from 83.25% to 85.07%, code passed two more MBPP problems (197 → 199), and math solved four fewer MATH-500 problems (425 → 421). At the final step, IFEval fell to 82.75%.
 
-| Run and public evaluation | Training start | Prompts | Evaluated / final step | Dev | IFEval | MATH-500 | MBPP | Mean |
+| Run and public evaluation | Training start | Prompts | Evaluated / final step | Dev correct | IFEval | MATH-500 | MBPP | Mean |
 |---|---|---:|---|---|---:|---:|---:|---:|
 | [Published baseline](experiments/repair/math/results.json) | — | — | Baseline 0 | Math 36/48, code 20/32 | 83.25 | 85.00 | 76.65 | 81.64 |
 | [Three-task mix, best trained](experiments/full_mix_results/best-trained.json) | Parent | 633 | IFEval best trained 152/158 | — | 85.07 | 84.20 | 77.43 | 82.24 |
 | [Three-task mix, final](experiments/full_mix_results/final-ifeval.json) | Parent | 633 | Final 158/158 | — | 82.75 | — | — | — |
-| [AllenAI parent rerun](experiments/constraint_grpo_results/parent-ifeval.json) | Parent | — | Baseline 0 | — | 83.25 | — | — | — |
-| [AllenAI strict binary best](experiments/constraint_grpo_results/binary-best.json) | Parent | 192 | IFEval best 0/48 | — | 83.25 | 85.00 | 76.65 | 81.64 |
+| [Math + code binary](experiments/grpo_matched_results/mixed-binary.json) | Parent | 249 + 192 | Dev best 52/112 | Math 43/48, code 24/32 | 82.00 | 86.00 | 76.65 | 81.55 |
 | [AllenAI strict binary final](experiments/constraint_grpo_results/binary-final-ifeval.json) | Parent | 192 | Final 48/48 | — | 82.20 | — | — | — |
 | [AllenAI partial best](experiments/constraint_grpo_results/partial-best.json) | Parent | 192 | IFEval best 48/48 | — | 83.34 | 84.00 | 76.26 | 81.20 |
-| [Natural instruction baseline, binary rerun](experiments/natural_instruction_results/binary-best_full_eval.json) · [partial rerun](experiments/natural_instruction_results/partial-best_full_eval.json) | Parent | 192 | Dev best 0/48 | 34/48 | 83.18 | 85.00 | 76.65 | 81.61 |
-| [Natural instruction binary](experiments/natural_instruction_results/binary-final_full_eval.json) | Parent | 192 | Final 48/48 | 31/48 | 83.12 | 85.20 | 76.26 | 81.53 |
-| [Natural instruction partial](experiments/natural_instruction_results/partial-final_full_eval.json) | Parent | 192 | Final 48/48 | 31/48 | 83.06 | 83.40 | 75.49 | 80.65 |
-| [Word operations binary](experiments/instruction_grpo_results/instruction-binary.json) | Parent | 192 | Dev best 18/44 | 41/48 | 81.74 | 85.20 | 76.26 | 81.07 |
-| [Word operations partial](experiments/instruction_grpo_results/instruction-partial.json) | Parent | 192 | Dev best 12/44 | 40/48 | 82.70 | 84.60 | 75.88 | 81.06 |
 | [Math binary](experiments/grpo_matched_results/math-binary.json) | Parent | 249 | Dev best 48/62 | 42/48 | 83.49 | 84.40 | 76.26 | 81.39 |
 | [Math truncation penalty](experiments/grpo_matched_results/math-penalty.json) | Parent | 249 | Dev best 36/62 | 42/48 | 79.22 | 85.60 | 75.88 | 80.23 |
 | [Code binary](experiments/grpo_matched_results/code-binary.json) | Parent | 192 | Dev best 24/48 | 22/32 | 82.39 | 83.40 | 77.43 | 81.08 |
 | [Code partial](experiments/grpo_matched_results/code-partial.json) | Parent | 192 | Dev best 20/48 | 22/32 | 81.34 | 84.00 | 76.65 | 80.67 |
-| [Math + code binary](experiments/grpo_matched_results/mixed-binary.json) | Parent | 249 + 192 | Dev best 52/112 | Math 43/48, code 24/32 | 82.00 | 86.00 | 76.65 | 81.55 |
-| [Math binary pilot](experiments/math_grpo_results/binary-96.json) | Parent | 96 | Fixed 24/24 | 39/48 | 82.07 | 84.00 | 77.43 | 81.17 |
-| [Math binary continuation](experiments/math_grpo_results/binary-249.json) | Math binary pilot, step 24 | 249 | Fixed 62/62 | 38/48 | 81.51 | 84.20 | 77.04 | 80.92 |
-| [Math penalty pilot](experiments/math_grpo_results/gated-cap-96.json) | Parent | 96 | Fixed 24/24 | 41/48 | 82.41 | 86.00 | 75.88 | 81.43 |
-| [Math penalty continuation](experiments/math_grpo_results/gated-cap-249.json) | Math penalty pilot, step 24 | 249 | Fixed 62/62 | 40/48 | 80.45 | 85.60 | 76.26 | 80.77 |
-| [Code binary pilot](experiments/code_grpo_results/code-48.json) | Math penalty pilot, step 24 | 48 | Fixed 12/12 | 22/32 | 81.34 | 84.00 | 76.26 | 80.54 |
-| [Code partial pilot](experiments/code_grpo_results/partial-48.json) | Math penalty pilot, step 24 | 48 | Fixed 12/12 | 25/32 | 81.58 | 85.00 | 75.10 | 80.56 |
 
-Add each completed GRPO evaluation to this table and commit its result artifact. Include the starting checkpoint, source and reward, training prompt count, checkpoint selection rule, evaluated and final steps, and public scores.
-
-The mixed run gained five MATH-500 solves (425 to 430) and held MBPP at 197/257. IFEval fell from 83.25% to 82.00%, leaving the mean 0.08 percentage points below the parent using unrounded scores. Code-only binary training gained two MBPP solves. Each arm used one seed.
-
-### Instruction-only GRPO
-
-Both arms trained on the same 192 word-operation prompts derived from No Robots passages and reached 44 optimizer updates. Public scores use the strict development winner from each arm.
-
-Both started at 34/48 on instruction development. Binary finished at 34/48 and partial finished at 37/48.
-
-Binary won the prespecified development comparison by one prompt. Both public IFEval scores fell below the parent's 83.25%. Both three-task arms logged two updates before Tinker closed their clients at the free checkpoint storage limit. The three-domain-selected two-task control had not started at that point.
-
-### Natural instruction comparison
-
-The paired runs use 192 original No Robots requests, 24 each from open QA, closed QA, extraction, classification, brainstorming, summarization, rewriting and generation. Each request retains its human reference. Eleven training prompts reproduce a matched AllenAI verified version with fully recognized format constraints. For the other 181 prompts, the preparation script appends checkable requirements to the original request. There are 64 requests at each depth from one to three. Category and depth balancing are experimental choices. The 32 separate probe questions have 256 saved student responses. Both arms use the same frozen 48 development requests and select every two optimizer updates.
-
-The paired runs use deterministic format rewards. Passing all listed checks earns 1. Otherwise binary earns 0 and partial earns 0.2 times the fraction passed. The lowercase checker measures letter case; it does not independently identify the language. On the same 256 sampled responses, 199 passed all checks and 46 received partial credit. Both rewards had within-question variation on 15/32 questions. Partial credit distinguished different failures on two of these questions. A review of two format-passing responses per category found a quote-extraction answer that repeated the template without extracting any quotes, and a breaking-news rewrite that introduced unrelated events. These scores measure the added constraints. Each arm uses the original 48 development requests to select its sampler before the public evaluation. [Probe results](experiments/natural_instruction_results/rule-probe.json) · [Paired runner](experiments/run_natural_instruction.py)
-
-Both arms started from `finish-math-27183`, sampled eight answers per prompt, and completed 48 updates. Development selection retained step 0 in both runs. The two step-0 public evaluations loaded the same sampler. The step-48 evaluations loaded the binary and partial training outputs separately.
-
-Relative to the step-0 rerun, final IFEval moved by −0.05 points for binary and −0.11 for partial, computed before rounding. Of the 192 training prompts, 67 binary groups and 68 partial groups had variation in rollout reward. Among checkpoints after step 0, binary reached at most 33/48 on development and partial reached 32/48. Public scores are available at steps 0 and 48 only. [Binary dev history](experiments/natural_instruction_results/binary-dev_history.json) · [Partial dev history](experiments/natural_instruction_results/partial-dev_history.json)
-
-### Short Python training candidates
-
-Across 10,000 KodCode-Light-RL-10K train rows, 2,464 prompts were at most 250 characters long. Among these, 1,160 had explicit Magpie-prefill provenance and 962 had a single top-level function and at least four distinct assertions in supported tests. The screen checked benchmark prompt overlap, MBPP function names, assertion structures and prompt shingles, previous code train/dev families, and reference execution in the isolated runner. It retained 419 candidates with median prompt length 147 characters. The matched KodCode GRPO runs use all 419 rows in the same seeded order, two visible assertions per prompt and the frozen 32-question OpenCodeInstruct development set. Both start from finish-math-27183. The partial arm awards 0.2 times the passing fraction for incomplete solutions. Selection runs every two updates. [Run commands](experiments/run_kodcode_grpo.py) Similar algorithms can occur under different names or wording. [Candidate pool](experiments/kodcode_short/pool.jsonl.gz) · [Screening manifest](experiments/kodcode_short/manifest.json)
-
-The KodCode binary log records its step-0 OpenCodeInstruct development score of 20/32. The 419-prompt pool is prepared. No updated KodCode checkpoint has a recorded public evaluation. On December 5 the AllenAI instruction comparison froze 192 PersonaHub-sourced train prompts spanning 25 rule families (108 single, 64 double, 20 triple). Both launches stopped before sampling when Tinker returned `Path not found` for the shared parent training state. Both arms subsequently loaded the copied parent successfully using sampler run `224d0f1f-0c12-55db-b8c1-7c7a32ea08b5` and training-state run `49b1f835-f01a-5c06-b505-6e6710180fcf`. Public IFEval selection includes step zero, eight-update intervals and the final sampler. The approved experiment budget increased from $10 to $15 after observing the first batches. Each arm has a $6.10 training allowance across both segments at uncached prices. Continuation restores the optimizer, skips prompts already sampled, and keeps the original KL reference and eight-update evaluation grid. [Frozen manifest](experiments/constraint_grpo_results/manifest.json) · [Reward and preparation](experiments/constraint_grpo.py)
-
-
-### Instruction-following diagnosis and next comparison
-
-On the same 541 IFEval prompts, the mixed checkpoint lost 25 strict passes and gained 15. Single-instruction prompts accounted for nine of the ten net losses (274 to 265 of 305). Multi-instruction prompts moved from 157 to 156 of 236. Loose prompt passes also fell, from 441 to 433. These paired counts locate the regression without identifying which instruction types caused it. [Parent evaluation](experiments/repair/math/results.json) · [Mixed evaluation](experiments/grpo_matched_results/mixed-binary.json)
-
-First score the parent and available mixed checkpoints on the frozen 48-prompt instruction development set. At the next run, record all three development scores at each checkpoint and select by the equally weighted mean of task accuracies. The current mixed selector only observes math and code. The prior instruction-repair run improved on this small development set but regressed on IFEval, so also report held-out results by instruction family and confirm the selected model on all three course benchmarks. [Earlier instruction repair](experiments/repair/README.md)
-
-If selection alone leaves a regression, compare matched runs with and without a small supervised replay loss on verified training-source instruction responses. Keep the math/code prompts, order, rollout budget, optimizer updates and selection rule fixed. Include varied single-constraint requests in replay and keep development requests and public IFEval prompts out of training. This is a proposed comparison.
+Scores are percentages. Each row links to the evaluation of those exact weights. A dash in a benchmark column means that benchmark was not evaluated at that step. In the AllenAI binary run, step 0 won on IFEval; the table gives the updated model's step-48 score and lists the shared parent once. The math, code and two-task comparisons used their development sets to select checkpoints. [Instruction selection history](experiments/constraint_grpo_results/binary-selection.json) · [Math and code selection histories](experiments/grpo_matched_results/development.json)
 
 ### Full three-task GRPO configuration
 
-One seeded shuffle combines the 192 AllenAI constraint prompts, 249 competition math prompts and 192 OpenCodeInstruct prompts from the single-task runs. Each prompt appears once. Instruction uses the partial strict/loose reward, math uses answer equivalence with the gated 0.1 truncation penalty, and code uses the all-tests-pass reward. The run starts from the copied `finish-math-27183` training state, with its paired sampler as the fixed KL reference. Batches contain up to eight prompts with eight rollouts each and two updates per informative batch. The $25 allocation covers training and public evaluation. Selection compares full IFEval every eight updates and at the final step, reuses the parent's 83.25% score, and evaluates the strongest trained candidate on MATH-500 and MBPP. [Runner](experiments/run_full_mix.py)
+One shuffled epoch (seed 27185) combined all 192 AllenAI constraint prompts, 249 competition math problems and 192 OpenCodeInstruct problems from the single-task runs. The partial instruction reward averaged strict and loose scores at both prompt and constraint level. Math awarded 1 for an equivalent answer and penalized a capped response without an answer by 0.1 when another response to that problem was correct. Code awarded 1 for passing all tests. [Training runner](experiments/run_full_mix.py) · [Instruction reward](experiments/constraint_grpo.py)
 
-### Matched GRPO configuration
+Each batch used up to eight prompts, eight rollouts per prompt and two updates when rewards varied. All 633 prompts were processed in 158 updates. Full IFEval selected step 152 from 20 trained checkpoints; that checkpoint also received the math and code evaluations. Estimated cost was $16.73 for training and $3.59 for evaluation ($20.33 before component rounding). [Checkpoint scores and token-based cost](experiments/full_mix_results/history.json)
 
-All five arms start independently from `finish-math-27183` (81.64% public mean).
-The math arms use the historical 96 + 153 prompt order in one run. The code
-pool adds 128 verified OpenCodeInstruct tasks to the pilot's 64, shuffles all
-192 with seed 27185, and preserves the original 32 development rows. Both code
-arms scored 20/32 at step zero. The mixed arm globally shuffles 249 math and
-192 code prompts with the same seed.
-
-| Run | Reward | Development selection |
-|---|---|---|
-| math-binary | Correct answer | Math, 48 problems |
-| math-penalty | Correct answer plus gated 0.1 truncation penalty | Math, 48 problems |
-| code-binary | Pass all tests | Python, 32 problems |
-| code-partial | Pass all tests or 0.2 times the passing fraction | Python, 32 problems |
-| mixed-binary | Binary reward for each task | Equal-weight mean of math and Python accuracy |
-
-Each batch samples eight responses per question for up to eight questions,
-with two updates per informative batch. Selection includes step zero and
-every second update. Ties favor fewer capped responses without an answer,
-then the earlier step. Each run records the selected weights in
-`best_checkpoint.json`, the latest weights in `checkpoint_info.json`, and the
-selected model's three public scores in `best_full_eval.json` under
-`runs/grpo_matched/<run>/`. Runs have different update budgets across tasks.
-
-[Training and evaluation commands](experiments/run_matched_grpo.sh) ·
-[Expanded pool manifest](experiments/grpo_matched_results/data-manifest.json)
-
-[Development histories and selected weights](experiments/grpo_matched_results/development.json) · [Earlier math pilots](experiments/math_grpo_results) · [Earlier code pilots](experiments/code_grpo_results)
-
-### Earlier GRPO pilots at fixed steps
-
-The math pilots started from `finish-math-27183`. For each reward, the 249-prompt result continues its 96-prompt run with 153 additional prompts. The code pilots started from the math penalty checkpoint at step 24 (81.43% mean). Each code arm trained on 48 of the 64 prepared OpenCodeInstruct prompts. Steps in the table are cumulative within each math run and counted from the code start for each code arm.
+Add completed GRPO comparisons to the table and commit the linked evaluation artifacts with their results.
 
 ## Earlier supervised, distillation and reward experiments
 
