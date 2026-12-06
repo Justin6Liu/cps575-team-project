@@ -29,6 +29,8 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 | [Balanced continuation, best mean](experiments/balanced_mix_results/step-36.json) | Mix 158 | 288 | 36/72 | — | 85.14 | 86.00 | 77.43 | 82.86 |
 | [Balanced continuation, final](experiments/balanced_mix_results/step-72.json) | Mix 158 | 288 | 72/72 | — | 83.90 | 85.80 | 77.43 | 82.38 |
 
+[Balanced and math-weighted continuation curves](experiments/balanced_mix_results/public-metrics.png)
+
 [Public score curves by training step](experiments/full_mix_results/public-metrics.png). The mean is plotted only at checkpoints evaluated on all three benchmarks.
 
 Scores are percentages. Each row links to the evaluation of those exact weights. A dash in a benchmark column means that benchmark was not evaluated at that step. In the instruction-only binary run, step 0 won on IFEval; the table gives the updated model's step-48 score and lists the shared parent once. The math, code and two-task comparisons used their development sets to select checkpoints. [Instruction selection history](experiments/constraint_grpo_results/binary-selection.json) · [Math and code selection histories](experiments/grpo_matched_results/development.json)
