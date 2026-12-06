@@ -1,0 +1,44 @@
+{
+  "best": {
+    "step": 48,
+    "checkpoint_path": "tinker://0c3d4bc2-1dcd-5365-a564-7cfd7216481d:train:0/sampler_weights/remainder",
+    "ifeval": 0.8333881877861851
+  },
+  "history": [
+    {
+      "step": 0,
+      "checkpoint_path": "tinker://224d0f1f-0c12-55db-b8c1-7c7a32ea08b5:train:0/sampler_weights/finish-math-27183",
+      "ifeval": 0.8325138410528509
+    },
+    {
+      "step": 8,
+      "checkpoint_path": "tinker://5c9ca35d-c020-56f0-8f07-5d8bbd6b60d8:train:0/sampler_weights/partial-step-8",
+      "ifeval": 0.8174139062132918
+    },
+    {
+      "step": 16,
+      "checkpoint_path": "tinker://5c9ca35d-c020-56f0-8f07-5d8bbd6b60d8:train:0/sampler_weights/partial-step-16",
+      "ifeval": 0.8183381206310368
+    },
+    {
+      "step": 24,
+      "checkpoint_path": "tinker://5c9ca35d-c020-56f0-8f07-5d8bbd6b60d8:train:0/sampler_weights/partial-step-24",
+      "ifeval": 0.8169517990044194
+    },
+    {
+      "step": 32,
+      "checkpoint_path": "tinker://0c3d4bc2-1dcd-5365-a564-7cfd7216481d:train:0/sampler_weights/remainder-step-32",
+      "ifeval": 0.8294414376077696
+    },
+    {
+      "step": 40,
+      "checkpoint_path": "tinker://0c3d4bc2-1dcd-5365-a564-7cfd7216481d:train:0/sampler_weights/remainder-step-40",
+      "ifeval": 0.8238086056108902
+    },
+    {
+      "step": 48,
+      "checkpoint_path": "tinker://0c3d4bc2-1dcd-5365-a564-7cfd7216481d:train:0/sampler_weights/remainder",
+      "ifeval": 0.8333881877861851
+    }
+  ]
+}

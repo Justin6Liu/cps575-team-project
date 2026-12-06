@@ -15,6 +15,10 @@ Parent denotes `finish-math-27183`. Prompt counts refer to the full training coh
 | Run and public evaluation | Training start | Prompts | Evaluated / final step | Dev | IFEval | MATH-500 | MBPP | Mean |
 |---|---|---:|---|---|---:|---:|---:|---:|
 | [Published baseline](experiments/repair/math/results.json) | — | — | Baseline 0 | Math 36/48, code 20/32 | 83.25 | 85.00 | 76.65 | 81.64 |
+| [AllenAI parent rerun](experiments/constraint_grpo_results/parent-ifeval.json) | Parent | — | Baseline 0 | — | 83.25 | — | — | — |
+| [AllenAI strict binary best](experiments/constraint_grpo_results/binary-best.json) | Parent | 192 | IFEval best 0/48 | — | 83.25 | 85.00 | 76.65 | 81.64 |
+| [AllenAI strict binary final](experiments/constraint_grpo_results/binary-final-ifeval.json) | Parent | 192 | Final 48/48 | — | 82.20 | — | — | — |
+| [AllenAI partial best](experiments/constraint_grpo_results/partial-best.json) | Parent | 192 | IFEval best 48/48 | — | 83.34 | 84.00 | 76.26 | 81.20 |
 | [Natural instruction baseline, binary rerun](experiments/natural_instruction_results/binary-best_full_eval.json) · [partial rerun](experiments/natural_instruction_results/partial-best_full_eval.json) | Parent | 192 | Dev best 0/48 | 34/48 | 83.18 | 85.00 | 76.65 | 81.61 |
 | [Natural instruction binary](experiments/natural_instruction_results/binary-final_full_eval.json) | Parent | 192 | Final 48/48 | 31/48 | 83.12 | 85.20 | 76.26 | 81.53 |
 | [Natural instruction partial](experiments/natural_instruction_results/partial-final_full_eval.json) | Parent | 192 | Final 48/48 | 31/48 | 83.06 | 83.40 | 75.49 | 80.65 |
