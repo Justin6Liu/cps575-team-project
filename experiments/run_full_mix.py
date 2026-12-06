@@ -1,16 +1,16 @@
 """Run and evaluate one shuffled epoch over the three previously trained cohorts."""
+import argparse
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 
-from evaluation.eval_all import MAX_TOKENS
 from experiments.distill_multitask import tested_code
 from experiments.evaluate_constraint_grpo import PARENT, evaluate, segment_cost
 from experiments.math_grpo import cohorts
-from finetune.data import MODEL, RENDERER, prepared_rows, write_json
-from finetune.verify_eval import scores
+from finetune.data import MODEL, prepared_rows, write_json
+from finetune.verify_eval import BENCHMARKS, scores
 
 ROOT = Path("runs/full_mix")
 OUT = Path("experiments/full_mix_results")
@@ -25,6 +25,12 @@ def read(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--budget-usd", type=float, default=25)
+    parser.add_argument("--evaluate-only", action="store_true")
+    args = parser.parse_args()
+    if args.evaluate_only and not (ROOT/"mixed/checkpoint_info.json").is_file():
+        parser.error("Missing completed training run")
     math, _, _ = cohorts(SEED)
     pools = [math, prepared_rows(CODE,"train.jsonl"), prepared_rows(INSTRUCTION,"train.jsonl")]
     historical = [Path("runs/grpo_matched/math-penalty/settings.json"),
@@ -52,40 +58,48 @@ def main():
     candidates = {r["step"]:r["sampler"] for r in read(run/"intermediate_samplers.json")}
     candidates[last] = trained["checkpoint_path"]
     cost = segment_cost(summary)
-    def score(step,task):
-        return evaluate(ROOT/"evaluated"/str(step)/(task+".json"),task,candidates[step],
-                        root=ROOT,budget=25,training_usd=cost)
-    history = []
-    for step in sorted(candidates):
-        result = score(step,"ifeval")
-        history.append(dict(step=step,checkpoint_path=candidates[step],ifeval=result["metrics"]["google/IFEval/final_acc"]))
-    best = max(history,key=lambda r:r["ifeval"])
-    final = history[-1]
-    winner = best["step"]
-    result = dict(checkpoint_path=candidates[winner],base_model=MODEL,
-                  settings=dict(renderer_name=RENDERER,temperature=0.,top_p=1.,max_tokens=MAX_TOKENS,limit=None))
-    for task in MAX_TOKENS:
-        section = score(winner,task)
-        result[task] = {k:section[k] for k in ("metrics","samples")}
-    metrics = scores(run,result,candidates[winner])
-    write_json(OUT/"best-trained.json",result)
-    write_json(OUT/"final-ifeval.json",score(last,"ifeval"))
-    base = read(Path("experiments/constraint_grpo_results/parent-ifeval.json"))
-    assert base["checkpoint_path"] == PARENT
-    write_json(OUT/"history.json",dict(parent=base["metrics"]["google/IFEval/final_acc"],history=history,
-               groups=summary["groups"],training_usd=cost,
+    def score(step, task):
+        return evaluate(ROOT/"evaluated"/str(step)/(task+".json"), task, candidates[step],
+                        root=ROOT, budget=args.budget_usd, training_usd=cost)
+
+    parent = read(Path("experiments/constraint_grpo_results/binary-best.json"))
+    parent_scores = scores(run, parent, PARENT)
+    history = [dict(step=0, checkpoint_path=PARENT, **parent_scores)]
+    # Score the final weights first so the fixed-step comparison is available immediately.
+    for step in [last, *sorted(set(candidates) - {last})]:
+        result = dict(checkpoint_path=candidates[step], base_model=MODEL, settings=parent["settings"])
+        for task in BENCHMARKS:
+            section = score(step, task)
+            result[task] = {k: section[k] for k in ("metrics", "samples")}
+        metrics = scores(run, result, candidates[step])
+        write_json(OUT/f"step-{step}.json", result)
+        history.append(dict(step=step, checkpoint_path=candidates[step], **metrics))
+    for row in history:
+        row["mean"] = sum(row[k] for k in BENCHMARKS)/len(BENCHMARKS)
+    history.sort(key=lambda row: row["step"])
+    winner = max(history, key=lambda row: row["mean"])
+    best_trained = max(history[1:], key=lambda row: row["mean"])
+    write_json(OUT/"mean-selection.json", dict(winner=winner, best_trained=best_trained,
+               history=history, groups=summary["groups"], training_usd=cost,
                evaluation_usd=sum(read(p)["cost_usd"] for p in (ROOT/"evaluated").glob("*/*.json"))))
     log = Path("EXPERIMENTS.md")
     text = log.read_text()
-    if "](experiments/full_mix_results/best-trained.json)" not in text:
-        vals = list(metrics.values())
-        fields = " | ".join(f"{100*v:.2f}" for v in [*vals,sum(vals)/3])
-        rows = f"| [Three-task mix, best trained]({OUT}/best-trained.json) | Parent | {summary['groups']} | IFEval best trained {winner}/{last} | — | {fields} |\n"
-        if last != winner:
-            rows += f"| [Three-task mix, final]({OUT}/final-ifeval.json) | Parent | {summary['groups']} | Final {last}/{last} | — | {100*final['ifeval']:.2f} | — | — | — |\n"
-        table_start = text.index("| Run and public evaluation", text.index("## Current GRPO results"))
-        table_end = text.index("\n\n", table_start)
-        log.write_text(text[:table_end] + "\n" + rows.rstrip("\n") + text[table_end:])
+    table_start = text.index("| Run and public evaluation", text.index("## Current GRPO results"))
+    table_end = text.index("\n\n", table_start)
+    lines = [line for line in text[table_start:table_end].splitlines()
+             if not line.startswith("| [Three-task mix,")]
+    for row in (best_trained, history[-1]):
+        step = row["step"]
+        if step == last and row is not best_trained and best_trained["step"] == last:
+            continue
+        label = "best trained mean" if row is best_trained else "final"
+        fields = " | ".join(f"{row[k]*100:.2f}" for k in (*BENCHMARKS,"mean"))
+        lines.append(f"| [Three-task mix, {label}]({OUT}/step-{step}.json) | Parent | {summary['groups']} | {step}/{last} | — | {fields} |")
+    text = text[:table_start] + "\n".join(lines) + text[table_end:]
+    text = text.replace("The mean winner is pending full evaluations of the other candidates.",
+                        f"The highest three-task mean was {100*winner['mean']:.2f}% at step {winner['step']}. "
+                        f"[All checkpoint means]({OUT}/mean-selection.json)")
+    log.write_text(text)
 
 
 if __name__ == "__main__":
