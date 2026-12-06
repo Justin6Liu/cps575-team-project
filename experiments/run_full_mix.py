@@ -83,7 +83,9 @@ def main():
         rows = f"| [Three-task mix, best trained]({OUT}/best-trained.json) | Parent | {summary['groups']} | IFEval best trained {winner}/{last} | — | {fields} |\n"
         if last != winner:
             rows += f"| [Three-task mix, final]({OUT}/final-ifeval.json) | Parent | {summary['groups']} | Final {last}/{last} | — | {100*final['ifeval']:.2f} | — | — | — |\n"
-        log.write_text(text.replace("| [Math + code binary]",rows+"| [Math + code binary]",1))
+        table_start = text.index("| Run and public evaluation", text.index("## Current GRPO results"))
+        table_end = text.index("\n\n", table_start)
+        log.write_text(text[:table_end] + "\n" + rows.rstrip("\n") + text[table_end:])
 
 
 if __name__ == "__main__":
