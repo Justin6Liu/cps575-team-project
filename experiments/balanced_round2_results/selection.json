@@ -1,0 +1,78 @@
+{
+  "best": {
+    "step": 36,
+    "sampler": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/sampler_weights/continuation-step-36",
+    "state": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/weights/continuation-step-36",
+    "ifeval": 0.8502866837768233,
+    "math500": 0.866,
+    "mbpp": 0.7665369649805448,
+    "mean": 0.8276078829191227
+  },
+  "latest": {
+    "step": 72,
+    "state": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/weights/continuation",
+    "sampler": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/sampler_weights/continuation",
+    "ifeval": 0.8548578881811371,
+    "math500": 0.852,
+    "mbpp": 0.7665369649805448,
+    "mean": 0.8244649510538938
+  },
+  "history": [
+    {
+      "step": 12,
+      "sampler": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/sampler_weights/continuation-step-12",
+      "state": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/weights/continuation-step-12",
+      "ifeval": 0.8419061423689145,
+      "math500": 0.852,
+      "mbpp": 0.7626459143968871,
+      "mean": 0.8188506855886005
+    },
+    {
+      "step": 24,
+      "sampler": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/sampler_weights/continuation-step-24",
+      "state": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/weights/continuation-step-24",
+      "ifeval": 0.8492250561842577,
+      "math500": 0.858,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8258843572494867
+    },
+    {
+      "step": 36,
+      "sampler": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/sampler_weights/continuation-step-36",
+      "state": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/weights/continuation-step-36",
+      "ifeval": 0.8502866837768233,
+      "math500": 0.866,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8276078829191227
+    },
+    {
+      "step": 48,
+      "sampler": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/sampler_weights/continuation-step-48",
+      "state": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/weights/continuation-step-48",
+      "ifeval": 0.8608154142120683,
+      "math500": 0.84,
+      "mbpp": 0.7782101167315175,
+      "mean": 0.8263418436478619
+    },
+    {
+      "step": 60,
+      "sampler": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/sampler_weights/continuation-step-60",
+      "state": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/weights/continuation-step-60",
+      "ifeval": 0.8498245765679509,
+      "math500": 0.862,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8274175307107177
+    },
+    {
+      "step": 72,
+      "state": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/weights/continuation",
+      "sampler": "tinker://34b7087b-ec7d-5ec0-be66-1459c4d1a7d2:train:0/sampler_weights/continuation",
+      "ifeval": 0.8548578881811371,
+      "math500": 0.852,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8244649510538938
+    }
+  ],
+  "training_usd": 7.315813883,
+  "evaluation_usd": 3.739106451
+}

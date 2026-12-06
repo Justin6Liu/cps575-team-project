@@ -28,6 +28,8 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 | [Weighted continuation, final](experiments/weighted_mix_results/step-48.json) | Mix 158 | 192 | 48/48 | — | 82.39 | 83.60 | 76.65 | 80.88 |
 | [Balanced continuation, best mean](experiments/balanced_mix_results/step-36.json) | Mix 158 | 288 | 36/72 | — | 85.14 | 86.00 | 77.43 | 82.86 |
 | [Balanced continuation, final](experiments/balanced_mix_results/step-72.json) | Mix 158 | 288 | 72/72 | — | 83.90 | 85.80 | 77.43 | 82.38 |
+| [Fresh balanced continuation, best mean](experiments/balanced_round2_results/step-36.json) | Balanced 72 | 288 | 36/72 | — | 85.03 | 86.60 | 76.65 | 82.76 |
+| [Fresh balanced continuation, final](experiments/balanced_round2_results/step-72.json) | Balanced 72 | 288 | 72/72 | — | 85.49 | 85.20 | 76.65 | 82.45 |
 
 After the balanced run, screening additional training-source prompts yielded 332 math, 96 OpenCodeInstruct and 96 AllenAI instruction candidates outside the 288-prompt cohort. These are verified lower bounds. The local candidate files are in `runs/grpo_stock_after_balanced/`.
 
