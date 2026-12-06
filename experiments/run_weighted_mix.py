@@ -29,15 +29,27 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--from-balanced-final", action="store_true", help="Use fresh balanced prompts from the step-72 parent")
     modes.add_argument("--balanced", action="store_true", help="Use the 288-prompt equal-task continuation")
+    modes.add_argument("--large-balanced", action="store_true", help="Continue the latest balanced model on 2016 fresh prompts")
     args = parser.parse_args()
+    budget = 20
+    training_options = []
     parent_eval = Path("experiments/full_mix_results/step-158.json")
     parent_label = "Mix 158"
     start = read(Path("runs/full_mix/mixed/checkpoint_info.json"))
-    if args.from_balanced_final:
+    if args.from_balanced_final or args.large_balanced:
         root, out = Path("runs/balanced_round2"), Path("experiments/balanced_round2_results")
         groups, title, parent_label = 288, "Fresh balanced continuation", "Balanced 72"
         prior = read(Path("experiments/balanced_mix_results/selection.json"))["latest"]
         parent_eval = Path("experiments/balanced_mix_results/step-72.json")
+        if args.large_balanced:
+            root, out = Path("runs/balanced_round3"), Path("experiments/balanced_round3_results")
+            groups, title, parent_label = 2016, "Large balanced continuation", "Fresh balanced 72"
+            previous = read(Path("experiments/balanced_round2_results/selection.json"))
+            prior = previous["latest"]
+            parent_eval = Path("experiments/balanced_round2_results/step-72.json")
+            budget = 100 - previous["training_usd"] - previous["evaluation_usd"]
+            # Reserve $28 for all 42 scheduled three-benchmark evaluations.
+            training_options = ["--training-budget-usd", str(budget-28), "--candidate-ttl", "259200"]
         if prior["step"] != 72 or prior["sampler"] != read(parent_eval)["checkpoint_path"]:
             raise ValueError("Expected the evaluated step-72 parent")
         start = {"state_path":prior["state"], "checkpoint_path":prior["sampler"]}
@@ -58,10 +70,11 @@ def main():
                         "--mixed","--shuffle-three-tasks","--instruction-partial","--instruction-data",str(INSTRUCTION),
                         "--code-data",str(CODE),"--ordered-mix",str(out),"--truncation-penalty","0.1",
                         "--seed",str(SEED),"--state",start["state_path"],"--sampler",start["checkpoint_path"],
-                        "--save-every","12","--save-paired","--output",str(run)],check=True)
+                        "--save-every","12","--save-paired",*training_options,"--output",str(run)],check=True)
     summary = read(run/"summary.json")
-    if summary["groups"] != groups:
+    if summary["groups"] != groups and not args.large_balanced:
         raise RuntimeError("Training did not process the intended cohort")
+    groups = summary["groups"]
     end = read(run/"checkpoint_info.json")
     latest = dict(step=summary["updates"],state=end["state_path"],sampler=end["checkpoint_path"])
     rest = tinker.RestClient()
@@ -74,7 +87,7 @@ def main():
         result = dict(checkpoint_path=pair["sampler"],base_model=MODEL,settings=parent["settings"])
         for task in BENCHMARKS:
             section = evaluate(root/"evaluated"/str(step)/(task+".json"),task,pair["sampler"],
-                               root=root,budget=20,training_usd=segment_cost(summary))
+                               root=root,budget=budget,training_usd=segment_cost(summary))
             result[task] = {k:section[k] for k in ("metrics","samples")}
         path = out/f"step-{step}.json"
         metrics = scores(path,result,pair["sampler"])

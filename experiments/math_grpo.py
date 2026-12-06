@@ -315,6 +315,8 @@ def main():
     parser.add_argument("--instruction-dev-only", action="store_true", help="Three-domain selection for the math/code control")
     parser.add_argument("--ordered-mix", type=Path, help="Manifest-verified, prebatched three-task training pool")
     parser.add_argument("--save-paired", action="store_true", help="Also save training states at intermediate evaluation steps")
+    parser.add_argument("--candidate-ttl", type=positive_int, default=86400,
+                        help="Temporary checkpoint lifetime in seconds while evaluations run")
     args = parser.parse_args()
     if args.ordered_mix and not (args.shuffle_three_tasks and args.full_pool):
         parser.error("--ordered-mix requires the full three-task mixture")
@@ -506,8 +508,8 @@ def main():
         if best is None or checkpoint_rank(candidate) > checkpoint_rank(best):
             if existing_paths is None:
                 tag = f"{args.output.name}-best-{updates}"
-                existing_paths = (client.save_state(name=tag, ttl_seconds=86400).result().path,
-                                  client.save_weights_for_sampler(name=tag, ttl_seconds=86400).result().path)
+                existing_paths = (client.save_state(name=tag, ttl_seconds=args.candidate_ttl).result().path,
+                                  client.save_weights_for_sampler(name=tag, ttl_seconds=args.candidate_ttl).result().path)
             best = {**candidate, "state_path": existing_paths[0], "checkpoint_path": existing_paths[1]}
             write_json(args.output / "best_checkpoint.json", best)
         dev_history.append(candidate)
@@ -561,12 +563,12 @@ def main():
             scheduled = args.save_every and schedule_step % args.save_every == 0
             if (scheduled or updates in args.save_at_step) and start + args.batch_size < len(selected):
                 sampler = client.save_weights_for_sampler(
-                    name=f"{args.output.name}-step-{updates}", ttl_seconds=86400,
+                    name=f"{args.output.name}-step-{updates}", ttl_seconds=args.candidate_ttl,
                 ).result().path
                 record = {"step": updates, "sampler": sampler}
                 if args.save_paired:
                     record["state"] = client.save_state(name=f"{args.output.name}-step-{updates}",
-                                                        ttl_seconds=86400).result().path
+                                                        ttl_seconds=args.candidate_ttl).result().path
                 snapshots.append(record)
                 write_json(args.output / "intermediate_samplers.json", snapshots)
         totals.update(stats)
@@ -592,12 +594,12 @@ def main():
         if best and best["step"] == updates:
             state, sampler = best["state_path"], best["checkpoint_path"]
         else:
-            state = client.save_state(name=tag, ttl_seconds=86400).result().path
-            sampler = client.save_weights_for_sampler(name=tag, ttl_seconds=86400).result().path
+            state = client.save_state(name=tag, ttl_seconds=args.candidate_ttl).result().path
+            sampler = client.save_weights_for_sampler(name=tag, ttl_seconds=args.candidate_ttl).result().path
         write_json(args.output / "checkpoint_info.json", {
             "stage": f"{task}_grpo", "base_model": MODEL, "renderer_name": RENDERER,
             "state_path": state, "checkpoint_path": sampler, "resumed_from": state_path,
-            "published": False, "checkpoint_ttl_seconds": 86400,
+            "published": False, "checkpoint_ttl_seconds": args.candidate_ttl,
             "training": {**settings, "steps": updates, "lora_rank": client.get_info().lora_rank,
                          "optimizer_reset": not args.continue_from}, "trained_example_ids": trained_ids,
             "previous_prompt_ids": settings.get("previous_prompt_ids", []),
