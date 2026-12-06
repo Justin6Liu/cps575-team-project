@@ -26,6 +26,8 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 | [Three-task mix, final](experiments/full_mix_results/step-158.json) | Parent | 633 | 158/158 | — | 82.75 | 83.00 | 77.82 | 81.19 |
 | [Weighted continuation, best mean](experiments/weighted_mix_results/step-12.json) | Mix 158 | 192 | 12/48 | — | 83.65 | 83.00 | 76.65 | 81.10 |
 | [Weighted continuation, final](experiments/weighted_mix_results/step-48.json) | Mix 158 | 192 | 48/48 | — | 82.39 | 83.60 | 76.65 | 80.88 |
+| [Balanced continuation, best mean](experiments/balanced_mix_results/step-36.json) | Mix 158 | 288 | 36/72 | — | 85.14 | 86.00 | 77.43 | 82.86 |
+| [Balanced continuation, final](experiments/balanced_mix_results/step-72.json) | Mix 158 | 288 | 72/72 | — | 83.90 | 85.80 | 77.43 | 82.38 |
 
 [Public score curves by training step](experiments/full_mix_results/public-metrics.png). The mean is plotted only at checkpoints evaluated on all three benchmarks.
 
