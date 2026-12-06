@@ -29,6 +29,8 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 | [Balanced continuation, best mean](experiments/balanced_mix_results/step-36.json) | Mix 158 | 288 | 36/72 | — | 85.14 | 86.00 | 77.43 | 82.86 |
 | [Balanced continuation, final](experiments/balanced_mix_results/step-72.json) | Mix 158 | 288 | 72/72 | — | 83.90 | 85.80 | 77.43 | 82.38 |
 
+After the balanced run, screening additional training-source prompts yielded 332 math, 96 OpenCodeInstruct and 96 AllenAI instruction candidates outside the 288-prompt cohort. These are verified lower bounds. The local candidate files are in `runs/grpo_stock_after_balanced/`.
+
 [Balanced and math-weighted continuation curves](experiments/balanced_mix_results/public-metrics.png)
 
 [Public score curves by training step](experiments/full_mix_results/public-metrics.png). The mean is plotted only at checkpoints evaluated on all three benchmarks.
