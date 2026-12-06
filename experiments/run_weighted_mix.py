@@ -1,5 +1,5 @@
 """Continue from mix step 158 and retain paired best-mean and latest checkpoints."""
-import json
+import argparse
 import os
 from pathlib import Path
 import subprocess
@@ -25,22 +25,30 @@ def retain(rest, pair):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--balanced", action="store_true", help="Use the 288-prompt equal-task continuation")
+    args = parser.parse_args()
+    if args.balanced:
+        from experiments.prepare_balanced_mix import BALANCED_ROOT, BALANCED_OUT
+        root, out, groups, title = BALANCED_ROOT, BALANCED_OUT, 288, "Balanced continuation"
+    else:
+        root, out, groups, title = ROOT, OUT, 192, "Weighted continuation"
     load_dotenv()
     if sys.platform == "darwin":
         os.environ["MBPP_PYTHON_ROOT"] = sys.base_prefix
         os.environ["PATH"] = str(Path("experiments/macos-bin").resolve()) + os.pathsep + os.environ["PATH"]
     if not tested_code("def inc(x): return x+1", ["assert inc(1)==2"]):
         raise RuntimeError("Isolated code verifier unavailable")
-    run = ROOT/"continuation"
+    run = root/"continuation"
     start = read(Path("runs/full_mix/mixed/checkpoint_info.json"))
     if not (run/"checkpoint_info.json").exists():
         subprocess.run([sys.executable,"-u","-m","experiments.math_grpo","train","--full-pool",
                         "--mixed","--shuffle-three-tasks","--instruction-partial","--instruction-data",str(INSTRUCTION),
-                        "--code-data",str(CODE),"--ordered-mix",str(OUT),"--truncation-penalty","0.1",
+                        "--code-data",str(CODE),"--ordered-mix",str(out),"--truncation-penalty","0.1",
                         "--seed",str(SEED),"--state",start["state_path"],"--sampler",start["checkpoint_path"],
                         "--save-every","12","--save-paired","--output",str(run)],check=True)
     summary = read(run/"summary.json")
-    if summary["groups"] != 192:
+    if summary["groups"] != groups:
         raise RuntimeError("Training did not process the intended cohort")
     end = read(run/"checkpoint_info.json")
     latest = dict(step=summary["updates"],state=end["state_path"],sampler=end["checkpoint_path"])
@@ -53,19 +61,19 @@ def main():
     for step, pair in sorted(pairs.items()):
         result = dict(checkpoint_path=pair["sampler"],base_model=MODEL,settings=parent["settings"])
         for task in BENCHMARKS:
-            section = evaluate(ROOT/"evaluated"/str(step)/(task+".json"),task,pair["sampler"],
-                               root=ROOT,budget=20,training_usd=segment_cost(summary))
+            section = evaluate(root/"evaluated"/str(step)/(task+".json"),task,pair["sampler"],
+                               root=root,budget=20,training_usd=segment_cost(summary))
             result[task] = {k:section[k] for k in ("metrics","samples")}
-        path = OUT/f"step-{step}.json"
+        path = out/f"step-{step}.json"
         metrics = scores(path,result,pair["sampler"])
         write_json(path,result)
         history.append(dict(**pair,**metrics,mean=sum(metrics.values())/len(metrics)))
     best = max(history,key=lambda x:x["mean"])
     if best["step"] != latest["step"]:
         retain(rest,best)
-    write_json(OUT/"selection.json", dict(best=best, latest=history[-1], history=history,
+    write_json(out/"selection.json", dict(best=best, latest=history[-1], history=history,
                training_usd=segment_cost(summary), evaluation_usd=sum(read(p)["cost_usd"]
-               for p in (ROOT/"evaluated").glob("*/*.json"))))
+               for p in (root/"evaluated").glob("*/*.json"))))
     # Other pairs were created with a one-day TTL and expire automatically.
     log = Path("EXPERIMENTS.md")
     doc = log.read_text()
@@ -78,8 +86,8 @@ def main():
             if step == best["step"] == latest["step"]:
                 label = "best mean and final"
             fields = " | ".join(f"{100*row[k]:.2f}" for k in (*BENCHMARKS,"mean"))
-            lines.append(f"| [Weighted continuation, {label}]({OUT}/step-{step}.json) | Mix 158 | 192 | {step}/{latest['step']} | — | {fields} |")
-    if "| [Weighted continuation," not in doc:
+            lines.append(f"| [{title}, {label}]({out}/step-{step}.json) | Mix 158 | {groups} | {step}/{latest['step']} | — | {fields} |")
+    if f"| [{title}," not in doc:
         log.write_text(doc[:pos]+"\n"+"\n".join(lines)+doc[pos:])
 
 

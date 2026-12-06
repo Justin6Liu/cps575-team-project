@@ -1,0 +1,10 @@
+{
+  "seed": 27186,
+  "math": 96,
+  "code": 96,
+  "instruction": 96,
+  "previous_manifest_sha256": "2501610fd1b8b7bcd377694c5ae70123634f41191904ccfc5fa42bc237716518",
+  "files": {
+    "train.jsonl": "3d18927498a616858301cdc2cb6180641897943649639e08d5528005835db639"
+  }
+}
