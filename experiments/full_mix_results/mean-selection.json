@@ -1,0 +1,191 @@
+{
+  "winner": {
+    "step": 152,
+    "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-152",
+    "ifeval": 0.8507487909856957,
+    "math500": 0.842,
+    "mbpp": 0.77431906614786,
+    "mean": 0.8223559523778518
+  },
+  "best_trained": {
+    "step": 152,
+    "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-152",
+    "ifeval": 0.8507487909856957,
+    "math500": 0.842,
+    "mbpp": 0.77431906614786,
+    "mean": 0.8223559523778518
+  },
+  "history": [
+    {
+      "step": 0,
+      "checkpoint_path": "tinker://224d0f1f-0c12-55db-b8c1-7c7a32ea08b5:train:0/sampler_weights/finish-math-27183",
+      "ifeval": 0.8325138410528509,
+      "math500": 0.85,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8163502686777986
+    },
+    {
+      "step": 8,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-8",
+      "ifeval": 0.8245455391694039,
+      "math500": 0.854,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8150275013833163
+    },
+    {
+      "step": 16,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-16",
+      "ifeval": 0.8224222839842729,
+      "math500": 0.854,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8143197496549393
+    },
+    {
+      "step": 24,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-24",
+      "ifeval": 0.8222350031250415,
+      "math500": 0.846,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8128876728964146
+    },
+    {
+      "step": 32,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-32",
+      "ifeval": 0.8297162639574107,
+      "math500": 0.842,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.814048093173871
+    },
+    {
+      "step": 40,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-40",
+      "ifeval": 0.8097702983638967,
+      "math500": 0.832,
+      "mbpp": 0.7587548638132295,
+      "mean": 0.800175054059042
+    },
+    {
+      "step": 48,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-48",
+      "ifeval": 0.8233215645598124,
+      "math500": 0.836,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8086195098467858
+    },
+    {
+      "step": 56,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-56",
+      "ifeval": 0.8100949923979486,
+      "math500": 0.838,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8048773191261644
+    },
+    {
+      "step": 64,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-64",
+      "ifeval": 0.8166271049703675,
+      "math500": 0.828,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.803721356650304
+    },
+    {
+      "step": 72,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-72",
+      "ifeval": 0.8151283040111349,
+      "math500": 0.826,
+      "mbpp": 0.7626459143968871,
+      "mean": 0.8012580728026739
+    },
+    {
+      "step": 80,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-80",
+      "ifeval": 0.8160026507444691,
+      "math500": 0.832,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8048465385750045
+    },
+    {
+      "step": 88,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-88",
+      "ifeval": 0.8187752939977039,
+      "math500": 0.834,
+      "mbpp": 0.77431906614786,
+      "mean": 0.8090314533818547
+    },
+    {
+      "step": 96,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-96",
+      "ifeval": 0.8186129469806779,
+      "math500": 0.834,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8063833039870741
+    },
+    {
+      "step": 104,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-104",
+      "ifeval": 0.8306155445329503,
+      "math500": 0.838,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8130145200323842
+    },
+    {
+      "step": 112,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-112",
+      "ifeval": 0.8272932485804332,
+      "math500": 0.844,
+      "mbpp": 0.7782101167315175,
+      "mean": 0.8165011217706502
+    },
+    {
+      "step": 120,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-120",
+      "ifeval": 0.8160275845866745,
+      "math500": 0.836,
+      "mbpp": 0.754863813229572,
+      "mean": 0.8022971326054155
+    },
+    {
+      "step": 128,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-128",
+      "ifeval": 0.83431240220393,
+      "math500": 0.836,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8135801392560441
+    },
+    {
+      "step": 136,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-136",
+      "ifeval": 0.83431240220393,
+      "math500": 0.848,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8175801392560441
+    },
+    {
+      "step": 144,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-144",
+      "ifeval": 0.8466147599480489,
+      "math500": 0.844,
+      "mbpp": 0.77431906614786,
+      "mean": 0.8216446086986363
+    },
+    {
+      "step": 152,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-152",
+      "ifeval": 0.8507487909856957,
+      "math500": 0.842,
+      "mbpp": 0.77431906614786,
+      "mean": 0.8223559523778518
+    },
+    {
+      "step": 158,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed",
+      "ifeval": 0.8274805294396645,
+      "math500": 0.83,
+      "mbpp": 0.7782101167315175,
+      "mean": 0.8118968820570607
+    }
+  ],
+  "groups": 633,
+  "training_usd": 16.73263323,
+  "evaluation_usd": 13.560593505000002
+}

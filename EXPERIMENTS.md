@@ -10,7 +10,7 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 
 ## Current GRPO results
 
-**The three-task mix reached 82.24% mean at step 152**, up from 81.64% for the shared parent, `finish-math-27183`. On the same public benchmarks, IFEval rose from 83.25% to 85.07%, code passed two more MBPP problems (197 → 199), and math solved four fewer MATH-500 problems (425 → 421). At the final step, IFEval fell to 82.75%.
+**The highest three-task mean was 82.24% at step 152**, compared with 81.64% at step 0. The final checkpoint at step 158 scored 81.19%. All 20 trained checkpoints received the same three public evaluations.
 
 | Run and public evaluation | Training start | Prompts | Evaluated / final step | Dev correct | IFEval | MATH-500 | MBPP | Mean |
 |---|---|---:|---|---|---:|---:|---:|---:|
@@ -22,8 +22,8 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 | [Instruction only, strict binary](experiments/constraint_grpo_results/binary-final-ifeval.json) | Parent | 192 | Final 48/48 | — | 82.20 | — | — | — |
 | [Instruction only, partial reward](experiments/constraint_grpo_results/partial-best.json) | Parent | 192 | IFEval best 48/48 | — | 83.34 | 84.00 | 76.26 | 81.20 |
 | [Math + code binary](experiments/grpo_matched_results/mixed-binary.json) | Parent | 249 + 192 | Dev best 52/112 | Math 43/48, code 24/32 | 82.00 | 86.00 | 76.65 | 81.55 |
-| [Three-task mix, IFEval peak](experiments/full_mix_results/best-trained.json) | Parent | 633 | IFEval best trained 152/158 | — | 85.07 | 84.20 | 77.43 | 82.24 |
-| [Three-task mix, final](experiments/full_mix_results/step-158.json) | Parent | 633 | Final 158/158 | — | 82.75 | 83.00 | 77.82 | 81.19 |
+| [Three-task mix, best trained mean](experiments/full_mix_results/step-152.json) | Parent | 633 | 152/158 | — | 85.07 | 84.20 | 77.43 | 82.24 |
+| [Three-task mix, final](experiments/full_mix_results/step-158.json) | Parent | 633 | 158/158 | — | 82.75 | 83.00 | 77.82 | 81.19 |
 
 [Public score curves by training step](experiments/full_mix_results/public-metrics.png). The mean is plotted only at checkpoints evaluated on all three benchmarks.
 
@@ -33,7 +33,7 @@ Scores are percentages. Each row links to the evaluation of those exact weights.
 
 One shuffled epoch (seed 27185) combined all 192 instruction prompts from the training split of AI2’s [IF_multi_constraints_upto5](https://huggingface.co/datasets/allenai/IF_multi_constraints_upto5), 249 competition math problems and 192 OpenCodeInstruct problems from the single-task runs. The partial instruction reward averaged strict and loose scores at both prompt and constraint level. Math awarded 1 for an equivalent answer and penalized a capped response without an answer by 0.1 when another response to that problem was correct. Code awarded 1 for passing all tests. [Training runner](experiments/run_full_mix.py) · [Instruction reward](experiments/constraint_grpo.py)
 
-Each batch used up to eight prompts, eight rollouts per prompt and two updates when rewards varied. All 633 prompts were processed in 158 updates. The initial evaluation measured IFEval at 20 trained checkpoints and all three tasks at its IFEval peak, step 152. Three-task selection uses the unrounded arithmetic mean of IFEval, MATH-500 and MBPP, including the parent at step 0. Seven of the 20 trained candidates have full evaluations (steps 8, 16, 24, 32, 40, 152 and 158). Step 152 leads those seven with an 82.24% mean. The remaining 13 await math and code evaluation. Estimated cumulative cost after backfill is $23.41. Estimated cost was $16.73 for training and $3.59 for evaluation ($20.33 before component rounding). [Checkpoint scores and token-based cost](experiments/full_mix_results/history.json)
+Each batch used up to eight prompts, eight rollouts per prompt and two updates when rewards varied. All 633 prompts were processed in 158 updates. The initial evaluation measured IFEval at 20 trained checkpoints and all three tasks at its IFEval peak, step 152. Three-task selection uses the unrounded arithmetic mean of IFEval, MATH-500 and MBPP, including the parent at step 0. The completed sweep cost an estimated $16.73 for training and $13.56 for evaluation ($30.29 total). [All checkpoint means and costs](experiments/full_mix_results/mean-selection.json)
 
 Add completed GRPO comparisons to the table and commit the linked evaluation artifacts with their results.
 
