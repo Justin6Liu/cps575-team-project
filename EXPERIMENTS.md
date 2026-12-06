@@ -15,6 +15,8 @@ Parent denotes `finish-math-27183`. Prompt counts refer to the full training coh
 | Run and public evaluation | Training start | Prompts | Evaluated / final step | Dev | IFEval | MATH-500 | MBPP | Mean |
 |---|---|---:|---|---|---:|---:|---:|---:|
 | [Published baseline](experiments/repair/math/results.json) | — | — | Baseline 0 | Math 36/48, code 20/32 | 83.25 | 85.00 | 76.65 | 81.64 |
+| [Three-task mix, best trained](experiments/full_mix_results/best-trained.json) | Parent | 633 | IFEval best trained 152/158 | — | 85.07 | 84.20 | 77.43 | 82.24 |
+| [Three-task mix, final](experiments/full_mix_results/final-ifeval.json) | Parent | 633 | Final 158/158 | — | 82.75 | — | — | — |
 | [AllenAI parent rerun](experiments/constraint_grpo_results/parent-ifeval.json) | Parent | — | Baseline 0 | — | 83.25 | — | — | — |
 | [AllenAI strict binary best](experiments/constraint_grpo_results/binary-best.json) | Parent | 192 | IFEval best 0/48 | — | 83.25 | 85.00 | 76.65 | 81.64 |
 | [AllenAI strict binary final](experiments/constraint_grpo_results/binary-final-ifeval.json) | Parent | 192 | Final 48/48 | — | 82.20 | — | — | — |

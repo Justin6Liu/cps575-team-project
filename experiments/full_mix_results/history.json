@@ -1,0 +1,108 @@
+{
+  "parent": 0.8325138410528509,
+  "history": [
+    {
+      "step": 8,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-8",
+      "ifeval": 0.8245455391694039
+    },
+    {
+      "step": 16,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-16",
+      "ifeval": 0.8224222839842729
+    },
+    {
+      "step": 24,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-24",
+      "ifeval": 0.8222350031250415
+    },
+    {
+      "step": 32,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-32",
+      "ifeval": 0.8297162639574107
+    },
+    {
+      "step": 40,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-40",
+      "ifeval": 0.8097702983638967
+    },
+    {
+      "step": 48,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-48",
+      "ifeval": 0.8233215645598124
+    },
+    {
+      "step": 56,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-56",
+      "ifeval": 0.8100949923979486
+    },
+    {
+      "step": 64,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-64",
+      "ifeval": 0.8166271049703675
+    },
+    {
+      "step": 72,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-72",
+      "ifeval": 0.8151283040111349
+    },
+    {
+      "step": 80,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-80",
+      "ifeval": 0.8160026507444691
+    },
+    {
+      "step": 88,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-88",
+      "ifeval": 0.8187752939977039
+    },
+    {
+      "step": 96,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-96",
+      "ifeval": 0.8186129469806779
+    },
+    {
+      "step": 104,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-104",
+      "ifeval": 0.8306155445329503
+    },
+    {
+      "step": 112,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-112",
+      "ifeval": 0.8272932485804332
+    },
+    {
+      "step": 120,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-120",
+      "ifeval": 0.8160275845866745
+    },
+    {
+      "step": 128,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-128",
+      "ifeval": 0.83431240220393
+    },
+    {
+      "step": 136,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-136",
+      "ifeval": 0.83431240220393
+    },
+    {
+      "step": 144,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-144",
+      "ifeval": 0.8466147599480489
+    },
+    {
+      "step": 152,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed-step-152",
+      "ifeval": 0.8507487909856957
+    },
+    {
+      "step": 158,
+      "checkpoint_path": "tinker://d7a0e438-5292-5b8f-bfd8-0282aa444e43:train:0/sampler_weights/mixed",
+      "ifeval": 0.8274805294396645
+    }
+  ],
+  "groups": 633,
+  "training_usd": 16.73263323,
+  "evaluation_usd": 3.594025947
+}
