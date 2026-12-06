@@ -1,0 +1,9 @@
+{
+  "seed": 27186,
+  "math": 96,
+  "code": 96,
+  "instruction": 96,
+  "files": {
+    "train.jsonl": "741c253255c9d8e199075bd7801ae974e68706d11ce4557dce82797787b3660f"
+  }
+}

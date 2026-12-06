@@ -1,4 +1,4 @@
-"""Continue from mix step 158 and retain paired best-mean and latest checkpoints."""
+"""Continue from a selected mixed-task checkpoint and retain paired best-mean and latest checkpoints."""
 import argparse
 import os
 from pathlib import Path
@@ -26,9 +26,22 @@ def retain(rest, pair):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--balanced", action="store_true", help="Use the 288-prompt equal-task continuation")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--from-balanced-final", action="store_true", help="Use fresh balanced prompts from the step-72 parent")
+    modes.add_argument("--balanced", action="store_true", help="Use the 288-prompt equal-task continuation")
     args = parser.parse_args()
-    if args.balanced:
+    parent_eval = Path("experiments/full_mix_results/step-158.json")
+    parent_label = "Mix 158"
+    start = read(Path("runs/full_mix/mixed/checkpoint_info.json"))
+    if args.from_balanced_final:
+        root, out = Path("runs/balanced_round2"), Path("experiments/balanced_round2_results")
+        groups, title, parent_label = 288, "Fresh balanced continuation", "Balanced 72"
+        prior = read(Path("experiments/balanced_mix_results/selection.json"))["latest"]
+        parent_eval = Path("experiments/balanced_mix_results/step-72.json")
+        if prior["step"] != 72 or prior["sampler"] != read(parent_eval)["checkpoint_path"]:
+            raise ValueError("Expected the evaluated step-72 parent")
+        start = {"state_path":prior["state"], "checkpoint_path":prior["sampler"]}
+    elif args.balanced:
         from experiments.prepare_balanced_mix import BALANCED_ROOT, BALANCED_OUT
         root, out, groups, title = BALANCED_ROOT, BALANCED_OUT, 288, "Balanced continuation"
     else:
@@ -40,7 +53,6 @@ def main():
     if not tested_code("def inc(x): return x+1", ["assert inc(1)==2"]):
         raise RuntimeError("Isolated code verifier unavailable")
     run = root/"continuation"
-    start = read(Path("runs/full_mix/mixed/checkpoint_info.json"))
     if not (run/"checkpoint_info.json").exists():
         subprocess.run([sys.executable,"-u","-m","experiments.math_grpo","train","--full-pool",
                         "--mixed","--shuffle-three-tasks","--instruction-partial","--instruction-data",str(INSTRUCTION),
@@ -56,7 +68,7 @@ def main():
     retain(rest, latest)
     pairs = {p["step"]:p for p in read(run/"intermediate_samplers.json")}
     pairs[latest["step"]] = latest
-    parent = read(Path("experiments/full_mix_results/step-158.json"))
+    parent = read(parent_eval)
     history = []
     for step, pair in sorted(pairs.items()):
         result = dict(checkpoint_path=pair["sampler"],base_model=MODEL,settings=parent["settings"])
@@ -86,7 +98,7 @@ def main():
             if step == best["step"] == latest["step"]:
                 label = "best mean and final"
             fields = " | ".join(f"{100*row[k]:.2f}" for k in (*BENCHMARKS,"mean"))
-            lines.append(f"| [{title}, {label}]({out}/step-{step}.json) | Mix 158 | {groups} | {step}/{latest['step']} | — | {fields} |")
+            lines.append(f"| [{title}, {label}]({out}/step-{step}.json) | {parent_label} | {groups} | {step}/{latest['step']} | — | {fields} |")
     if f"| [{title}," not in doc:
         log.write_text(doc[:pos]+"\n"+"\n".join(lines)+doc[pos:])
 
