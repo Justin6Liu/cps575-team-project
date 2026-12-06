@@ -16,6 +16,7 @@ SOURCES = {
     "code": "nvidia/OpenCodeInstruct",
 }
 ADDITIONAL_TRAINING_SOURCES = {
+    "code": {"KodCode/KodCode-Light-RL-10K"},
     "math": {"DigitalLearningGmbH/MATH-lighteval"},
     "instruction": {"HuggingFaceH4/no_robots", "allenai/IF_sft_data_verified"},
 }
