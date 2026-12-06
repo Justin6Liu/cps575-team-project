@@ -10,18 +10,29 @@ The [81.43% submission](submissions/private-81.43/submission.json) and the [81.3
 
 ## Current GRPO results
 
-The matched runs below select checkpoints on development accuracy. The natural-instruction comparison also evaluates the final trained weights. The earlier pilots report fixed training steps. Scores are percentages, and the mean gives each public benchmark equal weight.
+Parent denotes `finish-math-27183`. Prompt counts refer to the full training cohort for each run. Steps show the publicly evaluated checkpoint and the last training step. The math pilot continuations report cumulative prompts and steps across both stages. Dev is the number correct at the evaluated step. Public scores are percentages, and the mean weights the three benchmarks equally.
 
-After each completed experiment, update this log and commit the result together with its evaluation artifact. Record the starting checkpoint, training source and prompt count, reward, selection rule, evaluated step, final step, and public scores. For a partially evaluated run, record which evaluations finished and add the remaining scores when available.
+| Run and public evaluation | Training start | Prompts | Evaluated / final step | Dev | IFEval | MATH-500 | MBPP | Mean |
+|---|---|---:|---|---|---:|---:|---:|---:|
+| [Published baseline](experiments/repair/math/results.json) | — | — | Baseline 0 | Math 36/48, code 20/32 | 83.25 | 85.00 | 76.65 | 81.64 |
+| [Natural instruction baseline, binary rerun](experiments/natural_instruction_results/binary-best_full_eval.json) · [partial rerun](experiments/natural_instruction_results/partial-best_full_eval.json) | Parent | 192 | Dev best 0/48 | 34/48 | 83.18 | 85.00 | 76.65 | 81.61 |
+| [Natural instruction binary](experiments/natural_instruction_results/binary-final_full_eval.json) | Parent | 192 | Final 48/48 | 31/48 | 83.12 | 85.20 | 76.26 | 81.53 |
+| [Natural instruction partial](experiments/natural_instruction_results/partial-final_full_eval.json) | Parent | 192 | Final 48/48 | 31/48 | 83.06 | 83.40 | 75.49 | 80.65 |
+| [Word operations binary](experiments/instruction_grpo_results/instruction-binary.json) | Parent | 192 | Dev best 18/44 | 41/48 | 81.74 | 85.20 | 76.26 | 81.07 |
+| [Word operations partial](experiments/instruction_grpo_results/instruction-partial.json) | Parent | 192 | Dev best 12/44 | 40/48 | 82.70 | 84.60 | 75.88 | 81.06 |
+| [Math binary](experiments/grpo_matched_results/math-binary.json) | Parent | 249 | Dev best 48/62 | 42/48 | 83.49 | 84.40 | 76.26 | 81.39 |
+| [Math truncation penalty](experiments/grpo_matched_results/math-penalty.json) | Parent | 249 | Dev best 36/62 | 42/48 | 79.22 | 85.60 | 75.88 | 80.23 |
+| [Code binary](experiments/grpo_matched_results/code-binary.json) | Parent | 192 | Dev best 24/48 | 22/32 | 82.39 | 83.40 | 77.43 | 81.08 |
+| [Code partial](experiments/grpo_matched_results/code-partial.json) | Parent | 192 | Dev best 20/48 | 22/32 | 81.34 | 84.00 | 76.65 | 80.67 |
+| [Math + code binary](experiments/grpo_matched_results/mixed-binary.json) | Parent | 249 + 192 | Dev best 52/112 | Math 43/48, code 24/32 | 82.00 | 86.00 | 76.65 | 81.55 |
+| [Math binary pilot](experiments/math_grpo_results/binary-96.json) | Parent | 96 | Fixed 24/24 | 39/48 | 82.07 | 84.00 | 77.43 | 81.17 |
+| [Math binary continuation](experiments/math_grpo_results/binary-249.json) | Math binary pilot, step 24 | 249 | Fixed 62/62 | 38/48 | 81.51 | 84.20 | 77.04 | 80.92 |
+| [Math penalty pilot](experiments/math_grpo_results/gated-cap-96.json) | Parent | 96 | Fixed 24/24 | 41/48 | 82.41 | 86.00 | 75.88 | 81.43 |
+| [Math penalty continuation](experiments/math_grpo_results/gated-cap-249.json) | Math penalty pilot, step 24 | 249 | Fixed 62/62 | 40/48 | 80.45 | 85.60 | 76.26 | 80.77 |
+| [Code binary pilot](experiments/code_grpo_results/code-48.json) | Math penalty pilot, step 24 | 48 | Fixed 12/12 | 22/32 | 81.34 | 84.00 | 76.26 | 80.54 |
+| [Code partial pilot](experiments/code_grpo_results/partial-48.json) | Math penalty pilot, step 24 | 48 | Fixed 12/12 | 25/32 | 81.58 | 85.00 | 75.10 | 80.56 |
 
-| Run | Selected / final step | Best dev correct | IFEval | MATH-500 | MBPP | Mean |
-|---|---:|---|---:|---:|---:|---:|
-| Shared parent | 0 | Math 36/48, code 20/32 | 83.25 | 85.00 | 76.65 | 81.64 |
-| [Math binary](experiments/grpo_matched_results/math-binary.json) | 48 / 62 | 42/48 | 83.49 | 84.40 | 76.26 | 81.39 |
-| [Math penalty](experiments/grpo_matched_results/math-penalty.json) | 36 / 62 | 42/48 | 79.22 | 85.60 | 75.88 | 80.23 |
-| [Code binary](experiments/grpo_matched_results/code-binary.json) | 24 / 48 | 22/32 | 82.39 | 83.40 | 77.43 | 81.08 |
-| [Code partial](experiments/grpo_matched_results/code-partial.json) | 20 / 48 | 22/32 | 81.34 | 84.00 | 76.65 | 80.67 |
-| [Mixed binary](experiments/grpo_matched_results/mixed-binary.json) | 52 / 112 | Math 43/48, code 24/32 | 82.00 | 86.00 | 76.65 | 81.55 |
+Add each completed GRPO evaluation to this table and commit its result artifact. Include the starting checkpoint, source and reward, training prompt count, checkpoint selection rule, evaluated and final steps, and public scores.
 
 The mixed run gained five MATH-500 solves (425 to 430) and held MBPP at 197/257. IFEval fell from 83.25% to 82.00%, leaving the mean 0.08 percentage points below the parent using unrounded scores. Code-only binary training gained two MBPP solves. Each arm used one seed.
 
@@ -29,10 +40,7 @@ The mixed run gained five MATH-500 solves (425 to 430) and held MBPP at 197/257.
 
 Both arms trained on the same 192 word-operation prompts derived from No Robots passages and reached 44 optimizer updates. Public scores use the strict development winner from each arm.
 
-| Reward | Selected step | Instruction dev (start / best / last, of 48) | IFEval | MATH-500 | MBPP | Mean |
-|---|---:|---|---:|---:|---:|---:|
-| [Binary](experiments/instruction_grpo_results/instruction-binary.json) | 18 | 34 / 41 / 34 | 81.74 | 85.20 | 76.26 | 81.07 |
-| [Partial](experiments/instruction_grpo_results/instruction-partial.json) | 12 | 34 / 40 / 37 | 82.70 | 84.60 | 75.88 | 81.06 |
+Both started at 34/48 on instruction development. Binary finished at 34/48 and partial finished at 37/48.
 
 Binary won the prespecified development comparison by one prompt. Both public IFEval scores fell below the parent's 83.25%. Both three-task arms logged two updates before Tinker closed their clients at the free checkpoint storage limit. The three-domain-selected two-task control had not started at that point.
 
@@ -43,12 +51,6 @@ The paired runs use 192 original No Robots requests, 24 each from open QA, close
 The paired runs use deterministic format rewards. Passing all listed checks earns 1. Otherwise binary earns 0 and partial earns 0.2 times the fraction passed. The lowercase checker measures letter case; it does not independently identify the language. On the same 256 sampled responses, 199 passed all checks and 46 received partial credit. Both rewards had within-question variation on 15/32 questions. Partial credit distinguished different failures on two of these questions. A review of two format-passing responses per category found a quote-extraction answer that repeated the template without extracting any quotes, and a breaking-news rewrite that introduced unrelated events. These scores measure the added constraints. Each arm uses the original 48 development requests to select its sampler before the public evaluation. [Probe results](experiments/natural_instruction_results/rule-probe.json) · [Paired runner](experiments/run_natural_instruction.py)
 
 Both arms started from `finish-math-27183`, sampled eight answers per prompt, and completed 48 updates. Development selection retained step 0 in both runs. The two step-0 public evaluations loaded the same sampler. The step-48 evaluations loaded the binary and partial training outputs separately.
-
-| Publicly evaluated weights | Step | Instruction dev | IFEval | MATH-500 | MBPP | Mean |
-|---|---:|---:|---:|---:|---:|---:|
-| Shared parent ([binary rerun](experiments/natural_instruction_results/binary-best_full_eval.json), [partial rerun](experiments/natural_instruction_results/partial-best_full_eval.json)) | 0 | 34/48 | 83.18 | 85.00 | 76.65 | 81.61 |
-| [Binary final](experiments/natural_instruction_results/binary-final_full_eval.json) | 48 | 31/48 | 83.12 | 85.20 | 76.26 | 81.53 |
-| [Partial final](experiments/natural_instruction_results/partial-final_full_eval.json) | 48 | 31/48 | 83.06 | 83.40 | 75.49 | 80.65 |
 
 Relative to the step-0 rerun, final IFEval moved by −0.05 points for binary and −0.11 for partial, computed before rounding. Of the 192 training prompts, 67 binary groups and 68 partial groups had variation in rollout reward. Among checkpoints after step 0, binary reached at most 33/48 on development and partial reached 32/48. Public scores are available at steps 0 and 48 only. [Binary dev history](experiments/natural_instruction_results/binary-dev_history.json) · [Partial dev history](experiments/natural_instruction_results/partial-dev_history.json)
 
@@ -100,15 +102,6 @@ selected model's three public scores in `best_full_eval.json` under
 ### Earlier GRPO pilots at fixed steps
 
 The math pilots started from `finish-math-27183`. For each reward, the 249-prompt result continues its 96-prompt run with 153 additional prompts. The code pilots started from the math penalty checkpoint at step 24 (81.43% mean). Each code arm trained on 48 of the 64 prepared OpenCodeInstruct prompts. Steps in the table are cumulative within each math run and counted from the code start for each code arm.
-
-| Training source and reward | Prompts trained | Evaluated step | IFEval | MATH-500 | MBPP | Mean |
-|---|---:|---:|---:|---:|---:|---:|
-| [Math binary](experiments/math_grpo_results/binary-96.json) | 96 | 24 | 82.07 | 84.00 | 77.43 | 81.17 |
-| [Math binary](experiments/math_grpo_results/binary-249.json) | 249 | 62 | 81.51 | 84.20 | 77.04 | 80.92 |
-| [Math gated truncation penalty](experiments/math_grpo_results/gated-cap-96.json) | 96 | 24 | 82.41 | 86.00 | 75.88 | 81.43 |
-| [Math gated truncation penalty](experiments/math_grpo_results/gated-cap-249.json) | 249 | 62 | 80.45 | 85.60 | 76.26 | 80.77 |
-| [Code binary](experiments/code_grpo_results/code-48.json) | 48 | 12 | 81.34 | 84.00 | 76.26 | 80.54 |
-| [Code partial](experiments/code_grpo_results/partial-48.json) | 48 | 12 | 81.58 | 85.00 | 75.10 | 80.56 |
 
 ## Earlier supervised, distillation and reward experiments
 
