@@ -315,7 +315,7 @@ def main():
     args = parser.parse_args()
     if (args.instruction_partial or args.instruction_dev_only) and not args.instruction_data:
         parser.error("Instruction options require --instruction-data")
-    if args.instruction_data and (args.continue_from or (args.code_data and not args.mixed)):
+    if args.instruction_data and args.code_data and not args.mixed:
         parser.error("Use standalone instruction training or a fresh mixed run")
     if args.instruction_dev_only and not args.mixed:
         parser.error("Development-only instruction scoring requires mixed training")
@@ -424,7 +424,10 @@ def main():
                     "clip_eps", "learning_rate", "updates_per_batch", "renderer", "truncation_penalty"):
             if earlier.get(key, 0.0) != settings[key]:
                 parser.error(f"Prior run used different {key}; keep it fixed for continuation")
-        seen = set(earlier["prompt_ids"]) | set(prior.get("previous_prompt_ids", []))
+        processed = prior["token_usage"]["groups"]
+        if args.instruction_data and earlier.get("instruction_partial") != args.instruction_partial:
+            parser.error("Instruction reward must match the previous segment")
+        seen = set(earlier["prompt_ids"][:processed]) | set(prior.get("previous_prompt_ids", []))
         if len(seen) >= len(train) or not seen.issubset({row["id"] for row in train}):
             parser.error("Prior prompt list leaves no valid new training cohort")
         rows["train"] = [row for row in train if row["id"] not in seen]
@@ -531,7 +534,8 @@ def main():
                 client.optim_step(adam).result()
                 metrics.append(result.metrics)
                 updates += 1
-            scheduled = args.save_every and (updates - previous_steps) % args.save_every == 0
+            schedule_step = updates if args.instruction_data else updates - previous_steps
+            scheduled = args.save_every and schedule_step % args.save_every == 0
             if (scheduled or updates in args.save_at_step) and start + args.batch_size < len(selected):
                 sampler = client.save_weights_for_sampler(
                     name=f"{args.output.name}-step-{updates}", ttl_seconds=86400,

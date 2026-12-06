@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
 
 from inspect_ai.log import read_eval_log
 from evaluation import eval_code, eval_ifeval, eval_math
@@ -22,14 +23,16 @@ TASKS = {"ifeval": eval_ifeval.run, "math500": eval_math.run, "mbpp": eval_code.
 def training_cost():
     dollars = 0.
     for arm in ("binary", "partial"):
-        summary = ROOT / arm / "summary.json"
-        if not summary.exists():
-            dollars += 3.15
-            continue
-        values = json.loads(summary.read_text())
-        dollars += (0.30 * (values["input_tokens"] + values["reference_input_tokens"])
-                  + 0.807 * values["output_tokens"] + 1.463 * values["training_input_tokens"]) / 1e6
+        for segment in (ROOT/arm, ROOT/arm/"remainder"):
+            summary = segment/"summary.json"
+            if summary.exists():
+                dollars += segment_cost(json.loads(summary.read_text()))
     return dollars
+
+
+def segment_cost(values):
+    return (0.30 * (values["input_tokens"] + values["reference_input_tokens"])
+            + 0.807 * values["output_tokens"] + 1.463 * values["training_input_tokens"]) / 1e6
 
 
 def evaluate(path, task, sampler):
@@ -43,7 +46,7 @@ def evaluate(path, task, sampler):
     # All candidates use the same course prompts. Allow a margin over recorded input lengths.
     inputs = {"ifeval": 30000, "math500": 90000, "mbpp": 210000}[task]
     bound = (0.30 * inputs + 0.807 * count * MAX_TOKENS[task])/1e6
-    if training_cost() + spent + bound > 10:
+    if training_cost() + spent + bound > 15:
         raise RuntimeError("Remaining budget cannot cover this benchmark at its generation cap")
     log_dir = tempfile.mkdtemp(prefix="inspect-", dir=ROOT)
     args = argparse.Namespace(checkpoint_path=sampler, base_model=MODEL, renderer_name=RENDERER,
@@ -83,6 +86,19 @@ def main():
             checkpoints.update({r["step"]: r["sampler"] for r in json.loads(saved.read_text())})
         final = json.loads((run/"checkpoint_info.json").read_text())
         checkpoints[final["training"]["steps"]] = final["checkpoint_path"]
+        if json.loads((run/"summary.json").read_text())["groups"] < 192:
+            end = run/"remainder"
+            while not (end/"checkpoint_info.json").exists():
+                if (run/"resume_failed").exists():
+                    raise RuntimeError(f"{arm} training continuation failed")
+                time.sleep(10)
+            if final["training"]["steps"] % 8:
+                checkpoints.pop(final["training"]["steps"])
+            saved = end/"intermediate_samplers.json"
+            if saved.exists():
+                checkpoints.update({r["step"]: r["sampler"] for r in json.loads(saved.read_text())})
+            last = json.loads((end/"checkpoint_info.json").read_text())
+            checkpoints[last["training"]["steps"]] = last["checkpoint_path"]
         history = []
         for step, sampler in sorted(checkpoints.items()):
             folder = results/(f"{arm}-{step}" if step else "parent")
