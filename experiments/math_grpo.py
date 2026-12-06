@@ -313,7 +313,11 @@ def main():
     parser.add_argument("--shuffle-three-tasks", action="store_true", help="Combine the three full training pools before shuffling and batching")
     parser.add_argument("--instruction-partial", action="store_true")
     parser.add_argument("--instruction-dev-only", action="store_true", help="Three-domain selection for the math/code control")
+    parser.add_argument("--ordered-mix", type=Path, help="Manifest-verified, prebatched three-task training pool")
+    parser.add_argument("--save-paired", action="store_true", help="Also save training states at intermediate evaluation steps")
     args = parser.parse_args()
+    if args.ordered_mix and not (args.shuffle_three_tasks and args.full_pool):
+        parser.error("--ordered-mix requires the full three-task mixture")
     if args.shuffle_three_tasks and not (args.mixed and args.instruction_data and not args.instruction_dev_only):
         parser.error("--shuffle-three-tasks requires three training pools")
     if (args.instruction_partial or args.instruction_dev_only) and not args.instruction_data:
@@ -394,6 +398,12 @@ def main():
             task, train, dev, sha = "instruction", icohort, idev, ihash
             args.probe_count = len(train) if args.mode == "probe" else 0
             args.train_count = len(train) - args.probe_count
+    if args.ordered_mix:
+        train = prepared_rows(args.ordered_mix, "train.jsonl")
+        for row in train:
+            validate_source(row)
+        args.train_count = len(train)
+        sha = file_sha256(args.ordered_mix / "manifest.json")
     if args.eval_every and not dev:
         parser.error("--eval-every requires a nonempty development cohort")
     total = args.probe_count + args.train_count
@@ -553,7 +563,11 @@ def main():
                 sampler = client.save_weights_for_sampler(
                     name=f"{args.output.name}-step-{updates}", ttl_seconds=86400,
                 ).result().path
-                snapshots.append({"step": updates, "sampler": sampler})
+                record = {"step": updates, "sampler": sampler}
+                if args.save_paired:
+                    record["state"] = client.save_state(name=f"{args.output.name}-step-{updates}",
+                                                        ttl_seconds=86400).result().path
+                snapshots.append(record)
                 write_json(args.output / "intermediate_samplers.json", snapshots)
         totals.update(stats)
         report = {"batch": start // args.batch_size + 1, "updates": updates,

@@ -36,17 +36,19 @@ def reward(row, text, partial):
     return False, (sum(strict)/len(strict) + all(loose) + sum(loose)/len(loose))/4
 
 
-def prepare(path):
+def prepare(path, output=OUT, *, prior=(), counts=(108, 64, 20), seed=27185):
     revisions = json.loads(Path("experiments/plans/pool_manifest.json").read_text())["revisions"]
     blocked = load_benchmark_prompts(revisions)
     public = load_dataset("google/IFEval", revision=revisions["google/IFEval"], split="train")
     families = {i for row in public for i in row["instruction_id_list"]}
     held = [shingles(row["prompt"]) for row in public]
     seen = set()
+    prior_ids = {r["id"] for r in prior}
+    held.extend(shingles(r["prompt"]) for r in prior)
     candidates = []
-    rng = random.Random(27185)
+    rng = random.Random(seed)
     for raw in pq.read_table(path).to_pylist():
-        if not raw["key"].startswith("personahub_"):
+        if raw["key"] in prior_ids or not raw["key"].startswith("personahub_"):
             continue
         spec = ast.literal_eval(raw["ground_truth"])[0]
         ids = spec["instruction_id"]
@@ -79,7 +81,7 @@ def prepare(path):
     rng.shuffle(candidates)
     rows = []
     covered = set()
-    for depth, count in [(1,108),(2,64),(3,20)]:
+    for depth, count in enumerate(counts, start=1):
         pool = [(q,r) for q,r in candidates if len(r["instruction_ids"])==depth]
         for _ in range(count):
             while pool:
@@ -93,15 +95,15 @@ def prepare(path):
             held.append(grams)
             covered.update(row["instruction_ids"])
             rows.append(row)
-    assert covered == families and len({r["id"] for r in rows})==192
+    assert covered == families and len({r["id"] for r in rows})==sum(counts)
     rng.shuffle(rows)
     for row in rows:
         reward(row,"Example response.",True)
-    write_jsonl(OUT/"train.jsonl",rows)
-    write_jsonl(OUT/"dev.jsonl",[])
-    write_json(OUT/"manifest.json",dict(dataset=SOURCE,revision=REV,source_sha256=file_sha256(path),
-        seed=27185, depths=Counter(len(r["instruction_ids"]) for r in rows),
-        families=sorted(covered),files={n:file_sha256(OUT/n) for n in ["train.jsonl","dev.jsonl"]}))
+    write_jsonl(output/"train.jsonl",rows)
+    write_jsonl(output/"dev.jsonl",[])
+    write_json(output/"manifest.json",dict(dataset=SOURCE,revision=REV,source_sha256=file_sha256(path),
+        seed=seed, depths=Counter(len(r["instruction_ids"]) for r in rows),
+        families=sorted(covered),files={n:file_sha256(output/n) for n in ["train.jsonl","dev.jsonl"]}))
 
 
 if __name__=="__main__":

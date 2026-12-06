@@ -1,0 +1,87 @@
+"""Continue from mix step 158 and retain paired best-mean and latest checkpoints."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+from dotenv import load_dotenv
+import tinker
+from experiments.distill_multitask import tested_code
+from experiments.evaluate_constraint_grpo import evaluate, segment_cost
+from experiments.prepare_weighted_mix import ROOT, OUT, SEED
+from experiments.run_full_mix import CODE, INSTRUCTION, read
+from finetune.data import MODEL, write_json
+from finetune.verify_eval import BENCHMARKS, scores
+
+
+def retain(rest, pair):
+    run = tinker.types.ParsedCheckpointTinkerPath.from_tinker_path(pair["state"]).training_run_id
+    for path in (pair["state"], pair["sampler"]):
+        rest.set_checkpoint_ttl_from_tinker_path(path, ttl_seconds=None).result()
+    live = {r.tinker_path:r for r in rest.list_checkpoints(run).result().checkpoints}
+    if any(live[pair[key]].expires_at is not None for key in ("state", "sampler")):
+        raise RuntimeError("Could not verify permanent retention")
+
+
+def main():
+    load_dotenv()
+    if sys.platform == "darwin":
+        os.environ["MBPP_PYTHON_ROOT"] = sys.base_prefix
+        os.environ["PATH"] = str(Path("experiments/macos-bin").resolve()) + os.pathsep + os.environ["PATH"]
+    if not tested_code("def inc(x): return x+1", ["assert inc(1)==2"]):
+        raise RuntimeError("Isolated code verifier unavailable")
+    run = ROOT/"continuation"
+    start = read(Path("runs/full_mix/mixed/checkpoint_info.json"))
+    if not (run/"checkpoint_info.json").exists():
+        subprocess.run([sys.executable,"-u","-m","experiments.math_grpo","train","--full-pool",
+                        "--mixed","--shuffle-three-tasks","--instruction-partial","--instruction-data",str(INSTRUCTION),
+                        "--code-data",str(CODE),"--ordered-mix",str(OUT),"--truncation-penalty","0.1",
+                        "--seed",str(SEED),"--state",start["state_path"],"--sampler",start["checkpoint_path"],
+                        "--save-every","12","--save-paired","--output",str(run)],check=True)
+    summary = read(run/"summary.json")
+    if summary["groups"] != 192:
+        raise RuntimeError("Training did not process the intended cohort")
+    end = read(run/"checkpoint_info.json")
+    latest = dict(step=summary["updates"],state=end["state_path"],sampler=end["checkpoint_path"])
+    rest = tinker.RestClient()
+    retain(rest, latest)
+    pairs = {p["step"]:p for p in read(run/"intermediate_samplers.json")}
+    pairs[latest["step"]] = latest
+    parent = read(Path("experiments/full_mix_results/step-158.json"))
+    history = []
+    for step, pair in sorted(pairs.items()):
+        result = dict(checkpoint_path=pair["sampler"],base_model=MODEL,settings=parent["settings"])
+        for task in BENCHMARKS:
+            section = evaluate(ROOT/"evaluated"/str(step)/(task+".json"),task,pair["sampler"],
+                               root=ROOT,budget=20,training_usd=segment_cost(summary))
+            result[task] = {k:section[k] for k in ("metrics","samples")}
+        path = OUT/f"step-{step}.json"
+        metrics = scores(path,result,pair["sampler"])
+        write_json(path,result)
+        history.append(dict(**pair,**metrics,mean=sum(metrics.values())/len(metrics)))
+    best = max(history,key=lambda x:x["mean"])
+    if best["step"] != latest["step"]:
+        retain(rest,best)
+    write_json(OUT/"selection.json", dict(best=best, latest=history[-1], history=history,
+               training_usd=segment_cost(summary), evaluation_usd=sum(read(p)["cost_usd"]
+               for p in (ROOT/"evaluated").glob("*/*.json"))))
+    # Other pairs were created with a one-day TTL and expire automatically.
+    log = Path("experiments.md")
+    doc = log.read_text()
+    pos = doc.index("\n\n", doc.index("| Run and public evaluation"))
+    lines = []
+    for row in history:
+        step = row["step"]
+        if step in (best["step"],latest["step"]):
+            label = "best mean" if step == best["step"] else "final"
+            if step == best["step"] == latest["step"]:
+                label = "best mean and final"
+            fields = " | ".join(f"{100*row[k]:.2f}" for k in (*BENCHMARKS,"mean"))
+            lines.append(f"| [Weighted continuation, {label}]({OUT}/step-{step}.json) | Mix 158 | 192 | {step}/{latest['step']} | — | {fields} |")
+    if "| [Weighted continuation," not in doc:
+        log.write_text(doc[:pos]+"\n"+"\n".join(lines)+doc[pos:])
+
+
+if __name__ == "__main__":
+    main()
