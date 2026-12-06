@@ -73,6 +73,10 @@ First score the parent and available mixed checkpoints on the frozen 48-prompt i
 
 If selection alone leaves a regression, compare matched runs with and without a small supervised replay loss on verified training-source instruction responses. Keep the math/code prompts, order, rollout budget, optimizer updates and selection rule fixed. Include varied single-constraint requests in replay and keep development requests and public IFEval prompts out of training. This is a proposed comparison.
 
+### Full three-task GRPO configuration
+
+One seeded shuffle combines the 192 AllenAI constraint prompts, 249 competition math prompts and 192 OpenCodeInstruct prompts from the single-task runs. Each prompt appears once. Instruction uses the partial strict/loose reward, math uses answer equivalence with the gated 0.1 truncation penalty, and code uses the all-tests-pass reward. The run starts from the copied `finish-math-27183` training state, with its paired sampler as the fixed KL reference. Batches contain up to eight prompts with eight rollouts each and two updates per informative batch. The $25 allocation covers training and public evaluation. Selection compares full IFEval every eight updates and at the final step, reuses the parent's 83.25% score, and evaluates the strongest trained candidate on MATH-500 and MBPP. [Runner](experiments/run_full_mix.py)
+
 ### Matched GRPO configuration
 
 All five arms start independently from `finish-math-27183` (81.64% public mean).

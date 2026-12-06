@@ -35,20 +35,22 @@ def segment_cost(values):
             + 0.807 * values["output_tokens"] + 1.463 * values["training_input_tokens"]) / 1e6
 
 
-def evaluate(path, task, sampler):
+def evaluate(path, task, sampler, *, root=ROOT, budget=15, training_usd=None):
     if path.exists():
         cached = json.loads(path.read_text())
         if cached["checkpoint_path"] != sampler:
             raise ValueError("Cached evaluation has different weights")
         return cached
     count, metric = BENCHMARKS[task]
-    spent = sum(json.loads(p.read_text())["cost_usd"] for p in (ROOT/"evaluated").glob("*/*.json"))
+    spent = sum(json.loads(p.read_text())["cost_usd"] for p in (root/"evaluated").glob("*/*.json"))
     # All candidates use the same course prompts. Allow a margin over recorded input lengths.
     inputs = {"ifeval": 30000, "math500": 90000, "mbpp": 210000}[task]
     bound = (0.30 * inputs + 0.807 * count * MAX_TOKENS[task])/1e6
-    if training_cost() + spent + bound > 15:
+    if training_usd is None:
+        training_usd = training_cost()
+    if training_usd + spent + bound > budget:
         raise RuntimeError("Remaining budget cannot cover this benchmark at its generation cap")
-    log_dir = tempfile.mkdtemp(prefix="inspect-", dir=ROOT)
+    log_dir = tempfile.mkdtemp(prefix="inspect-", dir=root)
     args = argparse.Namespace(checkpoint_path=sampler, base_model=MODEL, renderer_name=RENDERER,
                               temperature=0., top_p=1., max_tokens=MAX_TOKENS[task], limit=None,
                               log_dir=log_dir, verbose=False)

@@ -285,7 +285,7 @@ def main():
     parser.add_argument("--sampler", help="Override starting sampler or select a sampler for dev")
     parser.add_argument("--state", help="Override starting training state paired with --sampler")
     parser.add_argument("--continue-from", type=Path, help="Prior GRPO run directory; train on all remaining prompts")
-    parser.add_argument("--instruction-budget-usd", type=float,
+    parser.add_argument("--instruction-budget-usd", "--training-budget-usd", type=float,
                         help="Stop before an instruction batch could exceed this training budget")
     parser.add_argument("--save-every", type=positive_int, help="Save an intermediate sampler every N updates")
     parser.add_argument("--save-at-step", type=positive_int, action="append", default=[],
@@ -310,9 +310,12 @@ def main():
     parser.add_argument("--code-partial-weight", type=float, default=0.0,
                         help="Partial credit multiplier for code that fails the full test suite")
     parser.add_argument("--instruction-data", type=Path)
+    parser.add_argument("--shuffle-three-tasks", action="store_true", help="Combine the three full training pools before shuffling and batching")
     parser.add_argument("--instruction-partial", action="store_true")
     parser.add_argument("--instruction-dev-only", action="store_true", help="Three-domain selection for the math/code control")
     args = parser.parse_args()
+    if args.shuffle_three_tasks and not (args.mixed and args.instruction_data and not args.instruction_dev_only):
+        parser.error("--shuffle-three-tasks requires three training pools")
     if (args.instruction_partial or args.instruction_dev_only) and not args.instruction_data:
         parser.error("Instruction options require --instruction-data")
     if args.instruction_data and args.code_data and not args.mixed:
@@ -320,9 +323,9 @@ def main():
     if args.instruction_dev_only and not args.mixed:
         parser.error("Development-only instruction scoring requires mixed training")
     if args.instruction_budget_usd is not None and (
-        args.mode != "train" or not args.instruction_data or args.mixed or args.instruction_budget_usd <= 0
+        args.mode != "train" or not args.instruction_data or args.instruction_budget_usd <= 0
     ):
-        parser.error("An instruction training budget requires a positive cap and a standalone instruction run")
+        parser.error("An instruction training budget requires a positive cap and an instruction-containing run")
     if args.group_size < 2 or not 0 < args.clip_eps < 1 or not 0 < args.kl_beta < math.inf:
         parser.error("GRPO requires a group of at least two and positive clipping and KL settings")
     if not 0 < args.learning_rate < math.inf:
@@ -378,6 +381,13 @@ def main():
         ihash = file_sha256(args.instruction_data / "manifest.json")
         if args.mixed:
             extra_rows = [] if args.instruction_dev_only else icohort
+            if args.shuffle_three_tasks:
+                train = train + extra_rows
+                extra_rows = []
+                if len({row["id"] for row in train}) != len(train):
+                    raise ValueError("Duplicate prompt IDs across training pools")
+                random.Random(args.seed).shuffle(train)
+                args.train_count = len(train)
             dev += idev
             sha = hashlib.sha256((sha + ihash).encode()).hexdigest()
         else:
@@ -507,7 +517,10 @@ def main():
                     + 0.807 * totals["output_tokens"] + 1.463 * totals["training_input_tokens"])
             prompt_tokens = args.group_size * sum(renderer.build_generation_prompt(
                 [{"role": "user", "content": row["prompt"]}]).length for row in batch_rows)
-            generated = len(batch_rows) * args.group_size * min(1024, args.max_tokens)
+            generated = args.group_size * sum(
+                min(1024, args.max_tokens) if r.get("task") == "instruction" else args.max_tokens
+                for r in batch_rows
+            )
             maximum = (0.30 * prompt_tokens + 0.807 * generated
                        + (prompt_tokens + generated) * (0.30 + args.updates_per_batch * 1.463))
             if used + maximum > 1e6 * args.instruction_budget_usd:
