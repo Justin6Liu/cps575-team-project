@@ -1,0 +1,402 @@
+{
+  "best": {
+    "step": 492,
+    "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-492",
+    "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-492",
+    "ifeval": 0.8715940371547495,
+    "math500": 0.876,
+    "mbpp": 0.7898832684824902,
+    "mean": 0.8458257685457465
+  },
+  "latest": {
+    "step": 502,
+    "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation",
+    "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation",
+    "ifeval": 0.8714566239799288,
+    "math500": 0.86,
+    "mbpp": 0.7898832684824902,
+    "mean": 0.8404466308208063
+  },
+  "history": [
+    {
+      "step": 12,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-12",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-12",
+      "ifeval": 0.8457404132147147,
+      "math500": 0.862,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8247591260650865
+    },
+    {
+      "step": 24,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-24",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-24",
+      "ifeval": 0.8467771069650748,
+      "math500": 0.854,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8224380239818733
+    },
+    {
+      "step": 36,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-36",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-36",
+      "ifeval": 0.8441917445710714,
+      "math500": 0.864,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8249095698505386
+    },
+    {
+      "step": 48,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-48",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-48",
+      "ifeval": 0.8410317956355803,
+      "math500": 0.866,
+      "mbpp": 0.7626459143968871,
+      "mean": 0.8232259033441558
+    },
+    {
+      "step": 60,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-60",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-60",
+      "ifeval": 0.8494998825338989,
+      "math500": 0.862,
+      "mbpp": 0.7626459143968871,
+      "mean": 0.8247152656435953
+    },
+    {
+      "step": 72,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-72",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-72",
+      "ifeval": 0.8522725257871338,
+      "math500": 0.878,
+      "mbpp": 0.754863813229572,
+      "mean": 0.8283787796722352
+    },
+    {
+      "step": 84,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-84",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-84",
+      "ifeval": 0.8482759079243075,
+      "math500": 0.852,
+      "mbpp": 0.7470817120622568,
+      "mean": 0.8157858733288549
+    },
+    {
+      "step": 96,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-96",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-96",
+      "ifeval": 0.8549953013559577,
+      "math500": 0.86,
+      "mbpp": 0.7509727626459144,
+      "mean": 0.8219893546672906
+    },
+    {
+      "step": 108,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-108",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-108",
+      "ifeval": 0.8537962605885716,
+      "math500": 0.862,
+      "mbpp": 0.754863813229572,
+      "mean": 0.8235533579393812
+    },
+    {
+      "step": 120,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-120",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-120",
+      "ifeval": 0.8570060772084735,
+      "math500": 0.86,
+      "mbpp": 0.7587548638132295,
+      "mean": 0.8252536470072344
+    },
+    {
+      "step": 132,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-132",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-132",
+      "ifeval": 0.8705324095621838,
+      "math500": 0.864,
+      "mbpp": 0.7509727626459144,
+      "mean": 0.8285017240693661
+    },
+    {
+      "step": 144,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-144",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-144",
+      "ifeval": 0.8640002969897649,
+      "math500": 0.842,
+      "mbpp": 0.7470817120622568,
+      "mean": 0.8176940030173405
+    },
+    {
+      "step": 156,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-156",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-156",
+      "ifeval": 0.858067704801039,
+      "math500": 0.872,
+      "mbpp": 0.7626459143968871,
+      "mean": 0.830904539732642
+    },
+    {
+      "step": 168,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-168",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-168",
+      "ifeval": 0.8664233123667424,
+      "math500": 0.868,
+      "mbpp": 0.7587548638132295,
+      "mean": 0.8310593920599906
+    },
+    {
+      "step": 180,
+      "sampler": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/sampler_weights/continuation-step-180",
+      "state": "tinker://9507d183-bac5-5921-82a8-fb7cab2d1173:train:0/weights/continuation-step-180",
+      "ifeval": 0.8678096339933599,
+      "math500": 0.848,
+      "mbpp": 0.754863813229572,
+      "mean": 0.8235578157409772
+    },
+    {
+      "step": 192,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-192",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-192",
+      "ifeval": 0.8653866186163823,
+      "math500": 0.864,
+      "mbpp": 0.7626459143968871,
+      "mean": 0.8306775110044232
+    },
+    {
+      "step": 204,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-204",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-204",
+      "ifeval": 0.8649245114075099,
+      "math500": 0.86,
+      "mbpp": 0.7470817120622568,
+      "mean": 0.8240020744899222
+    },
+    {
+      "step": 216,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-216",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-216",
+      "ifeval": 0.8705324095621838,
+      "math500": 0.872,
+      "mbpp": 0.7509727626459144,
+      "mean": 0.8311683907360328
+    },
+    {
+      "step": 228,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-228",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-228",
+      "ifeval": 0.8620643226638651,
+      "math500": 0.87,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8341641127426892
+    },
+    {
+      "step": 240,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-240",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-240",
+      "ifeval": 0.8550451690403684,
+      "math500": 0.858,
+      "mbpp": 0.7587548638132295,
+      "mean": 0.8239333442845327
+    },
+    {
+      "step": 252,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-252",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-252",
+      "ifeval": 0.8622017358386858,
+      "math500": 0.85,
+      "mbpp": 0.7587548638132295,
+      "mean": 0.8236521998839718
+    },
+    {
+      "step": 264,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-264",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-264",
+      "ifeval": 0.8658487258252547,
+      "math500": 0.856,
+      "mbpp": 0.7704280155642024,
+      "mean": 0.8307589137964856
+    },
+    {
+      "step": 276,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-276",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-276",
+      "ifeval": 0.865361684774177,
+      "math500": 0.868,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8332995499182405
+    },
+    {
+      "step": 288,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-288",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-288",
+      "ifeval": 0.8638628838149442,
+      "math500": 0.872,
+      "mbpp": 0.7470817120622568,
+      "mean": 0.8276481986257337
+    },
+    {
+      "step": 300,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-300",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-300",
+      "ifeval": 0.8615772816127873,
+      "math500": 0.86,
+      "mbpp": 0.754863813229572,
+      "mean": 0.825480364947453
+    },
+    {
+      "step": 312,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-312",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-312",
+      "ifeval": 0.8466147599480489,
+      "math500": 0.86,
+      "mbpp": 0.7431906614785992,
+      "mean": 0.8166018071422161
+    },
+    {
+      "step": 324,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-324",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-324",
+      "ifeval": 0.8608154142120683,
+      "math500": 0.864,
+      "mbpp": 0.7509727626459144,
+      "mean": 0.8252627256193276
+    },
+    {
+      "step": 336,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-336",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-336",
+      "ifeval": 0.8560818627907285,
+      "math500": 0.864,
+      "mbpp": 0.754863813229572,
+      "mean": 0.8249818920067669
+    },
+    {
+      "step": 348,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-348",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-348",
+      "ifeval": 0.8527595668382114,
+      "math500": 0.854,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8244321772729187
+    },
+    {
+      "step": 360,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-360",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-360",
+      "ifeval": 0.862314215171301,
+      "math500": 0.862,
+      "mbpp": 0.7587548638132295,
+      "mean": 0.8276896929948435
+    },
+    {
+      "step": 372,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-372",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-372",
+      "ifeval": 0.8575806637499612,
+      "math500": 0.876,
+      "mbpp": 0.7587548638132295,
+      "mean": 0.8307785091877302
+    },
+    {
+      "step": 384,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-384",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-384",
+      "ifeval": 0.8694957158118237,
+      "math500": 0.866,
+      "mbpp": 0.7665369649805448,
+      "mean": 0.8340108935974562
+    },
+    {
+      "step": 396,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-396",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-396",
+      "ifeval": 0.8653866186163823,
+      "math500": 0.872,
+      "mbpp": 0.7626459143968871,
+      "mean": 0.8333441776710898
+    },
+    {
+      "step": 408,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-408",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-408",
+      "ifeval": 0.8700952361955168,
+      "math500": 0.854,
+      "mbpp": 0.77431906614786,
+      "mean": 0.8328047674477922
+    },
+    {
+      "step": 420,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-420",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-420",
+      "ifeval": 0.8606530671950425,
+      "math500": 0.846,
+      "mbpp": 0.7782101167315175,
+      "mean": 0.82828772797552
+    },
+    {
+      "step": 432,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-432",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-432",
+      "ifeval": 0.8614149345957614,
+      "math500": 0.87,
+      "mbpp": 0.7782101167315175,
+      "mean": 0.8365416837757595
+    },
+    {
+      "step": 444,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-444",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-444",
+      "ifeval": 0.8556197555818561,
+      "math500": 0.882,
+      "mbpp": 0.7859922178988327,
+      "mean": 0.8412039911602296
+    },
+    {
+      "step": 456,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-456",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-456",
+      "ifeval": 0.8466396937902543,
+      "math500": 0.852,
+      "mbpp": 0.7782101167315175,
+      "mean": 0.8256166035072572
+    },
+    {
+      "step": 468,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-468",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-468",
+      "ifeval": 0.8699328891784909,
+      "math500": 0.862,
+      "mbpp": 0.7821011673151751,
+      "mean": 0.8380113521645552
+    },
+    {
+      "step": 480,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-480",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-480",
+      "ifeval": 0.8664233123667424,
+      "math500": 0.878,
+      "mbpp": 0.7821011673151751,
+      "mean": 0.8421748265606391
+    },
+    {
+      "step": 492,
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-492",
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation-step-492",
+      "ifeval": 0.8715940371547495,
+      "math500": 0.876,
+      "mbpp": 0.7898832684824902,
+      "mean": 0.8458257685457465
+    },
+    {
+      "step": 502,
+      "state": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/weights/continuation",
+      "sampler": "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation",
+      "ifeval": 0.8714566239799288,
+      "math500": 0.86,
+      "mbpp": 0.7898832684824902,
+      "mean": 0.8404466308208063
+    }
+  ],
+  "training_usd": 49.370199899999996,
+  "evaluation_usd": 25.50983916899999
+}
