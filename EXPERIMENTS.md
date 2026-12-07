@@ -4,7 +4,7 @@ The [performance review](PERFORMANCE_REVIEW.md) diagnoses the 81.43% checkpoint.
 
 ## Final checkpoint
 
-The [final submission](submission.json) contains the complete evaluation of step 492. The [versioned copy](submissions/grpo-84.58/submission.json) records the same result. This sampler has no expiry. For independent evaluation, the owner must grant access or publish it in Tinker.
+The [final submission](submission.json) contains the complete evaluation of step 492. The [versioned copy](submissions/grpo-84.58/submission.json) records the same result. Tinker confirmed that the step-492 sampler is public and has no expiry.
 
 ## Current GRPO results
 
