@@ -1,10 +1,10 @@
-# Performance experiment log
+# Final model and experiment results
 
-The [performance review](PERFORMANCE_REVIEW.md) diagnoses the 81.43% checkpoint. The [follow-up experiments](experiments/repair/README.md) test its three training proposals and record development results, source decisions and reproduction commands.
+**The submitted model scored 84.58% mean on the three public benchmarks** at step 492 of the final GRPO run. It scored 87.16% on IFEval, 87.60% on MATH-500 and 78.99% on MBPP. The submitted sampler is public on Tinker and has no expiry. [Final submission](submission.json) · [Versioned submission](submissions/grpo-84.58/submission.json)
 
-## Final checkpoint
+The final run trained on 2,016 new prompts, with 672 each for instruction following, math and Python. We evaluated 42 checkpoints and selected the one with the highest unrounded three-task mean. The starting checkpoint scored 82.45% and the last checkpoint scored 84.04%. [All checkpoint scores](experiments/balanced_round3_results/selection.json)
 
-The [final submission](submission.json) contains the complete evaluation of step 492. The [versioned copy](submissions/grpo-84.58/submission.json) records the same result. Tinker confirmed that the step-492 sampler is public and has no expiry.
+[Commands to verify the scores, re-evaluate the model and replay training](#reproduce-the-final-run) · [GRPO experiment comparisons](#current-grpo-results)
 
 ## Current GRPO results
 
@@ -96,6 +96,8 @@ uv run --env-file .env python -m experiments.run_weighted_mix --large-balanced -
 Training used eight prompts per batch, eight responses per prompt, up to two optimizer updates per batch, learning rate `1e-5`, clipping `0.2` and KL coefficient `0.04`. Math used the truncation penalty, Python used the all-tests-pass reward, and instruction following used partial credit. Full evaluations covered every 12 updates and the final update. The recorded run processed 252 batches and 502 updates, including a recovery from the paired step-180 snapshot. A replay draws new rollouts and selects its own best step. Its evaluations and selection are written under `runs/final-replay/results/`. [Training code](experiments/math_grpo.py) · [Runner and budgets](experiments/run_weighted_mix.py)
 
 ## Earlier supervised, distillation and reward experiments
+
+The [performance review](PERFORMANCE_REVIEW.md) diagnoses the 81.43% checkpoint. The [follow-up experiments](experiments/repair/README.md) test its three training proposals and record development results, source decisions and reproduction commands.
 
 The mean gives each benchmark equal weight. All scores are percentages. Each linked JSON contains the evaluated sampler path, full settings and per-sample scores.
 
