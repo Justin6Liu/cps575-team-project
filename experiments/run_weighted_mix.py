@@ -30,7 +30,10 @@ def main():
     modes.add_argument("--from-balanced-final", action="store_true", help="Use fresh balanced prompts from the step-72 parent")
     modes.add_argument("--balanced", action="store_true", help="Use the 288-prompt equal-task continuation")
     modes.add_argument("--large-balanced", action="store_true", help="Continue the latest balanced model on 2016 fresh prompts")
+    parser.add_argument("--resume-snapshot",action="store_true")
     args = parser.parse_args()
+    if args.resume_snapshot and not args.large_balanced:
+        parser.error("Snapshot recovery requires --large-balanced")
     budget = 20
     training_options = []
     parent_eval = Path("experiments/full_mix_results/step-158.json")
@@ -58,6 +61,8 @@ def main():
         root, out, groups, title = BALANCED_ROOT, BALANCED_OUT, 288, "Balanced continuation"
     else:
         root, out, groups, title = ROOT, OUT, 192, "Weighted continuation"
+    if args.resume_snapshot:
+        training_options.append("--resume-snapshot")
     load_dotenv()
     if sys.platform == "darwin":
         os.environ["MBPP_PYTHON_ROOT"] = sys.base_prefix

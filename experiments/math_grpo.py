@@ -317,7 +317,11 @@ def main():
     parser.add_argument("--save-paired", action="store_true", help="Also save training states at intermediate evaluation steps")
     parser.add_argument("--candidate-ttl", type=positive_int, default=86400,
                         help="Temporary checkpoint lifetime in seconds while evaluations run")
+    parser.add_argument("--resume-snapshot", action="store_true",
+                        help="Recover ordered training from its last paired snapshot at a logged batch boundary")
     args = parser.parse_args()
+    if args.resume_snapshot and not (args.mode == "train" and args.ordered_mix and args.save_paired):
+        parser.error("Snapshot recovery requires paired ordered training")
     if args.ordered_mix and not (args.shuffle_three_tasks and args.full_pool):
         parser.error("--ordered-mix requires the full three-task mixture")
     if args.shuffle_three_tasks and not (args.mixed and args.instruction_data and not args.instruction_dev_only):
@@ -466,12 +470,26 @@ def main():
         print(json.dumps(settings, indent=2))
         return
     selected = rows[args.mode]
-    if args.output.exists():
+    if args.output.exists() and not args.resume_snapshot:
         parser.error(f"Output directory already exists: {args.output}")
     batches = [selected[i:i+args.batch_size] for i in range(0,len(selected),args.batch_size)]
     if extra_rows and args.mode == "train":
         for j, batch in enumerate(batches):
             batch.extend(extra_rows[j*len(extra_rows)//len(batches):(j+1)*len(extra_rows)//len(batches)])
+    saved_settings = {**settings, "prompt_ids": [r["id"] for batch in batches for r in batch]}
+    reports, snapshots = [], []
+    if args.resume_snapshot:
+        def load_record(name):
+            return json.loads((args.output / name).read_text())
+        if load_record("settings.json") != saved_settings or (args.output/"summary.json").exists():
+            raise ValueError("Cannot resume with changed settings or after training completed")
+        reports = [json.loads(line) for line in (args.output/"steps.jsonl").read_text().splitlines()]
+        snapshots = load_record("intermediate_samplers.json")
+        if (not reports or not snapshots or reports[-1]["updates"] != snapshots[-1]["step"]
+                or any(r["batch"] != i or r["groups"] != len(batches[i-1])
+                       for i,r in enumerate(reports,1))):
+            raise ValueError("Latest paired snapshot must match the last complete batch")
+        state_path = snapshots[-1]["state"]
     service = tinker.ServiceClient()
     initial_sampler = service.create_sampling_client(model_path=sampler_path).result()
     if initial_sampler.get_base_model() != MODEL:
@@ -479,7 +497,7 @@ def main():
     client = adam = None
     if args.mode == "train":
         try:
-            restore = (service.create_training_client_from_state_with_optimizer if args.continue_from
+            restore = (service.create_training_client_from_state_with_optimizer if args.continue_from or args.resume_snapshot
                        else service.create_training_client_from_state)
             client = restore(
                 state_path, weights_access_token=os.getenv("TINKER_WEIGHTS_ACCESS_TOKEN") or None,
@@ -494,11 +512,18 @@ def main():
     rng = random.Random(args.seed)
     for _ in settings.get("previous_prompt_ids", []):
         rng.randrange(2**30)
-    args.output.mkdir(parents=True)
-    write_json(args.output / "settings.json", {**settings, "prompt_ids": [r["id"] for batch in batches for r in batch]})
+    if not args.resume_snapshot:
+        args.output.mkdir(parents=True)
+        write_json(args.output / "settings.json", saved_settings)
     totals, updates, trained_ids = Counter(), previous_steps, []
+    for report, batch_rows in zip(reports, batches):
+        totals.update({k:v for k,v in report.items() if k not in ("batch","updates","optimizer_metrics")})
+        updates = report["updates"]
+        for row in batch_rows:
+            rng.randrange(2**30)
+            if report["informative_groups"]:
+                trained_ids.append(row["id"])
     outcomes = []
-    snapshots = []
     dev_history = []
     best = None
 
@@ -521,7 +546,7 @@ def main():
                     service.create_sampling_client(model_path=starting_sampler_path).result())
         evaluate_checkpoint(baseline, (state_path, starting_sampler_path))
     instruction_rng = random.Random(args.seed + 1) if extra_rows else None
-    for batch_index, batch_rows in enumerate(batches):
+    for batch_index, batch_rows in enumerate(batches[len(reports):],start=len(reports)):
         start = batch_index * args.batch_size
         if args.instruction_budget_usd is not None:
             # Uncached 9B prices per million tokens, including sampling-client reference logprobs.
@@ -562,6 +587,9 @@ def main():
             schedule_step = updates if args.instruction_data else updates - previous_steps
             scheduled = args.save_every and schedule_step % args.save_every == 0
             if (scheduled or updates in args.save_at_step) and start + args.batch_size < len(selected):
+                if args.resume_snapshot:
+                    from experiments.prune_scored_mix import prune
+                    prune(args.output.parent, snapshots, tinker.RestClient())
                 sampler = client.save_weights_for_sampler(
                     name=f"{args.output.name}-step-{updates}", ttl_seconds=args.candidate_ttl,
                 ).result().path
