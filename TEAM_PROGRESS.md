@@ -1,8 +1,8 @@
 # CPS 575 team handoff
 
-**Pilot handoff (historical).** Gradescope accepted the pilot submission on December 3. See [the performance experiment log](EXPERIMENTS.md) for subsequent runs and the current candidate.
+**Final handoff.** The team submitted the public step-492 GRPO sampler with a three-task mean of 84.58%. [Submission](submission.json) · [Experiment results](EXPERIMENTS.md) · [Reproduction instructions](EXPERIMENTS.md#reproduce-the-final-run)
 
-At the pilot handoff, the SFT baseline and Option A distillation had completed their public evaluations with matching settings and sample IDs. The remaining sections document that pilot. The final branch submission reached 84.58% after mixed-task GRPO. [Final model and handoff](README.md#final-model-and-handoff)
+The sections below describe the December 3 pilot. Its SFT and distillation evaluations used matching settings and sample IDs and are retained for the Option A comparison.
 
 ## Verified results
 
@@ -29,11 +29,13 @@ The public scores clear all three thresholds, which qualifies for 40 of the 100 
 - [SFT results](results/sft_results.json) and [distillation results](results/extension_results.json) contain the full evaluation settings, scores, sample IDs, and Tinker sampling checkpoint paths.
 - The original workspace under `runs/pilot/` has the data and teacher manifests, cached teacher attempts, training metadata, and smoke-test results. That directory is Git-ignored. Reproduce the data from the runbook or coordinate with the teammate who ran training if you need the original artifacts.
 
-## Submission tasks
+## December 3 pilot submission record
 
-1. The training-run owner publishes the distilled sampling checkpoint listed in `results/extension_results.json` on Tinker before the first upload. Both checkpoints were saved with no expiration. Publishing makes a checkpoint accessible by path and does not rerun training. Also publish the SFT sampling checkpoint before the complete project submission.
-2. Upload the corrected distilled result as `submission.json` to the course Gradescope autograder. The training workspace already has a verified copy at `runs/pilot/submission.json`. From a fresh clone, copy `results/extension_results.json` to `submission.json`. If there is a Leaderboard link, check which metric it displays before interpreting its rank.
-3. Write the report as a team, following the [course instructions](PROJECT.md#submission). Include both benchmark results, the two checkpoint paths, the teacher and its data-generation settings, and the required AI disclosure and Tinker feedback.
-4. Assemble the code ZIP with training and evaluation code, reproduction instructions and dependencies, both full result JSONs, and both checkpoint paths. Keep credentials out of the ZIP.
+The pilot used the [distillation result](results/extension_results.json) for its December 3 Gradescope upload. Its two full evaluations remain supporting material for the course report.
+
+## Course deliverables
+
+1. Write the report as a team, following the [course instructions](PROJECT.md#submission). Include both benchmark results, the two checkpoint paths, the teacher and its data-generation settings, and the required AI disclosure and Tinker feedback.
+2. Assemble the code ZIP with training and evaluation code, reproduction instructions and dependencies, both full result JSONs, and both checkpoint paths. Keep credentials out of the ZIP.
 
 This handoff is for internal coordination. The course report must be written by the team.

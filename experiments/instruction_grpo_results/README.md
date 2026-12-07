@@ -1,4 +1,6 @@
-## Instruction GRPO
+## Early instruction GRPO on No Robots
+
+This directory records the word-operation pilot. The final mixed run used AllenAI multi-constraint requests and selected checkpoints by mean public score across all three tasks. [Final run](../../EXPERIMENTS.md#reproduce-the-final-run)
 
 All arms start from finish-math-27183. The 192 training and 32 probe requests come from distinct passages in the pinned No Robots training split. They ask for deterministic word extraction, selection or sorting. Each depth (one, two or three formatting constraints) has 64 training requests. The content gate checks the requested word, ignoring case. Full compliance earns 1. When enabled, a content-correct incomplete response earns 0.2 times the fraction of format checks passed.
 

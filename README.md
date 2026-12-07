@@ -48,7 +48,7 @@ The training example writes checkpoint information to `evaluation/checkpoint_inf
 ```bash
 # Omit --limit to evaluate all samples.
 uv run --env-file .env python -m evaluation.eval_all \
-    --checkpoint_path "tinker://your-final-checkpoint" \
+    --checkpoint_path "tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-492" \
     --base_model Qwen/Qwen3.5-9B-Base \
     --temperature 0.0 --top_p 1.0 \
     --output_path evaluation/submission.json
@@ -76,7 +76,7 @@ If you generated `submission.json` before this update, rerun the evaluation with
 
 ## Submit your results
 
-The recorded winning submission is [submission.json](submission.json). Running the example evaluation command writes a new `evaluation/submission.json`. Make sure the checkpoint it names is published and does not expire (see [submission materials](PROJECT.md#1-submissionjson)), then upload that file to the Gradescope autograder assignment. Submit the report PDF and code ZIP according to the [submission requirements](PROJECT.md#submission), including the supporting SFT and extension results required for **CPS 575** Option A.
+Use the repository-root [submission.json](submission.json) for the recorded 84.58% result. Its step-492 sampler is public and has no expiry. The evaluation example above writes a separate file under `evaluation/` for comparison. Submit the report PDF and code ZIP according to the [submission requirements](PROJECT.md#submission), including the supporting SFT and extension results required for **CPS 575** Option A.
 
 ## File reference
 

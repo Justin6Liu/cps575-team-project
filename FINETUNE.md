@@ -2,6 +2,8 @@
 
 Run these commands from the worktree root after completing the [uv and API key setup](README.md#1-set-up-the-environment). The grading and submission requirements are in [PROJECT.md](PROJECT.md).
 
+The commands below document the SFT, distillation and early GRPO experiments. To replay the submitted three-task GRPO model, follow the [final training and evaluation instructions](EXPERIMENTS.md#reproduce-the-final-run).
+
 ## Prepare data
 
 Start with a small real-data pilot:
@@ -106,7 +108,7 @@ uv run --env-file .env python -m finetune.verify_eval --sft-results "$RUN/sft_re
 ```
 
 Keep both full evaluation JSONs and checkpoint paths in the code submission.
-Choose one checkpoint for grading and copy its full JSON to `submission.json`.
+The root [submission.json](submission.json) contains the selected step-492 GRPO evaluation. Keep new pilot outputs in their run directory.
 Use the run metadata, data manifest, and teacher manifest to reproduce the run
 and report the configuration. Track actual Tinker spend separately. The training
 loop reuses patterns from `evaluation/train_and_publish.py` and Tinker Cookbook's
@@ -216,7 +218,7 @@ fraction by 0.2. This can provide relative rewards among responses that all
 fail the full suite. Development and public evaluation still require every
 test to pass.
 
-## Select the best GRPO checkpoint on development data
+## Development-set selection in the single-task GRPO pilots
 
 Add `--eval-every 8` to a GRPO training command to evaluate the frozen math or
 Python development cohort at the start of the run, every eight updates, and
