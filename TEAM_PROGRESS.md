@@ -2,7 +2,7 @@
 
 **Pilot handoff (historical).** Gradescope accepted the pilot submission on December 3. See [the performance experiment log](EXPERIMENTS.md) for subsequent runs and the current candidate.
 
-The SFT baseline and Option A distillation are trained. Both completed the full public evaluations with matching settings and sample IDs. The distilled checkpoint is the current candidate for submission. Checkpoint publication and Gradescope submission are pending.
+At the pilot handoff, the SFT baseline and Option A distillation had completed their public evaluations with matching settings and sample IDs. The remaining sections document that pilot. The final branch submission reached 84.58% after mixed-task GRPO. [Final model and handoff](README.md#final-model-and-handoff)
 
 ## Verified results
 

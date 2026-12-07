@@ -2,15 +2,13 @@
 
 The [performance review](PERFORMANCE_REVIEW.md) diagnoses the 81.43% checkpoint. The [follow-up experiments](experiments/repair/README.md) test its three training proposals and record development results, source decisions and reproduction commands.
 
-## Upload-ready checkpoint
+## Final checkpoint
 
-Upload the [81.64% submission.json](submissions/private-81.64/submission.json) to Gradescope. Tinker confirmed that its sampler, `tinker://5f49db22-075f-5261-8578-c54f3907a6c5:train:0/sampler_weights/finish-math-27183`, is public with no expiry. The directory name dates from the private evaluation. The JSON matches the full evaluation committed in `5fbb45e`.
-
-The [81.43% submission](submissions/private-81.43/submission.json) and the [81.37% submission](submission.json) also point to published, non-expiring samplers.
+The [final submission](submission.json) contains the complete evaluation of step 492. The [versioned copy](submissions/grpo-84.58/submission.json) records the same result. This sampler has no expiry. For independent evaluation, the owner must grant access or publish it in Tinker.
 
 ## Current GRPO results
 
-**The highest three-task mean was 82.24% at step 152**, compared with 81.64% at step 0. The final checkpoint at step 158 scored 81.19%. All 20 trained checkpoints received the same three public evaluations.
+The supervised and distilled starting model scored 81.64%. The initial three-task mix reached 82.24%. Equal-task continuation reached 82.86%, and a second 288-prompt round peaked at 82.76%. The final round started from that second round’s **latest** checkpoint (82.45%) and reached **84.58%** at step 492. Step 502 scored 84.04%. Each continuation step number is relative to its own starting checkpoint. [All 42 final-round evaluations](experiments/balanced_round3_results/selection.json)
 
 | Run and public evaluation | Training start | Prompts | Evaluated / final step | Dev correct | IFEval | MATH-500 | MBPP | Mean |
 |---|---|---:|---|---|---:|---:|---:|---:|
@@ -50,6 +48,52 @@ One shuffled epoch (seed 27185) combined all 192 instruction prompts from the tr
 Each batch used up to eight prompts, eight rollouts per prompt and two updates when rewards varied. All 633 prompts were processed in 158 updates. The initial evaluation measured IFEval at 20 trained checkpoints and all three tasks at its IFEval peak, step 152. Three-task selection uses the unrounded arithmetic mean of IFEval, MATH-500 and MBPP, including the parent at step 0. The completed sweep cost an estimated $16.73 for training and $13.56 for evaluation ($30.29 total). [All checkpoint means and costs](experiments/full_mix_results/mean-selection.json)
 
 Add completed GRPO comparisons to the table and commit the linked evaluation artifacts with their results.
+
+## Reproduce the final run
+
+**Verify the reported scores offline.** From the repository root, the following command uses the three stored benchmark metrics and checks that the submission matches the selected evaluation byte for byte.
+
+```bash
+python3 - <<'PY'
+import json
+from pathlib import Path
+d = Path("experiments/balanced_round3_results")
+best = json.loads((d / "selection.json").read_text())["best"]
+raw = Path("submission.json").read_bytes()
+assert raw == (d / f"step-{best['step']}.json").read_bytes()
+result = json.loads(raw)
+assert result["checkpoint_path"] == best["sampler"]
+values = []
+for task, count, metric in [("ifeval", 541, "google/IFEval/final_acc"),
+                            ("math500", 500, "math500/accuracy"), ("mbpp", 257, "mbpp/accuracy")]:
+    assert len({s["id"] for s in result[task]["samples"]}) == count
+    values.append(result[task]["metrics"][metric])
+    print(task, f"{values[-1]:.2%}")
+print("mean", f"{sum(values)/3:.2%}")
+PY
+```
+
+**Re-evaluate the trained model.** Complete the [environment setup](README.md#1-set-up-the-environment) and use a Tinker account with access to the winning sampler. This runs all 541 IFEval, 500 MATH-500 and 257 MBPP examples. The command writes a separate result for comparison.
+
+```bash
+mkdir -p runs/review
+uv run --env-file .env python -m evaluation.eval_all \
+  --checkpoint_path tinker://5a9d56a2-56c2-5684-bf2c-984af636cfa0:train:0/sampler_weights/continuation-step-492 \
+  --base_model Qwen/Qwen3.5-9B-Base --renderer_name role_colon \
+  --temperature 0 --top_p 1 --output_path runs/review/submission.json
+```
+
+**Repeat the final training stage.** The recorded run cost an estimated $49.37 for training and $25.51 for all 42 three-task evaluations. The [ordered training set](experiments/balanced_round3_results/train.jsonl) contains 672 prompts per task. The [manifest](experiments/balanced_round3_results/manifest.json) pins the file hash. The runner reads the parent sampler and training state from the [preceding round’s selection](experiments/balanced_round2_results/selection.json), restores step 72 with a fresh optimizer and uses that sampler as the KL reference. Access to the parent training state is required for a paid replay. The Python reward verifier uses the project’s macOS sandbox.
+
+```bash
+# Check input hashes, prompt count and settings locally.
+uv run --locked python -m experiments.run_weighted_mix --large-balanced --replay-dir runs/final-replay --plan
+
+# Train and evaluate in a fresh directory.
+uv run --env-file .env python -m experiments.run_weighted_mix --large-balanced --replay-dir runs/final-replay
+```
+
+Training used eight prompts per batch, eight responses per prompt, up to two optimizer updates per batch, learning rate `1e-5`, clipping `0.2` and KL coefficient `0.04`. Math used the truncation penalty, Python used the all-tests-pass reward, and instruction following used partial credit. Full evaluations covered every 12 updates and the final update. The recorded run processed 252 batches and 502 updates, including a recovery from the paired step-180 snapshot. A replay draws new rollouts and selects its own best step. Its evaluations and selection are written under `runs/final-replay/results/`. [Training code](experiments/math_grpo.py) · [Runner and budgets](experiments/run_weighted_mix.py)
 
 ## Earlier supervised, distillation and reward experiments
 

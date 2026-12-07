@@ -4,6 +4,10 @@ Fine-tune `Qwen/Qwen3.5-9B-Base` using Tinker to perform well on three tasks sim
 
 For the 375/575 requirements, grading breakdown, deliverables, and policies, see [`PROJECT.md`](PROJECT.md). This README covers installation and running the starter workflow.
 
+## Final model and handoff
+
+The final model scored **84.58% mean** on the three public benchmarks (IFEval 87.16%, MATH-500 87.60%, MBPP 78.99%). The team first trained a supervised and distilled baseline, compared single-task and mixed-task GRPO rewards, then continued training with equal numbers of math, Python and instruction-following prompts. The final round used 2,016 fresh prompts and peaked at update 492. [Final submission](submission.json) · [Experiment comparisons](EXPERIMENTS.md#current-grpo-results) · [Reproduce the final run](EXPERIMENTS.md#reproduce-the-final-run)
+
 ## What the starter code provides
 
 The starter script, [`evaluation/train_and_publish.py`](evaluation/train_and_publish.py), provides a minimal working training loop: creating a LoRA training client, preparing examples, updating parameters, and saving and publishing a checkpoint. It uses toy data. Your work is to connect real training data and implement your training strategy. Running the toy example alone does not fulfill the project requirements.
@@ -72,7 +76,7 @@ If you generated `submission.json` before this update, rerun the evaluation with
 
 ## Submit your results
 
-The final evaluation command writes `evaluation/submission.json`. Make sure the checkpoint it names is published and does not expire (see [submission materials](PROJECT.md#1-submissionjson)), then upload that file to the Gradescope autograder assignment. Submit the report PDF and code ZIP according to the [submission requirements](PROJECT.md#submission), including the supporting SFT and extension results required for **CPS 575** Option A.
+The recorded winning submission is [submission.json](submission.json). Running the example evaluation command writes a new `evaluation/submission.json`. Make sure the checkpoint it names is published and does not expire (see [submission materials](PROJECT.md#1-submissionjson)), then upload that file to the Gradescope autograder assignment. Submit the report PDF and code ZIP according to the [submission requirements](PROJECT.md#submission), including the supporting SFT and extension results required for **CPS 575** Option A.
 
 ## File reference
 

@@ -319,7 +319,10 @@ def main():
                         help="Temporary checkpoint lifetime in seconds while evaluations run")
     parser.add_argument("--resume-snapshot", action="store_true",
                         help="Recover ordered training from its last paired snapshot at a logged batch boundary")
+    parser.add_argument("--snapshot-eval-budget", type=float, help="Evaluate paired snapshots as they are saved within this total evaluation allowance")
     args = parser.parse_args()
+    if args.snapshot_eval_budget is not None and not (args.snapshot_eval_budget > 0 and args.save_paired and args.save_every):
+        parser.error("Snapshot evaluation requires paired periodic saves and a positive allowance")
     if args.resume_snapshot and not (args.mode == "train" and args.ordered_mix and args.save_paired):
         parser.error("Snapshot recovery requires paired ordered training")
     if args.ordered_mix and not (args.shuffle_three_tasks and args.full_pool):
@@ -333,7 +336,7 @@ def main():
     if args.instruction_dev_only and not args.mixed:
         parser.error("Development-only instruction scoring requires mixed training")
     if args.instruction_budget_usd is not None and (
-        args.mode != "train" or not args.instruction_data or args.instruction_budget_usd <= 0
+        args.mode not in ("train", "plan") or not args.instruction_data or args.instruction_budget_usd <= 0
     ):
         parser.error("An instruction training budget requires a positive cap and an instruction-containing run")
     if args.group_size < 2 or not 0 < args.clip_eps < 1 or not 0 < args.kl_beta < math.inf:
@@ -360,8 +363,15 @@ def main():
     starting_sampler_path = sampler_path
     state_path = args.state or archive["reviewed_paths"][1]
     task = "code" if args.code_data else "math"
-    train, dev, sha = code_cohorts(args.code_data) if args.code_data else cohorts(args.seed)
-    if args.full_pool:
+    archived_only = args.ordered_mix and not args.code_data
+    if archived_only:
+        if args.mode not in ("plan", "train") or args.eval_every or args.continue_from:
+            parser.error("An archived-only mixture supports training and planning without development selection")
+        task, train, dev, sha = "mixed", [], [], ""
+        args.probe_count = 0
+    else:
+        train, dev, sha = code_cohorts(args.code_data) if args.code_data else cohorts(args.seed)
+    if args.full_pool and not archived_only:
         if args.continue_from or args.mode == "probe":
             parser.error("--full-pool requires a fresh training run, plan, or development evaluation")
         if not args.code_data:
@@ -378,10 +388,10 @@ def main():
             sha = hashlib.sha256((math_hash + sha).encode()).hexdigest()
             task = "mixed"
         args.probe_count, args.train_count = 0, len(train)
-    elif args.mixed:
+    elif args.mixed and not args.full_pool:
         parser.error("--mixed requires --full-pool")
     extra_rows = []
-    if args.instruction_data:
+    if args.instruction_data and not archived_only:
         icohort = prepared_rows(args.instruction_data, "probe.jsonl" if args.mode == "probe" else "train.jsonl")
         idev = prepared_rows(args.instruction_data, "dev.jsonl")
         for r in icohort + idev:
@@ -599,6 +609,20 @@ def main():
                                                         ttl_seconds=args.candidate_ttl).result().path
                 snapshots.append(record)
                 write_json(args.output / "intermediate_samplers.json", snapshots)
+                if args.snapshot_eval_budget is not None:
+                    from experiments.evaluate_constraint_grpo import evaluate
+                    from experiments.prune_scored_mix import prune
+                    from finetune.verify_eval import BENCHMARKS
+                    root = args.output.parent
+                    for benchmark in BENCHMARKS:
+                        try:
+                            evaluate(root/"evaluated"/str(updates)/(benchmark+".json"), benchmark,
+                                     sampler, root=root, budget=args.snapshot_eval_budget, training_usd=0)
+                        except RuntimeError as exc:
+                            if "Remaining budget cannot cover" not in str(exc):
+                                raise
+                            break  # The final sweep can use any unspent training allowance.
+                    prune(root, snapshots, tinker.RestClient())
         totals.update(stats)
         report = {"batch": start // args.batch_size + 1, "updates": updates,
                   **stats, "optimizer_metrics": metrics}

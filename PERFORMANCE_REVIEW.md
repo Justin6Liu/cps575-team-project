@@ -1,6 +1,6 @@
 # Performance review and experiments toward 85%
 
-Reviewed December 3, 2026. The published 9B checkpoint scored **81.43%** on the three public benchmarks, up from the original submission’s 77.08%. Its 81.37% parent remains a useful comparison because it solved more math and Python problems. **First priority for the next experiment is Python correctness on difficult training examples.** [Published 81.43% evaluation](submissions/private-81.43/submission.json) · [81.37% parent evaluation](submission.json) · [Run history](EXPERIMENTS.md)
+Reviewed December 3, 2026. The published 9B checkpoint scored **81.43%** on the three public benchmarks, up from the original submission’s 77.08%. Its 81.37% parent remains a useful comparison because it solved more math and Python problems. **First priority for the next experiment is Python correctness on difficult training examples.** [Published 81.43% evaluation](submissions/private-81.43/submission.json) · [81.37% parent evaluation](experiments/math_teacher/short_results.json) · [Run history](EXPERIMENTS.md)
 
 ## What the two leading checkpoints actually learned
 

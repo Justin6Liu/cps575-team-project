@@ -31,14 +31,19 @@ def main():
     modes.add_argument("--balanced", action="store_true", help="Use the 288-prompt equal-task continuation")
     modes.add_argument("--large-balanced", action="store_true", help="Continue the latest balanced model on 2016 fresh prompts")
     parser.add_argument("--resume-snapshot",action="store_true")
+    parser.add_argument("--replay-dir", type=Path, help="Reproduce the final round using archived inputs and a fresh output directory")
+    parser.add_argument("--plan", action="store_true", help="Validate the replay inputs and print settings without using Tinker")
     args = parser.parse_args()
+    if args.plan and not args.replay_dir:
+        parser.error("--plan requires --replay-dir")
+    if args.replay_dir and (not args.large_balanced or args.resume_snapshot):
+        parser.error("--replay-dir is for a fresh --large-balanced run")
     if args.resume_snapshot and not args.large_balanced:
         parser.error("Snapshot recovery requires --large-balanced")
     budget = 20
     training_options = []
     parent_eval = Path("experiments/full_mix_results/step-158.json")
     parent_label = "Mix 158"
-    start = read(Path("runs/full_mix/mixed/checkpoint_info.json"))
     if args.from_balanced_final or args.large_balanced:
         root, out = Path("runs/balanced_round2"), Path("experiments/balanced_round2_results")
         groups, title, parent_label = 288, "Fresh balanced continuation", "Balanced 72"
@@ -61,21 +66,32 @@ def main():
         root, out, groups, title = BALANCED_ROOT, BALANCED_OUT, 288, "Balanced continuation"
     else:
         root, out, groups, title = ROOT, OUT, 192, "Weighted continuation"
+    if not (args.from_balanced_final or args.large_balanced):
+        start = read(Path("runs/full_mix/mixed/checkpoint_info.json"))
+    cohort = out
+    if args.replay_dir:
+        training_options.extend(["--snapshot-eval-budget", "28"])
+        root = args.replay_dir
+        out = root/"results"
+        if root.exists():
+            parser.error("Choose a new --replay-dir")
     if args.resume_snapshot:
         training_options.append("--resume-snapshot")
     load_dotenv()
     if sys.platform == "darwin":
         os.environ["MBPP_PYTHON_ROOT"] = sys.base_prefix
         os.environ["PATH"] = str(Path("experiments/macos-bin").resolve()) + os.pathsep + os.environ["PATH"]
-    if not tested_code("def inc(x): return x+1", ["assert inc(1)==2"]):
+    if not args.plan and not tested_code("def inc(x): return x+1", ["assert inc(1)==2"]):
         raise RuntimeError("Isolated code verifier unavailable")
     run = root/"continuation"
     if not (run/"checkpoint_info.json").exists():
-        subprocess.run([sys.executable,"-u","-m","experiments.math_grpo","train","--full-pool",
+        subprocess.run([sys.executable,"-u","-m","experiments.math_grpo","plan" if args.plan else "train","--full-pool",
                         "--mixed","--shuffle-three-tasks","--instruction-partial","--instruction-data",str(INSTRUCTION),
-                        "--code-data",str(CODE),"--ordered-mix",str(out),"--truncation-penalty","0.1",
+                        *([] if args.replay_dir else ["--code-data",str(CODE)]),"--ordered-mix",str(cohort),"--truncation-penalty","0.1",
                         "--seed",str(SEED),"--state",start["state_path"],"--sampler",start["checkpoint_path"],
                         "--save-every","12","--save-paired",*training_options,"--output",str(run)],check=True)
+    if args.plan:
+        return
     summary = read(run/"summary.json")
     if summary["groups"] != groups and not args.large_balanced:
         raise RuntimeError("Training did not process the intended cohort")
@@ -105,6 +121,8 @@ def main():
                training_usd=segment_cost(summary), evaluation_usd=sum(read(p)["cost_usd"]
                for p in (root/"evaluated").glob("*/*.json"))))
     # Other pairs were created with a one-day TTL and expire automatically.
+    if args.replay_dir:
+        return
     log = Path("EXPERIMENTS.md")
     doc = log.read_text()
     pos = doc.index("\n\n", doc.index("| Run and public evaluation"))
