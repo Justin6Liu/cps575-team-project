@@ -8,6 +8,21 @@ For the 375/575 requirements, grading breakdown, deliverables, and policies, see
 
 The final model scored **84.58% mean** on the three public benchmarks (IFEval 87.16%, MATH-500 87.60%, MBPP 78.99%). The team first trained a supervised and distilled baseline, compared single-task and mixed-task GRPO rewards, then continued training with equal numbers of math, Python and instruction-following prompts. The final round used 2,016 fresh prompts and peaked at update 492. [Final submission](submission.json) · [Experiment comparisons](EXPERIMENTS.md#current-grpo-results) · [Reproduce the final run](EXPERIMENTS.md#reproduce-the-final-run)
 
+### CPS 575 submission and reproduction
+
+From a Git checkout, run `python3 scripts/package_submission.py` to build `dist/cps575-code.zip`. Submit the code ZIP, the report PDF and the root `submission.json` as three separate Gradescope items. In the ZIP, the two top-level comparison JSONs contain the full per-example evaluations and the sampler paths from Table 2 of the report.
+
+| Model | Mean | File at ZIP root | Source in this repository |
+|---|---:|---|---|
+| Scaled SFT | 74.43% | `sft_results.json` | [Scaled SFT evaluation](experiments/scale1/sft_results.json) |
+| Final GRPO, step 492 | 84.58% | `extension_results.json` | [Final evaluation](submission.json) |
+
+1. Install the locked environment using the setup below. For the scaled SFT baseline, follow the data preparation and one-epoch training commands under [Scale the multitask run](EXPERIMENTS.md#scale-the-multitask-run).
+2. For verified distillation, the team sampled Qwen3.6-35B-A3B and Qwen3.5-397B-A17B on training prompts, checked the generated targets, and mixed accepted responses with replay examples. The experiment log includes generation commands, acceptance criteria, and paths to archived targets. [35B stage](EXPERIMENTS.md#scale-the-multitask-run) · [397B math stage](EXPERIMENTS.md#prepare-a-math-focused-397b-teacher-continuation)
+3. To check the winning GRPO scores offline, replay the final training stage, or rerun the three benchmarks, follow [Reproduce the final run](EXPERIMENTS.md#reproduce-the-final-run). Training from the archived parent requires access to its training weights. Re-evaluation uses the sampler path in the corresponding result JSON.
+
+The team adapted the course starter's LoRA training and publishing code and its Inspect AI evaluators. Training also uses the Tinker Cookbook's rendering, datum construction and RL components. The team’s data preparation, target verification and training workflows are in `finetune/` and `experiments/`. The older files under `results/` record the pilot comparison.
+
 ## What the starter code provides
 
 The starter script, [`evaluation/train_and_publish.py`](evaluation/train_and_publish.py), provides a minimal working training loop: creating a LoRA training client, preparing examples, updating parameters, and saving and publishing a checkpoint. It uses toy data. Your work is to connect real training data and implement your training strategy. Running the toy example alone does not fulfill the project requirements.
